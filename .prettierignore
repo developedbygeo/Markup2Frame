@@ -1,0 +1,7 @@
+dist
+target
+pnpm-lock.yaml
+apps/desktop/src-tauri/gen
+fixtures/**/*.html
+docs
+CODE_OF_CONDUCT.md

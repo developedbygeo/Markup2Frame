@@ -1,0 +1,14 @@
+{
+  "name": "Markup2Frame",
+  "id": "markup2frame-dev",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:48123", "http://127.0.0.1:48123"],
+    "reasoning": "Fetches designs from the local Markup2Frame desktop app only."
+  }
+}

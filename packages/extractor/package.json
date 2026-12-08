@@ -1,0 +1,21 @@
+{
+  "name": "@markup2frame/extractor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runs inside a rendered page and walks the DOM into a Design Tree.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=iife --global-name=Markup2FrameExtractor --outfile=dist/extractor.iife.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@markup2frame/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@markup2frame/figma-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Figma development plugin that builds editable layers from a Design Tree.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/code.ts --bundle --outfile=dist/code.js && node -e \"require('fs').copyFileSync('src/ui.html','dist/ui.html')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "esbuild": "^0.28.2"
+  }
+}
