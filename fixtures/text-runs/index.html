@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: text runs</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        font-family: Arial, sans-serif;
+      }
+      p {
+        width: 480px;
+        margin: 0;
+        color: #18181b;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+      }
+      a {
+        color: #2563eb;
+        text-decoration: underline;
+      }
+      .accent {
+        color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      This paragraph mixes plain text with <strong>a bold run</strong>, then
+      <a href="https://example.com">a link that is underlined</a>, and finally
+      <span class="accent">a colored span</span>. It is long enough to wrap across several lines so
+      each run can start on one line and end on the next.
+    </p>
+  </body>
+</html>
