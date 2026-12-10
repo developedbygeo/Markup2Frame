@@ -1,11 +1,8 @@
 import { z } from "zod";
 import { rootFrameSchema } from "./nodes.ts";
 import { assetIdSchema } from "./paint.ts";
+import { VERSION_PATTERN } from "../version.ts";
 import { fontRefSchema } from "./text.ts";
-
-export const SCHEMA_VERSION = "0.1.0";
-
-export const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
 
 export const assetSchema = z.object({
   mime: z.enum(["image/png", "image/jpeg", "image/gif"]),

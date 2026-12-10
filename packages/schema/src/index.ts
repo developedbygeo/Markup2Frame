@@ -8,3 +8,4 @@ export * from "./parse.ts";
 export * from "./run-coverage.ts";
 export * from "./warnings.ts";
 export type * from "./types/index.ts";
+export * from "./version.ts";

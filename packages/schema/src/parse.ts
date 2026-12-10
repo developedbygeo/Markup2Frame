@@ -1,6 +1,7 @@
 import type { z } from "zod";
-import { designTreeSchema, SCHEMA_VERSION, VERSION_PATTERN } from "./schemas/tree.ts";
+import { designTreeSchema } from "./schemas/tree.ts";
 import type { ParseResult } from "./types/parse.ts";
+import { SCHEMA_VERSION, VERSION_PATTERN } from "./version.ts";
 
 const MAX_REPORTED_ERRORS = 20;
 

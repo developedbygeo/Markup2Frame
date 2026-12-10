@@ -16,6 +16,7 @@
     "@markup2frame/schema": "workspace:*"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2"
   }
 }
