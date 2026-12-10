@@ -39,8 +39,3 @@ export const autoLayoutSchema = z.object({
   counterAlign: z.enum(["MIN", "CENTER", "MAX", "BASELINE"]),
   grid: gridTracksSchema.optional(),
 });
-
-export type Sizing = z.infer<typeof sizingSchema>;
-export type GridCell = z.infer<typeof gridCellSchema>;
-export type GridTrack = z.infer<typeof gridTrackSchema>;
-export type AutoLayout = z.infer<typeof autoLayoutSchema>;

@@ -2,7 +2,9 @@ import { z } from "zod";
 import { autoLayoutSchema, gridCellSchema, sizingSchema } from "./layout.ts";
 import { blendModeSchema, effectSchema, paintSchema, strokeSchema } from "./paint.ts";
 import { fourLengthsSchema, lengthSchema, ratioSchema } from "./primitives.ts";
-import { findRunCoverageProblem, textRunSchema } from "./text.ts";
+import { findRunCoverageProblem } from "../run-coverage.ts";
+import type { Node } from "../types/nodes.ts";
+import { textRunSchema } from "./text.ts";
 
 const nodeSourceSchema = z.object({
   tag: z.string(),
@@ -63,7 +65,7 @@ export const rectNodeSchema = z.object({
   radius: fourLengthsSchema.optional(),
 });
 
-const frameWithoutChildrenSchema = z.object({
+export const frameWithoutChildrenSchema = z.object({
   ...baseNodeFields,
   type: z.literal("FRAME"),
   fills: z.array(paintSchema),
@@ -72,12 +74,6 @@ const frameWithoutChildrenSchema = z.object({
   clipsContent: z.boolean().optional(),
   layout: autoLayoutSchema.optional(),
 });
-
-export type TextNode = z.infer<typeof textNodeSchema>;
-export type SvgNode = z.infer<typeof svgNodeSchema>;
-export type RectNode = z.infer<typeof rectNodeSchema>;
-export type FrameNode = z.infer<typeof frameWithoutChildrenSchema> & { children: Node[] };
-export type Node = FrameNode | TextNode | SvgNode | RectNode;
 
 export const nodeSchema: z.ZodType<Node> = z.lazy(() =>
   z.discriminatedUnion("type", [frameNodeSchema, textNodeSchema, svgNodeSchema, rectNodeSchema]),
@@ -96,5 +92,3 @@ const viewportSchema = z.object({
 export const rootFrameSchema = frameNodeSchema.extend({
   viewport: viewportSchema,
 });
-
-export type RootFrame = z.infer<typeof rootFrameSchema>;

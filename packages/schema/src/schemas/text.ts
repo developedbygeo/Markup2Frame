@@ -39,37 +39,3 @@ export const fontRefSchema = z.object({
   weight: fontWeightSchema,
   usedBy: z.number().int().min(0),
 });
-
-export type TextRun = z.infer<typeof textRunSchema>;
-export type FontRef = z.infer<typeof fontRefSchema>;
-
-export interface RunCoverageProblem {
-  runIndex?: number;
-  message: string;
-}
-
-export function findRunCoverageProblem(
-  characterCount: number,
-  runs: readonly Pick<TextRun, "start" | "end">[],
-): RunCoverageProblem | null {
-  let coveredUntil = 0;
-
-  for (const [runIndex, run] of runs.entries()) {
-    const startsWhereLastEnded = run.start === coveredUntil;
-    const isEmpty = run.end <= run.start;
-    if (!startsWhereLastEnded || isEmpty) {
-      return {
-        runIndex,
-        message: `runs must cover the text in order without gaps: expected start ${coveredUntil}, got ${run.start}–${run.end}`,
-      };
-    }
-    coveredUntil = run.end;
-  }
-
-  if (coveredUntil !== characterCount) {
-    return {
-      message: `runs end at ${coveredUntil} but the text has ${characterCount} characters`,
-    };
-  }
-  return null;
-}

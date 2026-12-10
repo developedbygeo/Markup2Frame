@@ -1,3 +1,5 @@
+import type { WarningCode } from "./types/warnings.ts";
+
 export const WARNINGS = {
   FONT_FALLBACK:
     "A font was not available in Figma, so a substitute was used. Text may wrap differently.",
@@ -5,8 +7,6 @@ export const WARNINGS = {
   TIMEOUT_PARTIAL: "The page did not finish loading in time. Some fonts or images may be missing.",
   UNSUPPORTED_CSS: "A CSS feature has no Figma equivalent and was left out or approximated.",
 } as const;
-
-export type WarningCode = keyof typeof WARNINGS;
 
 export function isWarningCode(code: string): code is WarningCode {
   return Object.hasOwn(WARNINGS, code);

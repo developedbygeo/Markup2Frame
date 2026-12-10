@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findRunCoverageProblem } from "./text.ts";
+import { findRunCoverageProblem } from "./run-coverage.ts";
 
 describe("findRunCoverageProblem", () => {
   it("accepts runs that cover the text back to back", () => {

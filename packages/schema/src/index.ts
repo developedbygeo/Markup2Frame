@@ -1,8 +1,10 @@
-export * from "./layout.ts";
-export * from "./nodes.ts";
-export * from "./paint.ts";
+export * from "./schemas/layout.ts";
+export * from "./schemas/nodes.ts";
+export * from "./schemas/paint.ts";
+export * from "./schemas/primitives.ts";
+export * from "./schemas/text.ts";
+export * from "./schemas/tree.ts";
 export * from "./parse.ts";
-export * from "./primitives.ts";
-export * from "./text.ts";
-export * from "./tree.ts";
+export * from "./run-coverage.ts";
 export * from "./warnings.ts";
+export type * from "./types/index.ts";

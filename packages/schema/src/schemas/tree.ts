@@ -36,7 +36,3 @@ export const designTreeSchema = z.object({
   fonts: z.array(fontRefSchema),
   warnings: z.array(warningSchema),
 });
-
-export type Asset = z.infer<typeof assetSchema>;
-export type Warning = z.infer<typeof warningSchema>;
-export type DesignTree = z.infer<typeof designTreeSchema>;

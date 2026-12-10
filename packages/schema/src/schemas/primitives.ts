@@ -14,5 +14,3 @@ export const rgbaSchema = z.object({
   b: ratioSchema,
   a: ratioSchema,
 });
-
-export type RGBA = z.infer<typeof rgbaSchema>;
