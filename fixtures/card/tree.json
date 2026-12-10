@@ -1,0 +1,270 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: card",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: card",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.9568627450980393,
+            "g": 0.9568627450980393,
+            "b": 0.9607843137254902,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.card",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "card"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 320,
+          "height": 316,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              }
+            }
+          ],
+          "radius": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "strokes": {
+            "paints": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.8941176470588236,
+                  "g": 0.8941176470588236,
+                  "b": 0.9058823529411765,
+                  "a": 1
+                }
+              }
+            ],
+            "weights": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "align": "INSIDE"
+          },
+          "effects": [
+            {
+              "type": "DROP_SHADOW",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0,
+                "a": 0.12
+              },
+              "x": 0,
+              "y": 8,
+              "blur": 24,
+              "spread": 0
+            }
+          ],
+          "children": [
+            {
+              "id": "n3",
+              "name": "Abstract gradient landscape",
+              "source": {
+                "tag": "img"
+              },
+              "type": "RECT",
+              "x": 17,
+              "y": 17,
+              "width": 286,
+              "height": 162,
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "assetId": "pending:1",
+                  "scaleMode": "FILL"
+                }
+              ],
+              "radius": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "sizing": {
+                "h": "FILL",
+                "v": "FIXED"
+              }
+            },
+            {
+              "id": "n5",
+              "type": "TEXT",
+              "name": "Card heading",
+              "x": 17,
+              "y": 195,
+              "width": 286,
+              "height": 28,
+              "characters": "Card heading",
+              "autoResize": "HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Bold",
+                    "weight": 700,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 20,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 28
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 12
+                }
+              ],
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              }
+            },
+            {
+              "id": "n7",
+              "type": "TEXT",
+              "name": "A short paragraph that wraps onto more…",
+              "x": 17,
+              "y": 239,
+              "width": 286,
+              "height": 60,
+              "characters": "A short paragraph that wraps onto more than one line, so the spike can compare where the browser and Figma break the text.",
+              "autoResize": "HEIGHT",
+              "align": "LEFT",
+              "lineCount": 3,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.3215686274509804,
+                        "g": 0.3215686274509804,
+                        "b": 0.3568627450980392,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 122
+                }
+              ],
+              "sizing": {
+                "h": "FILL",
+                "v": "HUG"
+              }
+            }
+          ],
+          "layout": {
+            "mode": "VERTICAL",
+            "gap": 16,
+            "padding": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "primaryAlign": "MIN",
+            "counterAlign": "MIN"
+          },
+          "sizing": {
+            "h": "FIXED",
+            "v": "HUG"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Bold",
+      "weight": 700,
+      "usedBy": 1
+    },
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 1
+    }
+  ],
+  "warnings": []
+}

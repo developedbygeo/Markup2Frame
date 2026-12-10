@@ -1,5 +1,6 @@
 import type { TextNode } from "@markup2frame/schema/types";
 import { hasArea, insetBox, relativeTo } from "../geometry.ts";
+import { addInsets } from "../layout/axes.ts";
 import { isVisibleColor, parseColor } from "../styles/color.ts";
 import { parsePixels } from "../styles/css-values.ts";
 import { layOutCharacters } from "../text/character-layout.ts";
@@ -16,7 +17,7 @@ import {
 import type { ExtractionContext, PageBox, RunStyle, TextSegment } from "../types/index.ts";
 import { nameForText } from "./naming.ts";
 import { pageBoxOf, toPageBox } from "./page-box.ts";
-import { readBorderAndPaddingInsets } from "./read-styles.ts";
+import { readBorderInsets, readPaddingInsets } from "./read-styles.ts";
 import { collectTextSegments } from "./text-segments.ts";
 
 export function buildTextNode(
@@ -34,10 +35,14 @@ export function buildTextNode(
   }
 
   const containerBox = pageBoxOf(container);
+  const contentInsets = addInsets(
+    readBorderInsets(containerStyle),
+    readPaddingInsets(containerStyle),
+  );
   const textBox = measureTextBox({
     lineRects: measureLineRects(inlineNodes),
     lineHeightInPixels: parsePixels(containerStyle.lineHeight),
-    containerContentBox: insetBox(containerBox, readBorderAndPaddingInsets(containerStyle)),
+    containerContentBox: insetBox(containerBox, contentInsets),
   });
   if (textBox === null) {
     return null;

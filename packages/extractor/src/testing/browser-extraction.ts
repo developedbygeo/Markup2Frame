@@ -5,7 +5,7 @@ import type { Browser } from "playwright";
 import type { ExtractionResult } from "../types/index.ts";
 
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, "../..");
-const FIXTURES_ROOT = path.resolve(PACKAGE_ROOT, "../../fixtures");
+export const FIXTURES_ROOT = path.resolve(PACKAGE_ROOT, "../../fixtures");
 const VIEWPORT = { width: 1440, height: 900 };
 
 export async function bundleExtractor(): Promise<string> {

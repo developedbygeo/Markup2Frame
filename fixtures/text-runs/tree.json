@@ -1,0 +1,295 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: text runs",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: text runs",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n3",
+          "type": "TEXT",
+          "name": "This paragraph mixes plain text with a…",
+          "x": 40,
+          "y": 40,
+          "width": 480,
+          "height": 96,
+          "characters": "This paragraph mixes plain text with a bold run, then a link that is underlined, and finally a colored span. It is long enough to wrap across several lines so each run can start on one line and end on the next.",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "lineCount": 4,
+          "runs": [
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 16,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 24
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 0,
+              "end": 37
+            },
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Bold",
+                "weight": 700,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 16,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 24
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 37,
+              "end": 47
+            },
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 16,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 24
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 47,
+              "end": 54
+            },
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 16,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 24
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.1450980392156863,
+                    "g": 0.38823529411764707,
+                    "b": 0.9215686274509803,
+                    "a": 1
+                  }
+                }
+              ],
+              "decoration": "UNDERLINE",
+              "link": "https://example.com",
+              "start": 54,
+              "end": 79
+            },
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 16,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 24
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 79,
+              "end": 93
+            },
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 16,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 24
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.8627450980392157,
+                    "g": 0.14901960784313725,
+                    "b": 0.14901960784313725,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 93,
+              "end": 107
+            },
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 16,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 24
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 107,
+              "end": 210
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 6
+    },
+    {
+      "family": "Arial",
+      "style": "Bold",
+      "weight": 700,
+      "usedBy": 1
+    }
+  ],
+  "warnings": []
+}

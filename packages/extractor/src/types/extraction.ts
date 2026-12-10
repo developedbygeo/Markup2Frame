@@ -1,4 +1,5 @@
 import type { AssetId, DesignTree, FontRef, TextRun, Warning } from "@markup2frame/schema/types";
+import type { FlexItemHint } from "./layout.ts";
 import type { RegisterImage } from "./styles.ts";
 
 export interface PendingImage {
@@ -19,6 +20,7 @@ export interface ExtractionContext {
   warnings: Warning[];
   pendingImages: PendingImage[];
   fonts: FontRef[];
+  flexItemHints: Map<string, FlexItemHint>;
 }
 
 export interface SettleOutcome {

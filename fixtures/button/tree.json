@@ -1,0 +1,213 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: button",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: button",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.9568627450980393,
+            "g": 0.9568627450980393,
+            "b": 0.9607843137254902,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.button",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "button"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 142.47,
+          "height": 50,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.1450980392156863,
+                "g": 0.38823529411764707,
+                "b": 0.9215686274509803,
+                "a": 1
+              }
+            }
+          ],
+          "radius": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "strokes": {
+            "paints": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.11372549019607843,
+                  "g": 0.3058823529411765,
+                  "b": 0.8470588235294118,
+                  "a": 1
+                }
+              }
+            ],
+            "weights": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "align": "INSIDE"
+          },
+          "effects": [
+            {
+              "type": "DROP_SHADOW",
+              "color": {
+                "r": 0.1450980392156863,
+                "g": 0.38823529411764707,
+                "b": 0.9215686274509803,
+                "a": 0.35
+              },
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0
+            }
+          ],
+          "children": [
+            {
+              "id": "n3",
+              "name": "span.dot",
+              "source": {
+                "tag": "span",
+                "classes": [
+                  "dot"
+                ]
+              },
+              "type": "FRAME",
+              "x": 21,
+              "y": 21,
+              "width": 8,
+              "height": 8,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.7490196078431373,
+                    "g": 0.8588235294117647,
+                    "b": 0.996078431372549,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "children": []
+            },
+            {
+              "id": "n5",
+              "type": "TEXT",
+              "name": "Get started",
+              "x": 37,
+              "y": 13,
+              "width": 84.47,
+              "height": 24,
+              "characters": "Get started",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Bold",
+                    "weight": 700,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 16,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 24
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 1,
+                        "g": 1,
+                        "b": 1,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 11
+                }
+              ]
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 8,
+            "padding": [
+              12,
+              20,
+              12,
+              20
+            ],
+            "primaryAlign": "CENTER",
+            "counterAlign": "CENTER"
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Bold",
+      "weight": 700,
+      "usedBy": 1
+    }
+  ],
+  "warnings": []
+}

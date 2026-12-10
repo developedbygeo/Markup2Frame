@@ -10,6 +10,7 @@ import type { ExtractionResult } from "./types/index.ts";
 const BROWSER_START_TIMEOUT = 60_000;
 const EXTRACTION_TIMEOUT = 30_000;
 const WHITE = { r: 1, g: 1, b: 1, a: 1 };
+const FIXTURE_NAMES = ["button", "card", "text-runs", "flex-layout"];
 
 describe.each([
   { engine: "chromium", browserType: chromium },
@@ -30,7 +31,7 @@ describe.each([
     await browser.close();
   });
 
-  it.each(["button", "card", "text-runs"])(
+  it.each(FIXTURE_NAMES)(
     "produces a valid Design Tree for the %s fixture",
     async (fixtureName) => {
       const result = await extract(fixtureName);
@@ -127,8 +128,6 @@ describe.each([
       expect(paragraph).toMatchObject({
         autoResize: "HEIGHT",
         lineCount: 3,
-        x: 0,
-        y: 0,
         width: 286,
         height: 60,
       });
@@ -168,6 +167,123 @@ describe.each([
           style: "Regular",
         },
       ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "turns the button into a hugging horizontal auto layout",
+    async () => {
+      const { tree } = await extract("button");
+
+      const button = findFrame(tree, "div.button");
+
+      expect(button).toMatchObject({
+        layout: {
+          mode: "HORIZONTAL",
+          gap: 8,
+          padding: [12, 20, 12, 20],
+          primaryAlign: "CENTER",
+          counterAlign: "CENTER",
+        },
+        sizing: { h: "HUG", v: "HUG" },
+      });
+      expect(button.children.map((child) => child.type)).toEqual(["FRAME", "TEXT"]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "turns the card into a vertical auto layout whose children fill its width",
+    async () => {
+      const { tree } = await extract("card");
+
+      const card = findFrame(tree, "div.card");
+
+      expect(card).toMatchObject({
+        layout: { mode: "VERTICAL", gap: 16, padding: [16, 16, 16, 16] },
+        sizing: { h: "FIXED", v: "HUG" },
+      });
+      expect(card.children.map((child) => [child.type, child.sizing?.h])).toEqual([
+        ["RECT", "FILL"],
+        ["TEXT", "FILL"],
+        ["TEXT", "FILL"],
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "maps space-between and keeps the row at its measured width",
+    async () => {
+      const { tree } = await extract("flex-layout");
+
+      expect(findFrame(tree, "header.toolbar")).toMatchObject({
+        layout: {
+          primaryAlign: "SPACE_BETWEEN",
+          counterAlign: "CENTER",
+          padding: [12, 16, 12, 16],
+        },
+        sizing: { h: "FIXED", v: "HUG" },
+      });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "lets a growing child fill the row",
+    async () => {
+      const { tree } = await extract("flex-layout");
+
+      expect(findFrame(tree, "div.main")).toMatchObject({
+        width: 268,
+        layoutGrow: 1,
+        sizing: { h: "FILL" },
+      });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "maps a wrapping row with separate gaps",
+    async () => {
+      const { tree } = await extract("flex-layout");
+
+      expect(findFrame(tree, "ul.tags").layout).toMatchObject({
+        wrap: true,
+        gap: 8,
+        counterGap: 12,
+      });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "falls back to absolute positions when a margin moves a child",
+    async () => {
+      const { tree } = await extract("flex-layout");
+
+      const pushed = findFrame(tree, "div.pushed");
+
+      expect(pushed.layout).toBeUndefined();
+      expect(pushed.children.map((child) => child.x)).toEqual([8, 344]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "keeps an absolutely positioned child out of the auto layout flow",
+    async () => {
+      const { tree } = await extract("flex-layout");
+
+      const host = findFrame(tree, "div.badge-host");
+
+      expect(host.layout).toBeDefined();
+      expect(findFrame(tree, "span.badge")).toMatchObject({
+        layoutPositioning: "ABSOLUTE",
+        x: 388,
+        y: -4,
+      });
     },
     EXTRACTION_TIMEOUT,
   );

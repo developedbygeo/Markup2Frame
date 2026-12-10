@@ -1,11 +1,17 @@
-import type { Node as TreeNode } from "@markup2frame/schema/types";
+import type { FrameNode, Node as TreeNode } from "@markup2frame/schema/types";
 import { hasArea } from "../geometry.ts";
-import type { ExtractionContext, PageBox } from "../types/index.ts";
+import { applyAutoLayout } from "../layout/apply-auto-layout.ts";
+import { fillableAxesOf } from "../layout/fillable-axes.ts";
+import { planAutoLayout } from "../layout/plan-auto-layout.ts";
+import { collapseWrapper } from "../simplify/collapse-wrapper.ts";
+import type { ExtractionContext, FlexItemHint, PageBox } from "../types/index.ts";
 import { buildFrameNode, buildImageNode, buildSvgNode } from "./element-nodes.ts";
+import { readFlexContainerStyle, readFlexItemHint } from "./flex-styles.ts";
 import { isIgnorableNode, isInlineContent } from "./inline-content.ts";
 import { pageBoxOf } from "./page-box.ts";
 import { buildTextNode } from "./text-node.ts";
 
+const IN_FLOW_HINT: FlexItemHint = { isOutOfFlow: false, flexGrow: 0, alignSelf: "auto" };
 const SKIPPED_TAGS = new Set(["SCRIPT", "STYLE", "HEAD", "TEMPLATE", "NOSCRIPT", "META", "LINK"]);
 
 export function walkChildren(
@@ -54,17 +60,55 @@ function walkElement(element: Element, parentBox: PageBox, context: ExtractionCo
     return walkChildren(element, parentBox, context);
   }
 
+  const node = buildNode(element, style, parentBox, context);
+  if (node === null) {
+    return [];
+  }
+  context.flexItemHints.set(node.id, readFlexItemHint(style));
+  return [node];
+}
+
+function buildNode(
+  element: Element,
+  style: CSSStyleDeclaration,
+  parentBox: PageBox,
+  context: ExtractionContext,
+): TreeNode | null {
   const box = pageBoxOf(element);
   if (element instanceof SVGSVGElement) {
-    return hasArea(box) ? [buildSvgNode(element, style, box, parentBox, context)] : [];
+    return hasArea(box) ? buildSvgNode(element, style, box, parentBox, context) : null;
   }
   if (element instanceof HTMLImageElement) {
-    return hasArea(box) ? [buildImageNode(element, style, box, parentBox, context)] : [];
+    return hasArea(box) ? buildImageNode(element, style, box, parentBox, context) : null;
   }
 
   const frame = buildFrameNode(element, style, box, parentBox, context);
   frame.children = walkChildren(element, box, context);
 
   const isInvisibleLeaf = !hasArea(box) && frame.children.length === 0;
-  return isInvisibleLeaf ? [] : [frame];
+  if (isInvisibleLeaf) {
+    return null;
+  }
+  layOutChildren(frame, style, context);
+  return collapseWrapper(frame);
+}
+
+function layOutChildren(
+  frame: FrameNode,
+  style: CSSStyleDeclaration,
+  context: ExtractionContext,
+): void {
+  const plan = planAutoLayout({
+    frameSize: frame,
+    style: readFlexContainerStyle(style),
+    children: frame.children.map((child) => ({
+      id: child.id,
+      box: child,
+      hint: context.flexItemHints.get(child.id) ?? IN_FLOW_HINT,
+      fillableAxes: fillableAxesOf(child),
+    })),
+  });
+  if (plan !== null) {
+    applyAutoLayout(frame, plan);
+  }
 }

@@ -40,15 +40,26 @@ export function readBackgroundStyle(style: CSSStyleDeclaration): BackgroundStyle
   };
 }
 
-export function readBorderAndPaddingInsets(style: CSSStyleDeclaration): EdgeInsets {
-  const pixels = (cssLength: string): number => parsePixels(cssLength) ?? 0;
-
+export function readPaddingInsets(style: CSSStyleDeclaration): EdgeInsets {
   return {
-    top: pixels(style.borderTopWidth) + pixels(style.paddingTop),
-    right: pixels(style.borderRightWidth) + pixels(style.paddingRight),
-    bottom: pixels(style.borderBottomWidth) + pixels(style.paddingBottom),
-    left: pixels(style.borderLeftWidth) + pixels(style.paddingLeft),
+    top: pixels(style.paddingTop),
+    right: pixels(style.paddingRight),
+    bottom: pixels(style.paddingBottom),
+    left: pixels(style.paddingLeft),
   };
+}
+
+export function readBorderInsets(style: CSSStyleDeclaration): EdgeInsets {
+  return {
+    top: pixels(style.borderTopWidth),
+    right: pixels(style.borderRightWidth),
+    bottom: pixels(style.borderBottomWidth),
+    left: pixels(style.borderLeftWidth),
+  };
+}
+
+function pixels(cssLength: string): number {
+  return parsePixels(cssLength) ?? 0;
 }
 
 export function isPainted(style: CSSStyleDeclaration): boolean {

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: flex layout</title>
+    <!--
+      Tests flex containers becoming auto layout: space-between, a growing child, wrapping,
+      an absolutely positioned child, and a row that falls back to absolute positions because
+      a margin moves a child away from where auto layout would put it.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      body > * {
+        width: 400px;
+        margin: 0 0 24px;
+      }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background-color: #f4f4f5;
+      }
+      .links {
+        display: flex;
+        gap: 16px;
+      }
+      .split {
+        display: flex;
+        gap: 12px;
+      }
+      .sidebar {
+        width: 120px;
+        height: 80px;
+        background-color: #bfdbfe;
+      }
+      .main {
+        flex: 1;
+        height: 80px;
+        background-color: #2563eb;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 8px;
+        width: 220px;
+        padding: 0;
+        list-style: none;
+      }
+      .tag {
+        width: 64px;
+        height: 24px;
+        border-radius: 12px;
+        background-color: #e4e4e7;
+      }
+      .pushed,
+      .badge-host {
+        display: flex;
+        padding: 8px;
+        background-color: #f4f4f5;
+      }
+      .box {
+        width: 48px;
+        height: 48px;
+        background-color: #a1a1aa;
+      }
+      .pushed .box:last-child {
+        margin-left: auto;
+      }
+      .badge-host {
+        position: relative;
+      }
+      .badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        background-color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <span class="brand">Brand</span>
+      <nav class="links">
+        <a>Docs</a>
+        <a>Pricing</a>
+      </nav>
+    </header>
+    <section class="split">
+      <div class="sidebar"></div>
+      <div class="main"></div>
+    </section>
+    <ul class="tags">
+      <li class="tag"></li>
+      <li class="tag"></li>
+      <li class="tag"></li>
+      <li class="tag"></li>
+      <li class="tag"></li>
+    </ul>
+    <div class="pushed">
+      <span class="box"></span>
+      <span class="box"></span>
+    </div>
+    <div class="badge-host">
+      <span class="box"></span>
+      <span class="badge"></span>
+    </div>
+  </body>
+</html>

@@ -6,6 +6,7 @@ export function createExtractionContext(): ExtractionContext {
     warnings: [],
     pendingImages: [],
     fonts: [],
+    flexItemHints: new Map(),
     nextNodeId,
     registerImage,
     warnUnsupported,
