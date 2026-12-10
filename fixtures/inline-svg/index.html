@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: inline SVG</title>
+    <!--
+      Tests inline <svg> elements becoming SVG nodes: an icon that takes its color from
+      currentColor next to a label in a flex row, and a standalone illustration.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 24px;
+        color: #2563eb;
+      }
+      .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .illustration {
+        display: block;
+        width: 120px;
+        height: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="link">
+      <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+      <span>Read more</span>
+    </div>
+    <svg class="illustration" viewBox="0 0 120 60">
+      <rect width="120" height="60" rx="8" fill="#bfdbfe" />
+      <circle cx="30" cy="30" r="14" fill="#2563eb" />
+    </svg>
+  </body>
+</html>

@@ -1,0 +1,349 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: pseudo-elements",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: pseudo-elements",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n3",
+          "type": "TEXT",
+          "name": "“A quoted sentence”",
+          "x": 40,
+          "y": 40,
+          "width": 320,
+          "height": 20,
+          "characters": "“A quoted sentence”",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "lineCount": 1,
+          "runs": [
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 0,
+              "end": 19
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "name": "p.divided",
+          "source": {
+            "tag": "p",
+            "classes": [
+              "divided"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 84,
+          "width": 320,
+          "height": 30,
+          "fills": [],
+          "children": [
+            {
+              "id": "n5",
+              "name": "::before",
+              "source": {
+                "tag": "::before"
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 0,
+              "width": 320,
+              "height": 2,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "n6",
+              "type": "TEXT",
+              "name": "Text under a divider",
+              "x": 0,
+              "y": 10,
+              "width": 122.19,
+              "height": 20,
+              "characters": "Text under a divider",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 20
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n7",
+          "name": "p.status",
+          "source": {
+            "tag": "p",
+            "classes": [
+              "status"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 138,
+          "width": 320,
+          "height": 20,
+          "fills": [],
+          "children": [
+            {
+              "id": "n8",
+              "name": "::before",
+              "source": {
+                "tag": "::before"
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 6,
+              "width": 8,
+              "height": 8,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.08627450980392157,
+                    "g": 0.6392156862745098,
+                    "b": 0.2901960784313726,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "children": []
+            },
+            {
+              "id": "n9",
+              "type": "TEXT",
+              "name": "Online",
+              "x": 16,
+              "y": 0,
+              "width": 40.47,
+              "height": 20,
+              "characters": "Online",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n10",
+          "name": "p.numbered",
+          "source": {
+            "tag": "p",
+            "classes": [
+              "numbered"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 182,
+          "width": 320,
+          "height": 20,
+          "fills": [],
+          "children": [
+            {
+              "id": "n11",
+              "type": "TEXT",
+              "name": "Counted item",
+              "x": 15.58,
+              "y": 0,
+              "width": 83.28,
+              "height": 20,
+              "characters": "Counted item",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 12
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 4
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNSUPPORTED_CSS",
+      "message": "content: counter(step) \". \" on ::before of <p>"
+    }
+  ]
+}

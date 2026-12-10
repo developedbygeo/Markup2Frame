@@ -86,6 +86,8 @@ function gradientTransform(line: GradientLine, box: BoxSize): GradientTransform 
   const across = { x: -along.y, y: along.x };
   const center = { x: box.width / 2, y: box.height / 2 };
 
+  const acrossLength =
+    Math.abs(box.width * Math.cos(angle)) + Math.abs(box.height * Math.sin(angle));
   const centerAlongLine = center.x * along.x + center.y * along.y;
   const centerAcrossLine = center.x * across.x + center.y * across.y;
 
@@ -96,9 +98,9 @@ function gradientTransform(line: GradientLine, box: BoxSize): GradientTransform 
       roundForTransform(0.5 - centerAlongLine / line.length),
     ],
     [
-      roundForTransform((across.x * box.width) / line.length),
-      roundForTransform((across.y * box.height) / line.length),
-      roundForTransform(0.5 - centerAcrossLine / line.length),
+      roundForTransform((across.x * box.width) / acrossLength),
+      roundForTransform((across.y * box.height) / acrossLength),
+      roundForTransform(0.5 - centerAcrossLine / acrossLength),
     ],
   ];
 }

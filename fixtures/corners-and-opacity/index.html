@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: corners and opacity</title>
+    <!--
+      Tests corner radius per corner, a pill, a circle from 50%, element opacity, a blend
+      mode, and overflow: hidden clipping a child that sticks out.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .box {
+        width: 160px;
+        height: 60px;
+        margin-bottom: 16px;
+        background-color: #2563eb;
+      }
+      .per-corner {
+        border-radius: 4px 12px 20px 28px;
+      }
+      .pill {
+        border-radius: 9999px;
+      }
+      .circle {
+        width: 60px;
+        border-radius: 50%;
+      }
+      .translucent {
+        opacity: 0.5;
+      }
+      .blended {
+        mix-blend-mode: multiply;
+      }
+      .clipped {
+        overflow: hidden;
+        background-color: #f4f4f5;
+      }
+      .sticks-out {
+        width: 200px;
+        height: 30px;
+        margin: 45px 0 0 20px;
+        background-color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box per-corner"></div>
+    <div class="box pill"></div>
+    <div class="box circle"></div>
+    <div class="box translucent"></div>
+    <div class="box blended"></div>
+    <div class="box clipped"><div class="sticks-out"></div></div>
+  </body>
+</html>

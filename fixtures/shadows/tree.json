@@ -1,0 +1,250 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: shadows",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: shadows",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.box",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "box",
+              "single"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 160,
+          "height": 60,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              }
+            }
+          ],
+          "radius": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "effects": [
+            {
+              "type": "DROP_SHADOW",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0,
+                "a": 0.2
+              },
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "n3",
+          "name": "div.box",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "box",
+              "stacked"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 132,
+          "width": 160,
+          "height": 60,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              }
+            }
+          ],
+          "radius": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "effects": [
+            {
+              "type": "DROP_SHADOW",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0,
+                "a": 0.3
+              },
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            },
+            {
+              "type": "DROP_SHADOW",
+              "color": {
+                "r": 0.1450980392156863,
+                "g": 0.38823529411764707,
+                "b": 0.9215686274509803,
+                "a": 0.25
+              },
+              "x": 0,
+              "y": 8,
+              "blur": 24,
+              "spread": 0
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "n4",
+          "name": "div.box",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "box",
+              "inset"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 224,
+          "width": 160,
+          "height": 60,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              }
+            }
+          ],
+          "radius": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "effects": [
+            {
+              "type": "INNER_SHADOW",
+              "color": {
+                "r": 0,
+                "g": 0,
+                "b": 0,
+                "a": 0.3
+              },
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "n5",
+          "name": "div.box",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "box",
+              "spread"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 316,
+          "width": 160,
+          "height": 60,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              }
+            }
+          ],
+          "radius": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "effects": [
+            {
+              "type": "DROP_SHADOW",
+              "color": {
+                "r": 0.1450980392156863,
+                "g": 0.38823529411764707,
+                "b": 0.9215686274509803,
+                "a": 1
+              },
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 4
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [],
+  "warnings": []
+}

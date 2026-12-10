@@ -1,0 +1,161 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: inline SVG",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: inline SVG",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.link",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "link"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 93.27,
+          "height": 20,
+          "fills": [],
+          "children": [
+            {
+              "id": "n3",
+              "name": "svg.icon",
+              "source": {
+                "tag": "svg",
+                "classes": [
+                  "icon"
+                ]
+              },
+              "type": "SVG",
+              "x": 0,
+              "y": 2,
+              "width": 16,
+              "height": 16,
+              "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"rgb(37, 99, 235)\" stroke-width=\"2\">\n        <path d=\"M3 8h10M9 4l4 4-4 4\"/>\n      </svg>"
+            },
+            {
+              "id": "n5",
+              "type": "TEXT",
+              "name": "Read more",
+              "x": 24,
+              "y": 0,
+              "width": 69.27,
+              "height": 20,
+              "characters": "Read more",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.1450980392156863,
+                        "g": 0.38823529411764707,
+                        "b": 0.9215686274509803,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 9
+                }
+              ]
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 8,
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "primaryAlign": "MIN",
+            "counterAlign": "CENTER"
+          },
+          "sizing": {
+            "h": "HUG",
+            "v": "HUG"
+          }
+        },
+        {
+          "id": "n6",
+          "name": "svg.illustration",
+          "source": {
+            "tag": "svg",
+            "classes": [
+              "illustration"
+            ]
+          },
+          "type": "SVG",
+          "x": 40,
+          "y": 84,
+          "width": 120,
+          "height": 60,
+          "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"illustration\" viewBox=\"0 0 120 60\">\n      <rect width=\"120\" height=\"60\" rx=\"8\" fill=\"#bfdbfe\"/>\n      <circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"#2563eb\"/>\n    </svg>"
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 1
+    }
+  ],
+  "warnings": []
+}

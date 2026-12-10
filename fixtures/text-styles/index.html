@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: text styles</title>
+    <!--
+      Tests text properties: center and right alignment, uppercase with letter spacing, a
+      forced line break, italic, and strikethrough.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      p {
+        width: 320px;
+        margin: 0 0 16px;
+      }
+      .centered {
+        text-align: center;
+      }
+      .right {
+        text-align: right;
+      }
+      .label {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="centered">Centered heading</p>
+    <p class="right">Right aligned</p>
+    <p class="label">Section label</p>
+    <p>First line<br />second line</p>
+    <p>Plain, <em>italic</em> and <s>struck through</s>.</p>
+  </body>
+</html>

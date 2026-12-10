@@ -3,9 +3,9 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import type { Browser } from "playwright";
 import type { ExtractionResult } from "../types/index.ts";
+import { fixturePagePath } from "./fixtures.ts";
 
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, "../..");
-export const FIXTURES_ROOT = path.resolve(PACKAGE_ROOT, "../../fixtures");
 const VIEWPORT = { width: 1440, height: 900 };
 
 export async function bundleExtractor(): Promise<string> {
@@ -30,7 +30,7 @@ export async function extractFixture(
 ): Promise<ExtractionResult> {
   const page = await browser.newPage({ viewport: VIEWPORT, deviceScaleFactor: 1 });
   try {
-    const fixtureUrl = pathToFileURL(path.join(FIXTURES_ROOT, fixtureName, "index.html"));
+    const fixtureUrl = pathToFileURL(fixturePagePath(fixtureName));
     await page.goto(fixtureUrl.href);
     await page.addScriptTag({ content: extractorBundle });
 

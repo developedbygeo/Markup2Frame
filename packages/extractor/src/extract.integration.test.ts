@@ -3,6 +3,7 @@ import type { Browser } from "playwright";
 import { chromium, webkit } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { bundleExtractor, extractFixture } from "./testing/browser-extraction.ts";
+import { listFixtureNames } from "./testing/fixtures.ts";
 import { resolvePendingImages } from "./testing/resolve-pending-images.ts";
 import { findFrame, findRect, findText, textNodes } from "./testing/tree-queries.ts";
 import type { ExtractionResult } from "./types/index.ts";
@@ -10,7 +11,6 @@ import type { ExtractionResult } from "./types/index.ts";
 const BROWSER_START_TIMEOUT = 60_000;
 const EXTRACTION_TIMEOUT = 30_000;
 const WHITE = { r: 1, g: 1, b: 1, a: 1 };
-const FIXTURE_NAMES = ["button", "card", "text-runs", "flex-layout"];
 
 describe.each([
   { engine: "chromium", browserType: chromium },
@@ -31,7 +31,7 @@ describe.each([
     await browser.close();
   });
 
-  it.each(FIXTURE_NAMES)(
+  it.each(listFixtureNames())(
     "produces a valid Design Tree for the %s fixture",
     async (fixtureName) => {
       const result = await extract(fixtureName);
@@ -284,6 +284,61 @@ describe.each([
         x: 388,
         y: -4,
       });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "joins inline pseudo-elements with the text around them",
+    async () => {
+      const { tree } = await extract("pseudo-elements");
+
+      expect(findText(tree, "“A quoted").characters).toBe("“A quoted sentence”");
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "turns a pseudo-element with empty content into a frame of its own",
+    async () => {
+      const { tree } = await extract("pseudo-elements");
+
+      const divided = findFrame(tree, "p.divided");
+
+      expect(divided.children[0]).toMatchObject({
+        type: "FRAME",
+        name: "::before",
+        width: 320,
+        height: 2,
+        fills: [{ type: "SOLID" }],
+      });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "warns about pseudo-element content it cannot reproduce",
+    async () => {
+      const { tree } = await extract("pseudo-elements");
+
+      expect(tree.warnings).toEqual([
+        {
+          code: "UNSUPPORTED_CSS",
+          message: expect.stringContaining("counter(step)") as string,
+        },
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "warns about a background it cannot map and leaves the node unfilled",
+    async () => {
+      const { tree } = await extract("gradients");
+
+      expect(tree.warnings).toMatchObject([
+        { code: "UNSUPPORTED_CSS", message: "background-image: radial-gradient" },
+      ]);
     },
     EXTRACTION_TIMEOUT,
   );

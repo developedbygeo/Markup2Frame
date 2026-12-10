@@ -28,6 +28,15 @@ describe("parseLinearGradient", () => {
     ]);
   });
 
+  it("keeps the identity transform for a left to right gradient on a wide box", () => {
+    const gradient = parseLinearGradient(`linear-gradient(to right, ${RED_TO_BLUE})`, WIDE);
+
+    expect(gradient?.transform).toEqual([
+      [1, 0, 0],
+      [0, 1, 0],
+    ]);
+  });
+
   it("runs top to bottom by default", () => {
     const gradient = parseLinearGradient(`linear-gradient(${RED_TO_BLUE})`, SQUARE);
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: pseudo-elements</title>
+    <!--
+      Tests ::before and ::after: quotation marks that join the surrounding text, an empty
+      block used as a divider, and an absolutely positioned dot. The last item uses a CSS
+      counter, which is not supported and should raise an UNSUPPORTED_CSS warning.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      body > * {
+        width: 320px;
+        margin: 0 0 24px;
+      }
+      .quote::before {
+        content: "\201C";
+      }
+      .quote::after {
+        content: "\201D";
+      }
+      .divided::before {
+        content: "";
+        display: block;
+        height: 2px;
+        margin-bottom: 8px;
+        background-color: #18181b;
+      }
+      .status {
+        position: relative;
+        padding-left: 16px;
+      }
+      .status::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 8px;
+        height: 8px;
+        border-radius: 4px;
+        background-color: #16a34a;
+      }
+      .numbered {
+        counter-increment: step;
+      }
+      .numbered::before {
+        content: counter(step) ". ";
+      }
+    </style>
+  </head>
+  <body>
+    <p class="quote">A quoted sentence</p>
+    <p class="divided">Text under a divider</p>
+    <p class="status">Online</p>
+    <p class="numbered">Counted item</p>
+  </body>
+</html>

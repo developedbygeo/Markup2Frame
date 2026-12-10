@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: background image</title>
+    <!--
+      Tests background images as image fills: cover, contain and a repeating tile. The last
+      box uses a fixed background-size, which has no Figma scale mode and should raise an
+      UNSUPPORTED_CSS warning. All four share one image, so there is one pending image.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .box {
+        width: 240px;
+        height: 120px;
+        margin-bottom: 16px;
+        background-color: #f4f4f5;
+        background-image: url("pattern.svg");
+      }
+      .cover {
+        background-size: cover;
+      }
+      .contain {
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+      .fixed-size {
+        background-size: 40px 40px;
+        background-repeat: no-repeat;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box cover"></div>
+    <div class="box contain"></div>
+    <div class="box tile"></div>
+    <div class="box fixed-size"></div>
+  </body>
+</html>

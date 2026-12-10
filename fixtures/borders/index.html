@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: borders</title>
+    <!--
+      Tests borders as strokes: uniform, different widths per side, dashed and dotted. The
+      last two cannot be represented exactly (different colors per side, double style) and
+      should each raise an UNSUPPORTED_CSS warning.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .box {
+        width: 160px;
+        height: 60px;
+        margin-bottom: 16px;
+        background-color: #f4f4f5;
+      }
+      .uniform {
+        border: 2px solid #18181b;
+      }
+      .per-side {
+        border-style: solid;
+        border-color: #2563eb;
+        border-width: 1px 0 4px 0;
+      }
+      .dashed {
+        border: 2px dashed #18181b;
+      }
+      .dotted {
+        border: 3px dotted #18181b;
+      }
+      .mixed-colors {
+        border: 2px solid #18181b;
+        border-bottom-color: #dc2626;
+      }
+      .double {
+        border: 4px double #18181b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box uniform"></div>
+    <div class="box per-side"></div>
+    <div class="box dashed"></div>
+    <div class="box dotted"></div>
+    <div class="box mixed-colors"></div>
+    <div class="box double"></div>
+  </body>
+</html>

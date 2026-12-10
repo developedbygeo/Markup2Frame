@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: gradients</title>
+    <!--
+      Tests linear gradients as fills: a keyword direction, an angle with positioned stops,
+      a gradient layered over a solid color, and a radial gradient that Figma layers cannot
+      take from this mapping yet (expect an UNSUPPORTED_CSS warning).
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .swatch {
+        width: 240px;
+        height: 80px;
+        margin-bottom: 16px;
+      }
+      .to-right {
+        background-image: linear-gradient(to right, #dc2626, #2563eb);
+      }
+      .angled {
+        background-image: linear-gradient(45deg, #18181b 0%, #2563eb 30%, #bfdbfe 100%);
+      }
+      .layered {
+        background-color: #2563eb;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+      }
+      .radial {
+        background-image: radial-gradient(#dc2626, #2563eb);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="swatch to-right"></div>
+    <div class="swatch angled"></div>
+    <div class="swatch layered"></div>
+    <div class="swatch radial"></div>
+  </body>
+</html>
