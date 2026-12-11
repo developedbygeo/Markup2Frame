@@ -8,6 +8,7 @@
     "allow-workspace-create",
     "allow-workspace-open",
     "allow-file-read",
-    "allow-file-write"
+    "allow-file-write",
+    "allow-extract"
   ]
 }

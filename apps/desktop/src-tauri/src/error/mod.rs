@@ -1,26 +1,28 @@
+mod render;
+mod workspace;
+
 use std::io;
 
-use serde::ser::SerializeStruct;
+use serde::ser::SerializeMap;
 use serde::{Serialize, Serializer};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub enum WorkspaceCode {
-    NoneOpen,
-    NotFound,
-    NotADirectory,
-    AlreadyExists,
-    InvalidName,
-    OutsideRoot,
-    PermissionDenied,
-    ReadWriteFailed,
-    WatchFailed,
-}
+pub use render::RenderCode;
+pub use workspace::WorkspaceCode;
+
+use render::render_message;
+use workspace::workspace_message;
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum AppError {
     #[error("{}", workspace_message(*.code, .path))]
     Workspace { code: WorkspaceCode, path: String },
+
+    #[error("{}", render_message(*.code, *.viewport_width, .detail.as_deref()))]
+    Render {
+        code: RenderCode,
+        viewport_width: u32,
+        detail: Option<String>,
+    },
 }
 
 pub type AppResult<T> = Result<T, AppError>;
@@ -30,6 +32,26 @@ impl AppError {
         Self::Workspace {
             code,
             path: path.into(),
+        }
+    }
+
+    pub fn render(code: RenderCode, viewport_width: u32) -> Self {
+        Self::Render {
+            code,
+            viewport_width,
+            detail: None,
+        }
+    }
+
+    pub fn render_with_detail(
+        code: RenderCode,
+        viewport_width: u32,
+        detail: impl Into<String>,
+    ) -> Self {
+        Self::Render {
+            code,
+            viewport_width,
+            detail: Some(detail.into()),
         }
     }
 
@@ -46,48 +68,27 @@ impl AppError {
 
 impl Serialize for AppError {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut fields = serializer.serialize_map(None)?;
+        fields.serialize_entry("message", &self.to_string())?;
+
         match self {
             Self::Workspace { code, path } => {
-                let mut fields = serializer.serialize_struct("AppError", 4)?;
-                fields.serialize_field("kind", "workspace")?;
-                fields.serialize_field("code", code)?;
-                fields.serialize_field("message", &self.to_string())?;
-                fields.serialize_field("path", path)?;
-                fields.end()
+                fields.serialize_entry("kind", "workspace")?;
+                fields.serialize_entry("code", code)?;
+                fields.serialize_entry("path", path)?;
+            }
+            Self::Render {
+                code,
+                viewport_width,
+                detail,
+            } => {
+                fields.serialize_entry("kind", "render")?;
+                fields.serialize_entry("code", code)?;
+                fields.serialize_entry("viewportWidth", viewport_width)?;
+                fields.serialize_entry("detail", detail)?;
             }
         }
-    }
-}
-
-fn workspace_message(code: WorkspaceCode, path: &str) -> String {
-    match code {
-        WorkspaceCode::NoneOpen => {
-            "No workspace is open. Create a workspace or open a folder first.".to_string()
-        }
-        WorkspaceCode::NotFound => {
-            format!("\"{path}\" does not exist. Check the path, or create it first.")
-        }
-        WorkspaceCode::NotADirectory => {
-            format!("\"{path}\" is not a folder. Choose a folder to open as a workspace.")
-        }
-        WorkspaceCode::AlreadyExists => {
-            format!("\"{path}\" already exists. Choose another name, or open that folder.")
-        }
-        WorkspaceCode::InvalidName => format!(
-            "\"{path}\" cannot be used as a workspace name. Use letters, numbers, spaces, dashes and underscores."
-        ),
-        WorkspaceCode::OutsideRoot => format!(
-            "\"{path}\" is outside the workspace. Only files inside the workspace can be used."
-        ),
-        WorkspaceCode::PermissionDenied => format!(
-            "Access to \"{path}\" was denied. Check the permissions of the file or folder."
-        ),
-        WorkspaceCode::ReadWriteFailed => format!(
-            "\"{path}\" could not be read or written. Check that the disk is available and not full."
-        ),
-        WorkspaceCode::WatchFailed => format!(
-            "Changes in \"{path}\" cannot be watched, so the preview would not update. Check that the folder still exists and try opening it again."
-        ),
+        fields.end()
     }
 }
 
@@ -96,7 +97,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn serializes_kind_code_message_and_path() {
+    fn serializes_a_workspace_error_with_kind_code_message_and_path() {
         let error = AppError::workspace(WorkspaceCode::OutsideRoot, "../secret.txt");
 
         let json = serde_json::to_value(&error).expect("serializable");
@@ -105,6 +106,19 @@ mod tests {
         assert_eq!(json["code"], "outsideRoot");
         assert_eq!(json["path"], "../secret.txt");
         assert_eq!(json["message"], error.to_string());
+    }
+
+    #[test]
+    fn serializes_a_render_error_with_its_viewport_and_detail() {
+        let error = AppError::render_with_detail(RenderCode::ScriptFailed, 1440, "boom");
+
+        let json = serde_json::to_value(&error).expect("serializable");
+
+        assert_eq!(json["kind"], "render");
+        assert_eq!(json["code"], "scriptFailed");
+        assert_eq!(json["viewportWidth"], 1440);
+        assert_eq!(json["detail"], "boom");
+        assert!(error.to_string().contains("(boom)"));
     }
 
     #[test]

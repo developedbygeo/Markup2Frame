@@ -53,7 +53,7 @@ fn status_for(error: &AppError) -> StatusCode {
             code: WorkspaceCode::OutsideRoot,
             ..
         } => StatusCode::FORBIDDEN,
-        AppError::Workspace { .. } => StatusCode::NOT_FOUND,
+        _ => StatusCode::NOT_FOUND,
     }
 }
 

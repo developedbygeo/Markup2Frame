@@ -4,9 +4,9 @@
   "version": "../package.json",
   "identifier": "app.markup2frame.desktop",
   "build": {
-    "beforeDevCommand": "pnpm dev",
+    "beforeDevCommand": "pnpm --filter @markup2frame/extractor build && pnpm dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "pnpm build",
+    "beforeBuildCommand": "pnpm --filter @markup2frame/extractor build && pnpm build",
     "frontendDist": "../dist"
   },
   "app": {
