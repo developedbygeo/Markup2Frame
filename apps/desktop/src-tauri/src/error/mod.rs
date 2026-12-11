@@ -1,3 +1,4 @@
+mod asset;
 mod render;
 mod workspace;
 
@@ -6,9 +7,11 @@ use std::io;
 use serde::ser::SerializeMap;
 use serde::{Serialize, Serializer};
 
+pub use asset::AssetCode;
 pub use render::RenderCode;
 pub use workspace::WorkspaceCode;
 
+use asset::asset_message;
 use render::render_message;
 use workspace::workspace_message;
 
@@ -23,6 +26,9 @@ pub enum AppError {
         viewport_width: u32,
         detail: Option<String>,
     },
+
+    #[error("{}", asset_message(*.code, .path))]
+    Asset { code: AssetCode, path: String },
 }
 
 pub type AppResult<T> = Result<T, AppError>;
@@ -30,6 +36,13 @@ pub type AppResult<T> = Result<T, AppError>;
 impl AppError {
     pub fn workspace(code: WorkspaceCode, path: impl Into<String>) -> Self {
         Self::Workspace {
+            code,
+            path: path.into(),
+        }
+    }
+
+    pub fn asset(code: AssetCode, path: impl Into<String>) -> Self {
+        Self::Asset {
             code,
             path: path.into(),
         }
@@ -86,6 +99,11 @@ impl Serialize for AppError {
                 fields.serialize_entry("code", code)?;
                 fields.serialize_entry("viewportWidth", viewport_width)?;
                 fields.serialize_entry("detail", detail)?;
+            }
+            Self::Asset { code, path } => {
+                fields.serialize_entry("kind", "asset")?;
+                fields.serialize_entry("code", code)?;
+                fields.serialize_entry("path", path)?;
             }
         }
         fields.end()

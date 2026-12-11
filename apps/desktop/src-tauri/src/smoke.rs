@@ -6,7 +6,7 @@ use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
 
 use crate::error::AppResult;
-use crate::render::{extract_page, Viewport};
+use crate::pipeline::build_design_tree;
 use crate::workspace::paths::canonical_folder;
 use crate::workspace::ActiveWorkspace;
 
@@ -24,7 +24,7 @@ pub fn run_if_requested(app: &AppHandle) {
 
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
-        let outcome = extract_workspace(&app, Path::new(&workspace)).await;
+        let outcome = convert_workspace(&app, Path::new(&workspace)).await;
         let exit_code = i32::from(outcome.is_err());
         let report = outcome.unwrap_or_else(|error| json!({ "error": error }));
 
@@ -33,8 +33,9 @@ pub fn run_if_requested(app: &AppHandle) {
     });
 }
 
-async fn extract_workspace(app: &AppHandle, workspace: &Path) -> AppResult<Value> {
-    app.state::<ActiveWorkspace>()
-        .open(canonical_folder(workspace)?);
-    extract_page(app, Viewport::with_width(WIDTH)?).await
+async fn convert_workspace(app: &AppHandle, workspace: &Path) -> AppResult<Value> {
+    let workspace_root = canonical_folder(workspace)?;
+    app.state::<ActiveWorkspace>().open(workspace_root.clone());
+
+    build_design_tree(app, workspace_root, WIDTH).await
 }

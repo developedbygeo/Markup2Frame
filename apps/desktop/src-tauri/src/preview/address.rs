@@ -1,7 +1,6 @@
 use tauri::Url;
 
-use crate::preview::SCHEME;
-
+pub const SCHEME: &str = "m2f";
 pub const PAGE_URL: &str = "m2f://localhost/index.html";
 
 const WINDOWS_SCHEME_HOST: &str = "m2f.localhost";

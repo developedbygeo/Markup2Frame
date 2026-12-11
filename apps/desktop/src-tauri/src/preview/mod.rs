@@ -1,3 +1,4 @@
+mod address;
 mod content_type;
 mod serve;
 
@@ -6,7 +7,7 @@ use tauri::{Manager, Runtime, UriSchemeContext};
 
 use crate::workspace::ActiveWorkspace;
 
-pub const SCHEME: &str = "m2f";
+pub use address::{is_workspace_url, PAGE_URL, SCHEME};
 
 pub fn handle<R: Runtime>(
     context: UriSchemeContext<'_, R>,

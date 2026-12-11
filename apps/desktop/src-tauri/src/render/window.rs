@@ -5,9 +5,9 @@ use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder}
 use tokio::sync::mpsc;
 use tokio::time::{sleep, timeout};
 
-use super::navigation::{is_workspace_url, PAGE_URL};
 use super::viewport::Viewport;
 use crate::error::{AppError, AppResult, RenderCode};
+use crate::preview::{is_workspace_url, PAGE_URL};
 
 const RENDER_WINDOW_LABEL: &str = "render";
 const PAGE_LOAD_TIMEOUT: Duration = Duration::from_secs(15);

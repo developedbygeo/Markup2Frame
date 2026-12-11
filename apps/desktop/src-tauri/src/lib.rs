@@ -1,4 +1,6 @@
+mod assets;
 mod error;
+mod pipeline;
 mod preview;
 mod render;
 #[cfg(debug_assertions)]
@@ -20,7 +22,7 @@ pub fn run() {
             workspace::commands::workspace_open,
             workspace::commands::file_read,
             workspace::commands::file_write,
-            render::commands::extract,
+            pipeline::extract,
         ])
         .setup(|_app| {
             #[cfg(debug_assertions)]
