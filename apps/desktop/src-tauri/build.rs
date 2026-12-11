@@ -6,6 +6,10 @@ const APP_COMMANDS: &[&str] = &[
     "file_read",
     "file_write",
     "extract",
+    "publish",
+    "bridge_status",
+    "bridge_token_get",
+    "bridge_token_regenerate",
 ];
 
 const EMBEDDED_FILES: &[&str] = &[

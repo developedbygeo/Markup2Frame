@@ -8,7 +8,12 @@
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": ["none"],
-    "devAllowedDomains": ["http://localhost:48123"],
+    "devAllowedDomains": [
+      "http://localhost:48123",
+      "http://localhost:48124",
+      "http://localhost:48125",
+      "http://localhost:48126"
+    ],
     "reasoning": "Fetches designs from the local Markup2Frame desktop app only."
   }
 }

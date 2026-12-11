@@ -1,4 +1,5 @@
 mod asset;
+mod bridge;
 mod extract;
 mod render;
 mod workspace;
@@ -9,11 +10,13 @@ use serde::ser::SerializeMap;
 use serde::{Serialize, Serializer};
 
 pub use asset::AssetCode;
+pub use bridge::BridgeCode;
 pub use extract::ExtractCode;
 pub use render::RenderCode;
 pub use workspace::WorkspaceCode;
 
 use asset::asset_message;
+use bridge::bridge_message;
 use extract::extract_message;
 use render::render_message;
 use workspace::workspace_message;
@@ -38,6 +41,9 @@ pub enum AppError {
         code: ExtractCode,
         problems: Vec<String>,
     },
+
+    #[error("{}", bridge_message(*.code))]
+    Bridge { code: BridgeCode },
 }
 
 pub type AppResult<T> = Result<T, AppError>;
@@ -55,6 +61,10 @@ impl AppError {
             code,
             path: path.into(),
         }
+    }
+
+    pub fn bridge(code: BridgeCode) -> Self {
+        Self::Bridge { code }
     }
 
     pub fn extract(code: ExtractCode, problems: Vec<String>) -> Self {
@@ -122,6 +132,10 @@ impl Serialize for AppError {
                 fields.serialize_entry("kind", "extract")?;
                 fields.serialize_entry("code", code)?;
                 fields.serialize_entry("problems", problems)?;
+            }
+            Self::Bridge { code } => {
+                fields.serialize_entry("kind", "bridge")?;
+                fields.serialize_entry("code", code)?;
             }
         }
         fields.end()

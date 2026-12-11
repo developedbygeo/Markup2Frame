@@ -9,6 +9,10 @@
     "allow-workspace-open",
     "allow-file-read",
     "allow-file-write",
-    "allow-extract"
+    "allow-extract",
+    "allow-publish",
+    "allow-bridge-status",
+    "allow-bridge-token-get",
+    "allow-bridge-token-regenerate"
   ]
 }
