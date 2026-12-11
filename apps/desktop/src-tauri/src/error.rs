@@ -14,6 +14,7 @@ pub enum WorkspaceCode {
     OutsideRoot,
     PermissionDenied,
     ReadWriteFailed,
+    WatchFailed,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -83,6 +84,9 @@ fn workspace_message(code: WorkspaceCode, path: &str) -> String {
         ),
         WorkspaceCode::ReadWriteFailed => format!(
             "\"{path}\" could not be read or written. Check that the disk is available and not full."
+        ),
+        WorkspaceCode::WatchFailed => format!(
+            "Changes in \"{path}\" cannot be watched, so the preview would not update. Check that the folder still exists and try opening it again."
         ),
     }
 }

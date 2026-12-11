@@ -1,35 +1,38 @@
 use std::path::{Path, PathBuf};
 
-use tauri::{AppHandle, Manager, State};
+use serde::Serialize;
+use tauri::{AppHandle, Emitter, Manager, State};
 
 use super::files::{
     create_workspace, open_workspace, read_workspace_file, write_workspace_file, WorkspaceInfo,
 };
+use super::watcher::{WatchedWorkspace, WorkspaceWatcher};
 use super::ActiveWorkspace;
 use crate::error::{AppError, AppResult, WorkspaceCode};
 
 const WORKSPACES_FOLDER_NAME: &str = "Markup2Frame";
+const MAIN_WINDOW: &str = "main";
+const CHANGED_EVENT: &str = "workspace://changed";
+
+#[derive(Clone, Serialize)]
+struct WorkspaceChanged {
+    paths: Vec<String>,
+}
 
 #[tauri::command]
 pub fn workspace_create(
     app: AppHandle,
-    active: State<'_, ActiveWorkspace>,
     name: String,
     html: Option<String>,
 ) -> AppResult<WorkspaceInfo> {
     let workspace = create_workspace(&workspaces_folder(&app)?, &name, html.as_deref())?;
-    active.open(PathBuf::from(&workspace.path));
-    Ok(workspace)
+    activate(&app, workspace)
 }
 
 #[tauri::command]
-pub fn workspace_open(
-    active: State<'_, ActiveWorkspace>,
-    path: String,
-) -> AppResult<WorkspaceInfo> {
+pub fn workspace_open(app: AppHandle, path: String) -> AppResult<WorkspaceInfo> {
     let workspace = open_workspace(Path::new(&path))?;
-    active.open(PathBuf::from(&workspace.path));
-    Ok(workspace)
+    activate(&app, workspace)
 }
 
 #[tauri::command]
@@ -44,6 +47,18 @@ pub fn file_write(
     contents: String,
 ) -> AppResult<()> {
     write_workspace_file(&active.root()?, &path, &contents)
+}
+
+fn activate(app: &AppHandle, workspace: WorkspaceInfo) -> AppResult<WorkspaceInfo> {
+    let root = PathBuf::from(&workspace.path);
+    let main_window = app.clone();
+    let watcher = WorkspaceWatcher::start(&root, move |paths| {
+        let _ = main_window.emit_to(MAIN_WINDOW, CHANGED_EVENT, WorkspaceChanged { paths });
+    })?;
+
+    app.state::<WatchedWorkspace>().replace(watcher);
+    app.state::<ActiveWorkspace>().open(root);
+    Ok(workspace)
 }
 
 fn workspaces_folder(app: &AppHandle) -> AppResult<PathBuf> {
