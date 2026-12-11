@@ -3,5 +3,11 @@
   "identifier": "default",
   "description": "Main window only. Render windows get no IPC (docs/SECURITY.md).",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": [
+    "core:default",
+    "allow-workspace-create",
+    "allow-workspace-open",
+    "allow-file-read",
+    "allow-file-write"
+  ]
 }
