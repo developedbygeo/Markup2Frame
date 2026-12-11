@@ -4,29 +4,47 @@ import { errorMessageOf } from "@/api/backend-error";
 import { isProgramInstalled } from "@/api/terminal";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { Button } from "@/components/ui/button";
-import type { TerminalPreset } from "@/types";
+import { LOCAL_AGENTS } from "@/features/local-models/local-agents";
+import { LocalAgentDialog } from "@/features/local-models/LocalAgentDialog";
+import type { LocalAgent, TerminalPreset } from "@/types";
 import { cn } from "@/lib/utils";
-import { AGENT_PRESETS, missingProgramHint, SHELL_PRESET } from "./terminal-presets";
+import { AGENT_PRESETS, missingProgramHint, SHELL_PRESET, tabForPreset } from "./terminal-presets";
 import { reduceTerminalTabs, tabsWithOneShell } from "./terminal-tabs";
 import { TerminalView } from "./TerminalView";
 
 export function TerminalDrawer() {
   const [state, dispatch] = useReducer(reduceTerminalTabs, undefined, tabsWithOneShell);
   const [notice, setNotice] = useState<string | null>(null);
+  const [agentToConfigure, setAgentToConfigure] = useState<LocalAgent | null>(null);
 
-  const openPreset = async (preset: TerminalPreset): Promise<void> => {
+  const whenInstalled = async (
+    program: string | null,
+    label: string,
+    installCommand: string | null,
+    start: () => void,
+  ): Promise<void> => {
     try {
-      const canStart = preset.program === null || (await isProgramInstalled(preset.program));
+      const canStart = program === null || (await isProgramInstalled(program));
       if (canStart) {
         setNotice(null);
-        dispatch({ type: "opened", preset });
+        start();
       } else {
-        setNotice(missingProgramHint(preset));
+        setNotice(missingProgramHint({ label, installCommand }));
       }
     } catch (thrown) {
       setNotice(errorMessageOf(thrown));
     }
   };
+
+  const openPreset = (preset: TerminalPreset): Promise<void> =>
+    whenInstalled(preset.program, preset.label, preset.installCommand, () => {
+      dispatch({ type: "opened", tab: tabForPreset(preset) });
+    });
+
+  const configureLocalAgent = (agent: LocalAgent): Promise<void> =>
+    whenInstalled(agent.program, agent.label, agent.installCommand, () => {
+      setAgentToConfigure(agent);
+    });
 
   return (
     <section aria-label="Terminal" className="flex h-full min-h-0 flex-col bg-background">
@@ -81,6 +99,18 @@ export function TerminalDrawer() {
               {preset.label}
             </Button>
           ))}
+          {LOCAL_AGENTS.map((agent) => (
+            <Button
+              key={agent.kind}
+              variant="ghost"
+              size="sm"
+              className="h-6 gap-1 px-2 text-xs"
+              onClick={() => void configureLocalAgent(agent)}
+            >
+              <PlusIcon className="size-3" />
+              {agent.label}
+            </Button>
+          ))}
         </div>
       </header>
 
@@ -105,10 +135,24 @@ export function TerminalDrawer() {
           <TerminalView
             key={tab.key}
             startupCommand={tab.startupCommand}
+            localEndpoint={tab.localEndpoint}
             isActive={tab.key === state.activeKey}
           />
         ))}
       </div>
+
+      {agentToConfigure !== null && (
+        <LocalAgentDialog
+          agent={agentToConfigure}
+          onCancel={() => {
+            setAgentToConfigure(null);
+          }}
+          onStart={(launch) => {
+            setAgentToConfigure(null);
+            dispatch({ type: "opened", tab: launch });
+          }}
+        />
+      )}
     </section>
   );
 }

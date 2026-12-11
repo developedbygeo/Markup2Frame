@@ -6,7 +6,7 @@ const DATA_EVENT = "pty://data";
 const EXIT_EVENT = "pty://exit";
 
 export const terminalBackend: TerminalBackend = {
-  spawn: (size) => callBackend<number>("pty_spawn", { ...size }),
+  spawn: ({ size, localEndpoint }) => callBackend<number>("pty_spawn", { ...size, localEndpoint }),
   write: (id, data) => callBackend("pty_write", { id, data }),
   resize: (id, size) => callBackend("pty_resize", { id, ...size }),
   kill: (id) => callBackend("pty_kill", { id }),

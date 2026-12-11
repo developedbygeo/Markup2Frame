@@ -11,6 +11,7 @@ use super::shell::default_shell;
 use super::terminals::{TerminalId, Terminals};
 use crate::bridge::BridgeState;
 use crate::error::AppResult;
+use crate::local_models::{agent_environment, LocalEndpoint};
 use crate::workspace::ActiveWorkspace;
 
 const MAIN_WINDOW: &str = "main";
@@ -39,6 +40,7 @@ pub fn pty_spawn(
     terminals: State<'_, Terminals>,
     columns: u16,
     rows: u16,
+    local_endpoint: Option<String>,
 ) -> AppResult<TerminalId> {
     let workspace_root = active.root()?;
     let id = terminals.reserve_id();
@@ -52,6 +54,11 @@ pub fn pty_spawn(
             "M2F_BRIDGE_URL".to_string(),
             format!("http://localhost:{port}"),
         ));
+    }
+
+    if let Some(address) = local_endpoint {
+        let endpoint = LocalEndpoint::parse(Some(&address))?;
+        environment.extend(agent_environment(&endpoint));
     }
 
     let session = PtySession::spawn(

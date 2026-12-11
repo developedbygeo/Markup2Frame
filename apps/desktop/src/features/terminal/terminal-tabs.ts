@@ -1,16 +1,16 @@
-import type { TerminalPreset, TerminalTabs, TerminalTabsEvent } from "@/types";
-import { SHELL_PRESET } from "./terminal-presets";
+import type { TerminalTabContent, TerminalTabs, TerminalTabsEvent } from "@/types";
+import { SHELL_PRESET, tabForPreset } from "./terminal-presets";
 
 const NO_TABS: TerminalTabs = { tabs: [], activeKey: null, nextKey: 1 };
 
 export function tabsWithOneShell(): TerminalTabs {
-  return openTab(NO_TABS, SHELL_PRESET);
+  return openTab(NO_TABS, tabForPreset(SHELL_PRESET));
 }
 
 export function reduceTerminalTabs(state: TerminalTabs, event: TerminalTabsEvent): TerminalTabs {
   switch (event.type) {
     case "opened":
-      return openTab(state, event.preset);
+      return openTab(state, event.tab);
     case "closed":
       return closeTab(state, event.key);
     case "activated":
@@ -20,8 +20,8 @@ export function reduceTerminalTabs(state: TerminalTabs, event: TerminalTabsEvent
   }
 }
 
-function openTab(state: TerminalTabs, preset: TerminalPreset): TerminalTabs {
-  const tab = { key: state.nextKey, title: preset.label, startupCommand: preset.program };
+function openTab(state: TerminalTabs, content: TerminalTabContent): TerminalTabs {
+  const tab = { ...content, key: state.nextKey };
 
   return { tabs: [...state.tabs, tab], activeKey: tab.key, nextKey: state.nextKey + 1 };
 }

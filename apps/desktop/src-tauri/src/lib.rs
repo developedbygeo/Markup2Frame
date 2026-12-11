@@ -1,6 +1,7 @@
 mod assets;
 mod bridge;
 mod error;
+mod local_models;
 mod pipeline;
 mod preview;
 mod pty;
@@ -45,6 +46,7 @@ pub fn run() {
             pty::commands::pty_resize,
             pty::commands::pty_kill,
             pty::commands::pty_program_installed,
+            local_models::local_models_list,
         ])
         .on_window_event(|window, event| {
             let main_window_closed =

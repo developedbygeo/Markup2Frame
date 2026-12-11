@@ -1,4 +1,4 @@
-import type { TerminalPreset } from "@/types";
+import type { TerminalPreset, TerminalTabContent } from "@/types";
 
 export const SHELL_PRESET: TerminalPreset = {
   id: "shell",
@@ -22,8 +22,14 @@ export const AGENT_PRESETS: TerminalPreset[] = [
   },
 ];
 
-export function missingProgramHint(preset: TerminalPreset): string {
+export function missingProgramHint(
+  preset: Pick<TerminalPreset, "label" | "installCommand">,
+): string {
   const howToInstall =
     preset.installCommand === null ? "" : ` Install it with "${preset.installCommand}", then`;
   return `${preset.label} is not installed.${howToInstall || " Install it, then"} open this tab again.`;
+}
+
+export function tabForPreset(preset: TerminalPreset): TerminalTabContent {
+  return { title: preset.label, startupCommand: preset.program, localEndpoint: null };
 }

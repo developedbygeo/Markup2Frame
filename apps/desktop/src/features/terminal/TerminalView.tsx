@@ -13,10 +13,11 @@ const TERMINAL_FONT_SIZE = 13;
 
 interface TerminalViewProps {
   startupCommand: string | null;
+  localEndpoint: string | null;
   isActive: boolean;
 }
 
-export function TerminalView({ startupCommand, isActive }: TerminalViewProps) {
+export function TerminalView({ startupCommand, localEndpoint, isActive }: TerminalViewProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const terminalRef = useRef<Terminal | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -39,15 +40,19 @@ export function TerminalView({ startupCommand, isActive }: TerminalViewProps) {
     let wasClosed = false;
     const currentSize = () => ({ columns: terminal.cols, rows: terminal.rows });
 
-    openTerminalSession(terminalBackend, currentSize(), {
-      onOutput: (bytes) => {
-        terminal.write(bytes);
+    openTerminalSession(
+      terminalBackend,
+      { size: currentSize(), localEndpoint },
+      {
+        onOutput: (bytes) => {
+          terminal.write(bytes);
+        },
+        onExit: (exitCode) => {
+          const withCode = exitCode === null ? "" : ` with code ${exitCode}`;
+          terminal.write(`\r\n[The shell exited${withCode}. Close this tab.]\r\n`);
+        },
       },
-      onExit: (exitCode) => {
-        const withCode = exitCode === null ? "" : ` with code ${exitCode}`;
-        terminal.write(`\r\n[The shell exited${withCode}. Close this tab.]\r\n`);
-      },
-    }).then(
+    ).then(
       (opened) => {
         if (wasClosed) {
           void opened.close();
@@ -83,7 +88,7 @@ export function TerminalView({ startupCommand, isActive }: TerminalViewProps) {
       terminal.dispose();
       terminalRef.current = null;
     };
-  }, [startupCommand]);
+  }, [startupCommand, localEndpoint]);
 
   useEffect(() => {
     if (isActive) {

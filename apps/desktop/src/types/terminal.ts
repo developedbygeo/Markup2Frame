@@ -13,10 +13,15 @@ export interface TerminalSize {
   rows: number;
 }
 
+export interface TerminalLaunch {
+  size: TerminalSize;
+  localEndpoint: string | null;
+}
+
 export type StopListening = () => void;
 
 export interface TerminalBackend {
-  spawn: (size: TerminalSize) => Promise<number>;
+  spawn: (launch: TerminalLaunch) => Promise<number>;
   write: (id: number, data: string) => Promise<void>;
   resize: (id: number, size: TerminalSize) => Promise<void>;
   kill: (id: number) => Promise<void>;
@@ -42,10 +47,14 @@ export interface TerminalPreset {
   installCommand: string | null;
 }
 
-export interface TerminalTab {
-  key: number;
+export interface TerminalTabContent {
   title: string;
   startupCommand: string | null;
+  localEndpoint: string | null;
+}
+
+export interface TerminalTab extends TerminalTabContent {
+  key: number;
 }
 
 export interface TerminalTabs {
@@ -55,6 +64,6 @@ export interface TerminalTabs {
 }
 
 export type TerminalTabsEvent =
-  | { type: "opened"; preset: TerminalPreset }
+  | { type: "opened"; tab: TerminalTabContent }
   | { type: "closed"; key: number }
   | { type: "activated"; key: number };

@@ -19,6 +19,7 @@
     "allow-pty-write",
     "allow-pty-resize",
     "allow-pty-kill",
-    "allow-pty-program-installed"
+    "allow-pty-program-installed",
+    "allow-local-models-list"
   ]
 }

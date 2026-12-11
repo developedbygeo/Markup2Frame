@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { TerminalBackend, TerminalData, TerminalExit, TerminalSize } from "@/types";
+import type { TerminalBackend, TerminalData, TerminalExit, TerminalLaunch } from "@/types";
 import { openTerminalSession } from "./terminal-session";
 
-const SIZE: TerminalSize = { columns: 80, rows: 24 };
+const LAUNCH: TerminalLaunch = { size: { columns: 80, rows: 24 }, localEndpoint: null };
 const TERMINAL_ID = 7;
 
 interface FakeBackend extends TerminalBackend {
@@ -26,9 +26,9 @@ function fakeBackend(): FakeBackend {
 
   return {
     calls,
-    spawn: (size) =>
+    spawn: ({ size, localEndpoint }) =>
       new Promise<number>((resolve, reject) => {
-        calls.push(`spawn ${size.columns}x${size.rows}`);
+        calls.push(`spawn ${size.columns}x${size.rows} ${localEndpoint ?? "no local server"}`);
         finishSpawn = (outcome) => {
           if (outcome instanceof Error) {
             reject(outcome);
@@ -86,7 +86,7 @@ function collectingListeners() {
 
 async function openSession(backend: FakeBackend) {
   const collected = collectingListeners();
-  const opening = openTerminalSession(backend, SIZE, collected.listeners);
+  const opening = openTerminalSession(backend, LAUNCH, collected.listeners);
   await untilSpawnStarted(backend);
   backend.finishSpawn(TERMINAL_ID);
   return { session: await opening, ...collected };
@@ -98,7 +98,19 @@ describe("openTerminalSession", () => {
 
     await openSession(backend);
 
-    expect(backend.calls).toEqual(["spawn 80x24"]);
+    expect(backend.calls).toEqual(["spawn 80x24 no local server"]);
+  });
+
+  it("passes the local server address on when the tab runs on a local model", async () => {
+    const backend = fakeBackend();
+    const launch = { ...LAUNCH, localEndpoint: "http://localhost:1234" };
+
+    const opening = openTerminalSession(backend, launch, collectingListeners().listeners);
+    await untilSpawnStarted(backend);
+    backend.finishSpawn(TERMINAL_ID);
+    await opening;
+
+    expect(backend.calls).toEqual(["spawn 80x24 http://localhost:1234"]);
   });
 
   it("delivers the output of its own terminal only", async () => {
@@ -114,7 +126,7 @@ describe("openTerminalSession", () => {
   it("does not lose output that arrives before the terminal id is known", async () => {
     const backend = fakeBackend();
     const { output, listeners } = collectingListeners();
-    const opening = openTerminalSession(backend, SIZE, listeners);
+    const opening = openTerminalSession(backend, LAUNCH, listeners);
     await untilSpawnStarted(backend);
 
     backend.emitData(TERMINAL_ID, "early prompt");
@@ -159,7 +171,7 @@ describe("openTerminalSession", () => {
 
   it("stops listening when the terminal cannot be started", async () => {
     const backend = fakeBackend();
-    const opening = openTerminalSession(backend, SIZE, collectingListeners().listeners);
+    const opening = openTerminalSession(backend, LAUNCH, collectingListeners().listeners);
     await untilSpawnStarted(backend);
 
     backend.finishSpawn(new Error("no shell"));

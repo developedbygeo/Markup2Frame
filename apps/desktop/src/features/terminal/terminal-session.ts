@@ -3,14 +3,14 @@ import type {
   TerminalData,
   TerminalExit,
   TerminalSession,
+  TerminalLaunch,
   TerminalSessionListeners,
-  TerminalSize,
 } from "@/types";
 import { decodeBase64 } from "./base64";
 
 export async function openTerminalSession(
   backend: TerminalBackend,
-  size: TerminalSize,
+  launch: TerminalLaunch,
   listeners: TerminalSessionListeners,
 ): Promise<TerminalSession> {
   let terminalId: number | null = null;
@@ -48,7 +48,7 @@ export async function openTerminalSession(
   };
 
   try {
-    terminalId = await backend.spawn(size);
+    terminalId = await backend.spawn(launch);
   } catch (thrown) {
     stopListening();
     throw thrown;

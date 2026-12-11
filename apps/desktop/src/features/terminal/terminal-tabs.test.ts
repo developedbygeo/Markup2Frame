@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TerminalTabs, TerminalTabsEvent } from "@/types";
-import { AGENT_PRESETS, SHELL_PRESET } from "./terminal-presets";
+import { AGENT_PRESETS, SHELL_PRESET, tabForPreset } from "./terminal-presets";
 import { reduceTerminalTabs, tabsWithOneShell } from "./terminal-tabs";
 
 const [CLAUDE_PRESET] = AGENT_PRESETS;
@@ -10,7 +10,7 @@ function after(...events: TerminalTabsEvent[]): TerminalTabs {
 }
 
 function opened(preset = SHELL_PRESET): TerminalTabsEvent {
-  return { type: "opened", preset };
+  return { type: "opened", tab: tabForPreset(preset) };
 }
 
 function titlesOf(state: TerminalTabs): string[] {
@@ -21,15 +21,34 @@ describe("terminal tabs", () => {
   it("starts with one active shell that runs no command", () => {
     const state = tabsWithOneShell();
 
-    expect(state.tabs).toEqual([{ key: 1, title: "Shell", startupCommand: null }]);
+    expect(state.tabs).toEqual([
+      { key: 1, title: "Shell", startupCommand: null, localEndpoint: null },
+    ]);
     expect(state.activeKey).toBe(1);
   });
 
   it("opens an agent tab that starts the agent and makes it active", () => {
     const state = after(opened(CLAUDE_PRESET));
 
-    expect(state.tabs.at(-1)).toEqual({ key: 2, title: "Claude Code", startupCommand: "claude" });
+    expect(state.tabs.at(-1)).toEqual({
+      key: 2,
+      title: "Claude Code",
+      startupCommand: "claude",
+      localEndpoint: null,
+    });
     expect(state.activeKey).toBe(2);
+  });
+
+  it("keeps the local server address of a tab that runs on a local model", () => {
+    const localTab = {
+      title: "Claude Code · local",
+      startupCommand: "claude --model google/gemma-4-e4b",
+      localEndpoint: "http://localhost:1234",
+    };
+
+    const state = after({ type: "opened", tab: localTab });
+
+    expect(state.tabs.at(-1)).toEqual({ ...localTab, key: 2 });
   });
 
   it("switches to a tab that is open", () => {
