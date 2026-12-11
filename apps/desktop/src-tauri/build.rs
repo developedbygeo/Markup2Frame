@@ -10,6 +10,10 @@ const APP_COMMANDS: &[&str] = &[
     "bridge_status",
     "bridge_token_get",
     "bridge_token_regenerate",
+    "pty_spawn",
+    "pty_write",
+    "pty_resize",
+    "pty_kill",
 ];
 
 const EMBEDDED_FILES: &[&str] = &[

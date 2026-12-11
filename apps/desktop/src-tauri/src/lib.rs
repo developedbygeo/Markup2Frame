@@ -3,6 +3,7 @@ mod bridge;
 mod error;
 mod pipeline;
 mod preview;
+mod pty;
 mod render;
 mod secrets;
 #[cfg(debug_assertions)]
@@ -10,11 +11,14 @@ mod smoke;
 mod validation;
 mod workspace;
 
-use tauri::Manager;
+use tauri::{Manager, WindowEvent};
 
 use pipeline::LastExtraction;
+use pty::Terminals;
 use render::RenderQueue;
 use workspace::{ActiveWorkspace, WatchedWorkspace};
+
+const MAIN_WINDOW: &str = "main";
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -23,6 +27,7 @@ pub fn run() {
         .manage(WatchedWorkspace::default())
         .manage(RenderQueue::default())
         .manage(LastExtraction::default())
+        .manage(Terminals::default())
         .register_uri_scheme_protocol(preview::SCHEME, preview::handle)
         .invoke_handler(tauri::generate_handler![
             workspace::commands::workspace_create,
@@ -34,7 +39,18 @@ pub fn run() {
             bridge::commands::bridge_status,
             bridge::commands::bridge_token_get,
             bridge::commands::bridge_token_regenerate,
+            pty::commands::pty_spawn,
+            pty::commands::pty_write,
+            pty::commands::pty_resize,
+            pty::commands::pty_kill,
         ])
+        .on_window_event(|window, event| {
+            let main_window_closed =
+                window.label() == MAIN_WINDOW && matches!(event, WindowEvent::Destroyed);
+            if main_window_closed {
+                window.state::<Terminals>().close_all();
+            }
+        })
         .setup(|app| {
             let asset_folder = pipeline::asset_cache_folder(app.handle())?;
             app.manage(bridge::start(app.handle(), asset_folder));

@@ -13,6 +13,10 @@
     "allow-publish",
     "allow-bridge-status",
     "allow-bridge-token-get",
-    "allow-bridge-token-regenerate"
+    "allow-bridge-token-regenerate",
+    "allow-pty-spawn",
+    "allow-pty-write",
+    "allow-pty-resize",
+    "allow-pty-kill"
   ]
 }

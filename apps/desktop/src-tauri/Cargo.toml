@@ -23,6 +23,7 @@ jsonschema = { version = "0.65.0", default-features = false }
 keyring = "4.2.0"
 notify-debouncer-full = "0.8.0"
 percent-encoding = "2"
+portable-pty = "0.9.0"
 resvg = "0.51.0"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }

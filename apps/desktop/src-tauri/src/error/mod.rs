@@ -1,6 +1,7 @@
 mod asset;
 mod bridge;
 mod extract;
+mod pty;
 mod render;
 mod workspace;
 
@@ -12,12 +13,14 @@ use serde::{Serialize, Serializer};
 pub use asset::AssetCode;
 pub use bridge::BridgeCode;
 pub use extract::ExtractCode;
+pub use pty::PtyCode;
 pub use render::RenderCode;
 pub use workspace::WorkspaceCode;
 
 use asset::asset_message;
 use bridge::bridge_message;
 use extract::extract_message;
+use pty::pty_message;
 use render::render_message;
 use workspace::workspace_message;
 
@@ -44,6 +47,12 @@ pub enum AppError {
 
     #[error("{}", bridge_message(*.code))]
     Bridge { code: BridgeCode },
+
+    #[error("{}", pty_message(*.code, .detail.as_deref()))]
+    Pty {
+        code: PtyCode,
+        detail: Option<String>,
+    },
 }
 
 pub type AppResult<T> = Result<T, AppError>;
@@ -69,6 +78,17 @@ impl AppError {
 
     pub fn extract(code: ExtractCode, problems: Vec<String>) -> Self {
         Self::Extract { code, problems }
+    }
+
+    pub fn pty(code: PtyCode) -> Self {
+        Self::Pty { code, detail: None }
+    }
+
+    pub fn pty_with_detail(code: PtyCode, detail: impl Into<String>) -> Self {
+        Self::Pty {
+            code,
+            detail: Some(detail.into()),
+        }
     }
 
     pub fn render(code: RenderCode, viewport_width: u32) -> Self {
@@ -136,6 +156,11 @@ impl Serialize for AppError {
             Self::Bridge { code } => {
                 fields.serialize_entry("kind", "bridge")?;
                 fields.serialize_entry("code", code)?;
+            }
+            Self::Pty { code, detail } => {
+                fields.serialize_entry("kind", "pty")?;
+                fields.serialize_entry("code", code)?;
+                fields.serialize_entry("detail", detail)?;
             }
         }
         fields.end()
