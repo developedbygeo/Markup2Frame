@@ -8,14 +8,19 @@ const APP_COMMANDS: &[&str] = &[
     "extract",
 ];
 
-const EXTRACTOR_BUNDLE: &str = "../../../packages/extractor/dist/extractor.iife.js";
+const EMBEDDED_FILES: &[&str] = &[
+    "../../../packages/extractor/dist/extractor.iife.js",
+    "../../../packages/schema/dist/design-tree.schema.json",
+];
 
 fn main() {
-    println!("cargo:rerun-if-changed={EXTRACTOR_BUNDLE}");
-    assert!(
-        Path::new(EXTRACTOR_BUNDLE).is_file(),
-        "The extractor bundle is missing. Run `pnpm --filter @markup2frame/extractor build` first."
-    );
+    for embedded_file in EMBEDDED_FILES {
+        println!("cargo:rerun-if-changed={embedded_file}");
+        assert!(
+            Path::new(embedded_file).is_file(),
+            "{embedded_file} is missing. Run `pnpm build:embedded` first."
+        );
+    }
 
     // Commands listed here are denied to every window unless a capability grants them.
     // Unlisted commands are callable from any window, including ones showing untrusted HTML.

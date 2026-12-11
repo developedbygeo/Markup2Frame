@@ -1,4 +1,5 @@
 mod asset;
+mod extract;
 mod render;
 mod workspace;
 
@@ -8,10 +9,12 @@ use serde::ser::SerializeMap;
 use serde::{Serialize, Serializer};
 
 pub use asset::AssetCode;
+pub use extract::ExtractCode;
 pub use render::RenderCode;
 pub use workspace::WorkspaceCode;
 
 use asset::asset_message;
+use extract::extract_message;
 use render::render_message;
 use workspace::workspace_message;
 
@@ -29,6 +32,12 @@ pub enum AppError {
 
     #[error("{}", asset_message(*.code, .path))]
     Asset { code: AssetCode, path: String },
+
+    #[error("{}", extract_message(*.code, .problems))]
+    Extract {
+        code: ExtractCode,
+        problems: Vec<String>,
+    },
 }
 
 pub type AppResult<T> = Result<T, AppError>;
@@ -46,6 +55,10 @@ impl AppError {
             code,
             path: path.into(),
         }
+    }
+
+    pub fn extract(code: ExtractCode, problems: Vec<String>) -> Self {
+        Self::Extract { code, problems }
     }
 
     pub fn render(code: RenderCode, viewport_width: u32) -> Self {
@@ -104,6 +117,11 @@ impl Serialize for AppError {
                 fields.serialize_entry("kind", "asset")?;
                 fields.serialize_entry("code", code)?;
                 fields.serialize_entry("path", path)?;
+            }
+            Self::Extract { code, problems } => {
+                fields.serialize_entry("kind", "extract")?;
+                fields.serialize_entry("code", code)?;
+                fields.serialize_entry("problems", problems)?;
             }
         }
         fields.end()

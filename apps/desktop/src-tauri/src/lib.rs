@@ -5,6 +5,7 @@ mod preview;
 mod render;
 #[cfg(debug_assertions)]
 mod smoke;
+mod validation;
 mod workspace;
 
 use render::RenderQueue;

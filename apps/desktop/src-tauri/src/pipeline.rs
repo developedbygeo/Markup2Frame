@@ -6,6 +6,7 @@ use tauri::{AppHandle, Manager, State};
 use crate::assets::{resolve_assets, AssetCache};
 use crate::error::{AppError, AppResult, AssetCode};
 use crate::render::{extract_page, Viewport};
+use crate::validation::validate_design_tree;
 use crate::workspace::ActiveWorkspace;
 
 const ASSET_CACHE_FOLDER: &str = ".m2f/cache/assets";
@@ -29,7 +30,9 @@ pub async fn build_design_tree(
 
     let resolving = tauri::async_runtime::spawn_blocking(move || {
         let cache = AssetCache::in_folder(&cache_folder)?;
-        resolve_assets(extraction, &workspace_root, &cache)
+        let tree = resolve_assets(extraction, &workspace_root, &cache)?;
+        validate_design_tree(&tree)?;
+        Ok(tree)
     });
     resolving
         .await

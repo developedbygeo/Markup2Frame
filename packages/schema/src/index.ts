@@ -4,6 +4,7 @@ export * from "./schemas/paint.ts";
 export * from "./schemas/primitives.ts";
 export * from "./schemas/text.ts";
 export * from "./schemas/tree.ts";
+export * from "./json-schema.ts";
 export * from "./parse.ts";
 export * from "./run-coverage.ts";
 export * from "./warnings.ts";

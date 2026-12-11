@@ -11,6 +11,7 @@
     "./version": "./src/version.ts"
   },
   "scripts": {
+    "build": "node scripts/generate-json-schema.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
