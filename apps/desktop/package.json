@@ -13,6 +13,9 @@
     "tauri": "tauri"
   },
   "dependencies": {
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
     "@hookform/resolvers": "^7.0.12",
     "@markup2frame/schema": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
@@ -21,6 +24,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
+    "codemirror": "^6.0.2",
     "lucide-react": "^1.89.0",
     "radix-ui": "^1.8.4",
     "react": "^19.3.1",
