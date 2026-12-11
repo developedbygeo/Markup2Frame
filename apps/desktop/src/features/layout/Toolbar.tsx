@@ -1,5 +1,6 @@
 import { PanelLeftCloseIcon, PanelLeftOpenIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SendToFigmaButton } from "@/features/design/SendToFigmaButton";
 import { SwitchWorkspaceDialog } from "@/features/workspace/SwitchWorkspaceDialog";
 
 interface ToolbarProps {
@@ -25,6 +26,9 @@ export function Toolbar({ viewportWidth, isEditorOpen, onToggleEditor }: Toolbar
       </Button>
       <SwitchWorkspaceDialog />
       <span className="text-xs text-muted-foreground">Viewport {viewportWidth} px</span>
+      <div className="ml-auto">
+        <SendToFigmaButton />
+      </div>
     </header>
   );
 }

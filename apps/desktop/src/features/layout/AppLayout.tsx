@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { usePanelRef } from "react-resizable-panels";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
+import { ErrorBanner } from "@/components/ErrorBanner";
+import { DesignProvider } from "@/features/design/DesignProvider";
+import { useDesign } from "@/features/design/use-design";
 import { EditorPane } from "@/features/editor/EditorPane";
 import { LivePreview } from "@/features/preview/LivePreview";
 import { DEFAULT_VIEWPORT_WIDTH } from "@/features/preview/preview-frame";
@@ -14,6 +17,17 @@ const PREVIEW_MIN_SIZE = "25%";
 
 export function AppLayout() {
   const { workspace } = useWorkspace();
+
+  return (
+    <DesignProvider key={workspace?.path} viewportWidth={DEFAULT_VIEWPORT_WIDTH}>
+      <Workbench />
+    </DesignProvider>
+  );
+}
+
+function Workbench() {
+  const { workspace } = useWorkspace();
+  const design = useDesign();
   const editorPanelRef = usePanelRef();
   const [isEditorOpen, setIsEditorOpen] = useState(true);
 
@@ -36,6 +50,11 @@ export function AppLayout() {
         isEditorOpen={isEditorOpen}
         onToggleEditor={toggleEditor}
       />
+      {design.errorMessage !== null && (
+        <div className="border-b p-2">
+          <ErrorBanner message={design.errorMessage} onDismiss={design.dismissError} />
+        </div>
+      )}
       <main className="min-h-0 flex-1">
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel
