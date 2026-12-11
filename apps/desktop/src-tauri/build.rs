@@ -14,6 +14,7 @@ const APP_COMMANDS: &[&str] = &[
     "pty_write",
     "pty_resize",
     "pty_kill",
+    "pty_program_installed",
 ];
 
 const EMBEDDED_FILES: &[&str] = &[

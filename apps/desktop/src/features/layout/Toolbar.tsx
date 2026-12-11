@@ -1,4 +1,4 @@
-import { PanelLeftCloseIcon, PanelLeftOpenIcon } from "lucide-react";
+import { PanelLeftCloseIcon, PanelLeftOpenIcon, SquareTerminalIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SendToFigmaButton } from "@/features/design/SendToFigmaButton";
 import { SwitchWorkspaceDialog } from "@/features/workspace/SwitchWorkspaceDialog";
@@ -6,10 +6,18 @@ import { SwitchWorkspaceDialog } from "@/features/workspace/SwitchWorkspaceDialo
 interface ToolbarProps {
   viewportWidth: number;
   isEditorOpen: boolean;
+  isTerminalOpen: boolean;
   onToggleEditor: () => void;
+  onToggleTerminal: () => void;
 }
 
-export function Toolbar({ viewportWidth, isEditorOpen, onToggleEditor }: ToolbarProps) {
+export function Toolbar({
+  viewportWidth,
+  isEditorOpen,
+  isTerminalOpen,
+  onToggleEditor,
+  onToggleTerminal,
+}: ToolbarProps) {
   const EditorIcon = isEditorOpen ? PanelLeftCloseIcon : PanelLeftOpenIcon;
 
   return (
@@ -26,7 +34,18 @@ export function Toolbar({ viewportWidth, isEditorOpen, onToggleEditor }: Toolbar
       </Button>
       <SwitchWorkspaceDialog />
       <span className="text-xs text-muted-foreground">Viewport {viewportWidth} px</span>
-      <div className="ml-auto">
+
+      <div className="ml-auto flex items-center gap-2">
+        <Button
+          variant={isTerminalOpen ? "secondary" : "ghost"}
+          size="sm"
+          aria-pressed={isTerminalOpen}
+          title="Toggle the terminal (Ctrl+`)"
+          onClick={onToggleTerminal}
+        >
+          <SquareTerminalIcon />
+          Terminal
+        </Button>
         <SendToFigmaButton />
       </div>
     </header>

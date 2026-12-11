@@ -18,6 +18,7 @@
     "allow-pty-spawn",
     "allow-pty-write",
     "allow-pty-resize",
-    "allow-pty-kill"
+    "allow-pty-kill",
+    "allow-pty-program-installed"
   ]
 }

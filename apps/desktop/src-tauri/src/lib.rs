@@ -44,6 +44,7 @@ pub fn run() {
             pty::commands::pty_write,
             pty::commands::pty_resize,
             pty::commands::pty_kill,
+            pty::commands::pty_program_installed,
         ])
         .on_window_event(|window, event| {
             let main_window_closed =

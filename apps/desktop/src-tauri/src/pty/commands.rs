@@ -5,6 +5,7 @@ use base64::Engine;
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, State};
 
+use super::programs::is_program_installed;
 use super::session::{PtySession, SessionListeners, TerminalSize};
 use super::shell::default_shell;
 use super::terminals::{TerminalId, Terminals};
@@ -82,6 +83,11 @@ pub fn pty_resize(
 #[tauri::command]
 pub fn pty_kill(terminals: State<'_, Terminals>, id: TerminalId) {
     terminals.close(id);
+}
+
+#[tauri::command]
+pub fn pty_program_installed(program: String) -> bool {
+    is_program_installed(&program)
 }
 
 fn listeners_for(app: &AppHandle, id: TerminalId) -> SessionListeners {

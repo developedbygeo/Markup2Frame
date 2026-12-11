@@ -1,5 +1,8 @@
+#[cfg(not(windows))]
 use std::env;
-use std::path::Path;
+
+#[cfg(windows)]
+use super::programs::is_program_installed;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ShellCommand {
@@ -18,7 +21,7 @@ impl ShellCommand {
 
 #[cfg(windows)]
 pub fn default_shell() -> ShellCommand {
-    windows_shell(is_on_path)
+    windows_shell(is_program_installed)
 }
 
 #[cfg(not(windows))]
@@ -28,15 +31,15 @@ pub fn default_shell() -> ShellCommand {
 
 #[cfg(any(windows, test))]
 fn windows_shell(is_installed: impl Fn(&str) -> bool) -> ShellCommand {
-    const MODERN_POWERSHELL: &str = "pwsh.exe";
-    const BUILT_IN_POWERSHELL: &str = "powershell.exe";
+    const MODERN_POWERSHELL: &str = "pwsh";
+    const BUILT_IN_POWERSHELL: &str = "powershell";
 
     let program = if is_installed(MODERN_POWERSHELL) {
         MODERN_POWERSHELL
     } else {
         BUILT_IN_POWERSHELL
     };
-    ShellCommand::new(program, &["-NoLogo"])
+    ShellCommand::new(&format!("{program}.exe"), &["-NoLogo"])
 }
 
 #[cfg(any(not(windows), test))]
@@ -49,25 +52,13 @@ fn unix_shell(login_shell: Option<&str>) -> ShellCommand {
     ShellCommand::new(program, &["-l"])
 }
 
-#[cfg(any(windows, test))]
-fn is_on_path(program: &str) -> bool {
-    env::var_os("PATH")
-        .is_some_and(|path| env::split_paths(&path).any(|folder| is_file_in(&folder, program)))
-}
-
-#[cfg(any(windows, test))]
-fn is_file_in(folder: &Path, program: &str) -> bool {
-    folder.join(program).is_file()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::fs;
 
     #[test]
     fn prefers_modern_powershell_when_it_is_installed() {
-        let shell = windows_shell(|program| program == "pwsh.exe");
+        let shell = windows_shell(|program| program == "pwsh");
 
         assert_eq!(shell, ShellCommand::new("pwsh.exe", &["-NoLogo"]));
     }
@@ -92,19 +83,5 @@ mod tests {
         for unset in [None, Some("")] {
             assert_eq!(unix_shell(unset), ShellCommand::new("/bin/sh", &["-l"]));
         }
-    }
-
-    #[test]
-    fn finds_a_program_only_in_the_folder_that_has_it() {
-        let folder = tempfile::tempdir().expect("temp dir");
-        fs::write(folder.path().join("tool.exe"), b"").expect("file");
-
-        assert!(is_file_in(folder.path(), "tool.exe"));
-        assert!(!is_file_in(folder.path(), "missing.exe"));
-    }
-
-    #[test]
-    fn does_not_find_a_program_that_is_not_on_the_path() {
-        assert!(!is_on_path("this-program-does-not-exist-anywhere.exe"));
     }
 }
