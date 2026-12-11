@@ -11,6 +11,7 @@ export default tseslint.config(
       "**/target/**",
       "apps/desktop/src-tauri/gen/**",
       "fixtures/**",
+      "apps/desktop/src/components/ui/**",
       "spikes/**",
       "templates/**",
     ],

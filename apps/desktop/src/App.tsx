@@ -1,7 +1,17 @@
+import { AppLayout } from "@/features/layout/AppLayout";
+import { useWorkspace } from "@/features/workspace/use-workspace";
+import { WelcomeScreen } from "@/features/workspace/WelcomeScreen";
+import { WorkspaceProvider } from "@/features/workspace/WorkspaceProvider";
+
 export function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background text-foreground">
-      <h1 className="text-2xl font-semibold">Markup2Frame</h1>
-    </main>
+    <WorkspaceProvider>
+      <Workbench />
+    </WorkspaceProvider>
   );
+}
+
+function Workbench() {
+  const { workspace } = useWorkspace();
+  return workspace === null ? <WelcomeScreen /> : <AppLayout />;
 }
