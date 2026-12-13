@@ -13,6 +13,10 @@ export interface FigmaApi<Layer> {
   pause: () => Promise<void>;
 }
 
+export interface FigmaAdapter extends FigmaApi<SceneNode> {
+  createdNodes: SceneNode[];
+}
+
 export interface BuildWarning {
   code: string;
   message: string;

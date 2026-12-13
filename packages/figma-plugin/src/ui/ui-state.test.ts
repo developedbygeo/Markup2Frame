@@ -1,0 +1,123 @@
+import { describe, expect, it } from "vitest";
+import type { UiEvent, UiState } from "../types/index.ts";
+import {
+  canConnect,
+  connectionNoticeFor,
+  DEFAULT_CONNECTION,
+  INITIAL_UI_STATE,
+  isBusy,
+  reduceUiState,
+} from "./ui-state.ts";
+
+const SAVED_CONNECTION = { port: 48125, token: "saved-token", autoPull: true };
+const REPORT = { nodeCount: 3, warnings: [] };
+
+function after(...events: UiEvent[]): UiState {
+  return events.reduce(reduceUiState, INITIAL_UI_STATE);
+}
+
+describe("connection", () => {
+  it("starts with the first port and no token", () => {
+    expect(INITIAL_UI_STATE.connection).toEqual({ port: 48123, token: "", autoPull: false });
+  });
+
+  it("uses the saved connection once it was loaded", () => {
+    const state = after({ type: "connectionLoaded", connection: SAVED_CONNECTION });
+
+    expect(state).toMatchObject({ connection: SAVED_CONNECTION, hasLoadedConnection: true });
+  });
+
+  it("keeps the defaults when nothing was saved", () => {
+    const state = after({ type: "connectionLoaded", connection: null });
+
+    expect(state).toMatchObject({ connection: DEFAULT_CONNECTION, hasLoadedConnection: true });
+  });
+
+  it("clears an old notice when the connection is edited", () => {
+    const state = after(
+      { type: "connectionNoticed", notice: "The app rejected the token." },
+      { type: "connectionEdited", connection: SAVED_CONNECTION },
+    );
+
+    expect(state.connectionNotice).toBeNull();
+  });
+
+  it("can only connect once a token was entered", () => {
+    expect(canConnect(DEFAULT_CONNECTION)).toBe(false);
+    expect(canConnect({ ...DEFAULT_CONNECTION, token: "   " })).toBe(false);
+    expect(canConnect(SAVED_CONNECTION)).toBe(true);
+  });
+});
+
+describe("building", () => {
+  it("is busy while getting and building a design", () => {
+    expect(isBusy(after({ type: "preparing" }))).toBe(true);
+    expect(isBusy(after({ type: "preparing" }, { type: "buildStarted" }))).toBe(true);
+    expect(isBusy(INITIAL_UI_STATE)).toBe(false);
+  });
+
+  it("shows progress as it arrives", () => {
+    const progress = { builtNodes: 200, totalNodes: 450 };
+
+    const state = after({ type: "buildStarted" }, { type: "progressed", progress });
+
+    expect(state.phase).toEqual({ name: "building", progress });
+  });
+
+  it("remembers which design it built, so it is not built again", () => {
+    const state = after({ type: "buildStarted" }, { type: "built", etag: '"abc"', report: REPORT });
+
+    expect(state.phase).toEqual({ name: "built", report: REPORT });
+    expect(state.lastBuiltEtag).toBe('"abc"');
+    expect(isBusy(state)).toBe(false);
+  });
+
+  it("keeps the last pulled design in mind after building a pasted one", () => {
+    const state = after(
+      { type: "built", etag: '"abc"', report: REPORT },
+      { type: "built", etag: null, report: REPORT },
+    );
+
+    expect(state.lastBuiltEtag).toBe('"abc"');
+  });
+
+  it("shows why a build failed", () => {
+    const state = after({ type: "preparing" }, { type: "failed", messages: ["Not valid JSON."] });
+
+    expect(state.phase).toEqual({ name: "failed", messages: ["Not valid JSON."] });
+  });
+
+  it("stops waiting when the app had nothing to give", () => {
+    const state = after(
+      { type: "preparing" },
+      { type: "connectionNoticed", notice: "The app has not sent a design yet." },
+    );
+
+    expect(state.phase).toEqual({ name: "idle" });
+    expect(state.connectionNotice).toBe("The app has not sent a design yet.");
+  });
+
+  it("keeps the last result on screen when a background check finds nothing new", () => {
+    const state = after(
+      { type: "built", etag: '"abc"', report: REPORT },
+      { type: "connectionNoticed", notice: null },
+    );
+
+    expect(state.phase.name).toBe("built");
+  });
+});
+
+describe("connectionNoticeFor", () => {
+  it.each([
+    ["rejected", /rejected the token/],
+    ["unreachable", /not answering/],
+    ["nothingSent", /has not sent a design/],
+    ["unchanged", /already built/],
+  ] as const)("explains %s", (kind, expected) => {
+    expect(connectionNoticeFor({ kind })).toMatch(expected);
+  });
+
+  it("has nothing to say about a design that is ready or invalid", () => {
+    expect(connectionNoticeFor({ kind: "invalid", errors: [] })).toBeNull();
+  });
+});

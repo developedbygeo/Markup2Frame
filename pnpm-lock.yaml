@@ -148,10 +148,22 @@ importers:
       '@markup2frame/schema':
         specifier: workspace:*
         version: link:../schema
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
     devDependencies:
       '@figma/plugin-typings':
         specifier: ^1.143.0
         version: 1.143.0
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
