@@ -6,8 +6,12 @@ import { callBackend } from "./call-backend";
 
 const CHANGED_EVENT = "workspace://changed";
 
-export function createWorkspace(name: string, html?: string): Promise<WorkspaceInfo> {
-  return callBackend<WorkspaceInfo>("workspace_create", { name, html });
+export function createWorkspace(
+  name: string,
+  html?: string,
+  folder?: string,
+): Promise<WorkspaceInfo> {
+  return callBackend<WorkspaceInfo>("workspace_create", { name, html, folder });
 }
 
 export function openWorkspace(path: string): Promise<WorkspaceInfo> {

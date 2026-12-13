@@ -9,12 +9,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { useSettings } from "@/features/settings/use-settings";
 import { useWorkspace } from "@/features/workspace/use-workspace";
 import type { LocalAgent, LocalAgentLaunch, LocalModel } from "@/types";
 import {
   buildLocalAgentLaunch,
   contextWarning,
-  DEFAULT_LOCAL_ENDPOINT,
   describeModel,
   pickInitialModelId,
 } from "./local-agents";
@@ -28,7 +28,8 @@ interface LocalAgentDialogProps {
 }
 
 export function LocalAgentDialog({ agent, onStart, onCancel }: LocalAgentDialogProps) {
-  const { state, retry } = useLocalModels(DEFAULT_LOCAL_ENDPOINT);
+  const { localEndpoint } = useSettings().settings;
+  const { state, retry } = useLocalModels(localEndpoint);
 
   return (
     <Dialog
@@ -76,15 +77,14 @@ interface ModelChoiceProps {
 
 function ModelChoice({ agent, models, onStart }: ModelChoiceProps) {
   const { workspace } = useWorkspace();
+  const { localEndpoint, localModelId } = useSettings().settings;
   const workspacePath = workspace?.path ?? "";
   const [modelId, setModelId] = useState(() =>
-    pickInitialModelId(models, loadRememberedModelId(localStorage, workspacePath)),
+    pickInitialModelId(models, loadRememberedModelId(localStorage, workspacePath) ?? localModelId),
   );
   const chosenModel = models.find((model) => model.id === modelId);
   const launch =
-    chosenModel === undefined
-      ? null
-      : buildLocalAgentLaunch(agent, chosenModel.id, DEFAULT_LOCAL_ENDPOINT);
+    chosenModel === undefined ? null : buildLocalAgentLaunch(agent, chosenModel.id, localEndpoint);
   const warning = chosenModel === undefined ? null : contextWarning(chosenModel);
 
   if (models.length === 0) {

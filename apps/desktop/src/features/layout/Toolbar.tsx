@@ -1,6 +1,7 @@
 import { PanelLeftCloseIcon, PanelLeftOpenIcon, SquareTerminalIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SendToFigmaButton } from "@/features/design/SendToFigmaButton";
+import { SettingsDialog } from "@/features/settings/SettingsDialog";
 import { SwitchWorkspaceDialog } from "@/features/workspace/SwitchWorkspaceDialog";
 
 interface ToolbarProps {
@@ -47,6 +48,7 @@ export function Toolbar({
           Terminal
         </Button>
         <SendToFigmaButton />
+        <SettingsDialog />
       </div>
     </header>
   );

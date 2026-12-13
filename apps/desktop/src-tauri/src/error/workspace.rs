@@ -8,6 +8,7 @@ pub enum WorkspaceCode {
     NotADirectory,
     AlreadyExists,
     InvalidName,
+    FolderNotAbsolute,
     OutsideRoot,
     PermissionDenied,
     ReadWriteFailed,
@@ -30,6 +31,9 @@ pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
         }
         WorkspaceCode::InvalidName => format!(
             "\"{path}\" cannot be used as a workspace name. Use letters, numbers, spaces, dashes and underscores."
+        ),
+        WorkspaceCode::FolderNotAbsolute => format!(
+            "\"{path}\" is not a full folder path. Choose the workspaces folder with the Browse button in settings."
         ),
         WorkspaceCode::OutsideRoot => format!(
             "\"{path}\" is outside the workspace. Only files inside the workspace can be used."

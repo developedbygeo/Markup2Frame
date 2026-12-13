@@ -5,6 +5,7 @@ import { bundleExtractor, extractFixture } from "./testing/browser-extraction.ts
 import { fixtureSnapshotPath, listFixtureNames } from "./testing/fixtures.ts";
 
 const BROWSER_START_TIMEOUT = 60_000;
+const BROWSER_STOP_TIMEOUT = 60_000;
 const EXTRACTION_TIMEOUT = 30_000;
 const FIXED_CAPTURE_TIME = "2026-01-01T00:00:00.000Z";
 
@@ -19,7 +20,7 @@ describe("extracted trees in chromium", () => {
 
   afterAll(async () => {
     await browser.close();
-  });
+  }, BROWSER_STOP_TIMEOUT);
 
   it.each(listFixtureNames())(
     "match the committed snapshot for the %s fixture",

@@ -18,6 +18,19 @@ pub fn canonical_folder(path: &Path) -> AppResult<PathBuf> {
     }
 }
 
+pub fn absolute_folder(folder: &str) -> AppResult<PathBuf> {
+    let path = PathBuf::from(folder.trim());
+
+    if path.is_absolute() {
+        Ok(path)
+    } else {
+        Err(AppError::workspace(
+            WorkspaceCode::FolderNotAbsolute,
+            folder,
+        ))
+    }
+}
+
 pub fn resolve_existing(root: &Path, relative: &str) -> AppResult<PathBuf> {
     let candidate = root.join(checked_relative_path(relative)?);
     let canonical =
@@ -194,6 +207,28 @@ mod tests {
             resolve_for_write(&workspace.root, "../created.txt"),
             Err(outside_root("../created.txt"))
         );
+    }
+
+    #[test]
+    fn accepts_a_full_folder_path_and_trims_it() {
+        let workspace = workspace();
+        let padded = format!("  {}  ", workspace.root.display());
+
+        assert_eq!(absolute_folder(&padded), Ok(workspace.root.clone()));
+    }
+
+    #[test]
+    fn rejects_a_folder_that_is_not_a_full_path() {
+        for folder in ["", "designs", "../designs", "./here"] {
+            assert_eq!(
+                absolute_folder(folder),
+                Err(AppError::workspace(
+                    WorkspaceCode::FolderNotAbsolute,
+                    folder
+                )),
+                "{folder:?}"
+            );
+        }
     }
 
     #[test]

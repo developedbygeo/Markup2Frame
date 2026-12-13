@@ -6,6 +6,7 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use super::files::{
     create_workspace, open_workspace, read_workspace_file, write_workspace_file, WorkspaceInfo,
 };
+use super::paths::absolute_folder;
 use super::watcher::{WatchedWorkspace, WorkspaceWatcher};
 use super::ActiveWorkspace;
 use crate::error::{AppError, AppResult, WorkspaceCode};
@@ -24,8 +25,13 @@ pub fn workspace_create(
     app: AppHandle,
     name: String,
     html: Option<String>,
+    folder: Option<String>,
 ) -> AppResult<WorkspaceInfo> {
-    let workspace = create_workspace(&workspaces_folder(&app)?, &name, html.as_deref())?;
+    let workspaces_folder = match folder {
+        Some(chosen) => absolute_folder(&chosen)?,
+        None => default_workspaces_folder(&app)?,
+    };
+    let workspace = create_workspace(&workspaces_folder, &name, html.as_deref())?;
     activate(&app, workspace)
 }
 
@@ -61,7 +67,7 @@ fn activate(app: &AppHandle, workspace: WorkspaceInfo) -> AppResult<WorkspaceInf
     Ok(workspace)
 }
 
-fn workspaces_folder(app: &AppHandle) -> AppResult<PathBuf> {
+fn default_workspaces_folder(app: &AppHandle) -> AppResult<PathBuf> {
     app.path()
         .home_dir()
         .map(|home| home.join(WORKSPACES_FOLDER_NAME))

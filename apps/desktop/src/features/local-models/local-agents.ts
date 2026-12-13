@@ -1,7 +1,5 @@
 import type { LocalAgent, LocalAgentLaunch, LocalModel } from "@/types";
 
-export const DEFAULT_LOCAL_ENDPOINT = "http://localhost:1234";
-
 export const LOCAL_AGENTS: LocalAgent[] = [
   {
     kind: "claude",

@@ -9,6 +9,7 @@ import { findFrame, findRect, findText, textNodes } from "./testing/tree-queries
 import type { ExtractionResult } from "./types/index.ts";
 
 const BROWSER_START_TIMEOUT = 60_000;
+const BROWSER_STOP_TIMEOUT = 60_000;
 const EXTRACTION_TIMEOUT = 30_000;
 const WHITE = { r: 1, g: 1, b: 1, a: 1 };
 
@@ -29,7 +30,7 @@ describe.each([
 
   afterAll(async () => {
     await browser.close();
-  });
+  }, BROWSER_STOP_TIMEOUT);
 
   it.each(listFixtureNames())(
     "produces a valid Design Tree for the %s fixture",

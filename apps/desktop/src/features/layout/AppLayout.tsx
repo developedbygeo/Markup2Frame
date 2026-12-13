@@ -5,7 +5,7 @@ import { DesignProvider } from "@/features/design/DesignProvider";
 import { useDesign } from "@/features/design/use-design";
 import { EditorPane } from "@/features/editor/EditorPane";
 import { LivePreview } from "@/features/preview/LivePreview";
-import { DEFAULT_VIEWPORT_WIDTH } from "@/features/preview/preview-frame";
+import { useSettings } from "@/features/settings/use-settings";
 import { useTerminalShortcut } from "@/features/terminal/terminal-shortcut";
 import { TerminalDrawer } from "@/features/terminal/TerminalDrawer";
 import { useWorkspace } from "@/features/workspace/use-workspace";
@@ -23,9 +23,10 @@ const COLLAPSED_SIZE = "0%";
 
 export function AppLayout() {
   const { workspace } = useWorkspace();
+  const { viewportWidth } = useSettings().settings;
 
   return (
-    <DesignProvider key={workspace?.path} viewportWidth={DEFAULT_VIEWPORT_WIDTH}>
+    <DesignProvider key={workspace?.path} viewportWidth={viewportWidth}>
       <Workbench />
     </DesignProvider>
   );
@@ -34,6 +35,7 @@ export function AppLayout() {
 function Workbench() {
   const { workspace } = useWorkspace();
   const design = useDesign();
+  const { viewportWidth } = useSettings().settings;
   const editor = useCollapsiblePanel(true);
   const terminal = useCollapsiblePanel(false, TERMINAL_OPEN_SIZE);
   const [terminalWasOpened, setTerminalWasOpened] = useState(false);
@@ -42,7 +44,7 @@ function Workbench() {
   return (
     <div className="flex h-screen flex-col bg-background text-foreground">
       <Toolbar
-        viewportWidth={DEFAULT_VIEWPORT_WIDTH}
+        viewportWidth={viewportWidth}
         isEditorOpen={editor.isOpen}
         isTerminalOpen={terminal.isOpen}
         onToggleEditor={editor.toggle}
@@ -69,7 +71,7 @@ function Workbench() {
               </ResizablePanel>
               <ResizableHandle />
               <ResizablePanel minSize={PREVIEW_MIN_SIZE}>
-                <LivePreview viewportWidth={DEFAULT_VIEWPORT_WIDTH} />
+                <LivePreview viewportWidth={viewportWidth} />
               </ResizablePanel>
             </ResizablePanelGroup>
           </ResizablePanel>
