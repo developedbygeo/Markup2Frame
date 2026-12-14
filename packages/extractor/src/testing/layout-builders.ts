@@ -33,7 +33,7 @@ export function layoutChild(
   return {
     id,
     box,
-    hint: { isOutOfFlow: false, flexGrow: 0, alignSelf: "auto", ...hint },
+    hint: { isOutOfFlow: false, flexGrow: 0, alignSelf: "auto", paintLayer: 0, ...hint },
     fillableAxes,
   };
 }

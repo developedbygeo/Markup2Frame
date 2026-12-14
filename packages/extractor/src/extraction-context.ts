@@ -1,4 +1,5 @@
 import type { AssetId, TextRun } from "@markup2frame/schema/types";
+import { createFontAvailabilityCheck } from "./dom/font-availability.ts";
 import type { ExtractionContext } from "./types/index.ts";
 
 export function createExtractionContext(): ExtractionContext {
@@ -11,6 +12,7 @@ export function createExtractionContext(): ExtractionContext {
     registerImage,
     warnUnsupported,
     recordFont,
+    isFontAvailable: createFontAvailabilityCheck(),
   };
   let createdNodeCount = 0;
 

@@ -69,6 +69,11 @@ textarea {
   resize: vertical;
 }
 
+.field > .hint {
+  color: var(--figma-color-text-warning, #b45309);
+  font-weight: 400;
+}
+
 .checkbox {
   display: flex;
   align-items: flex-start;

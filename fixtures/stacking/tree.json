@@ -1,0 +1,274 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: stacking",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: stacking",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.panel",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "panel"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 400,
+          "height": 200,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.0784313725490196,
+                "g": 0.3254901960784314,
+                "b": 0.17647058823529413,
+                "a": 1
+              }
+            }
+          ],
+          "clipsContent": true,
+          "children": [
+            {
+              "id": "n5",
+              "name": "::after",
+              "source": {
+                "tag": "::after"
+              },
+              "type": "FRAME",
+              "x": -40,
+              "y": 60,
+              "width": 160,
+              "height": 160,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.984313725490196,
+                    "g": 0.44313725490196076,
+                    "b": 0.5215686274509804,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                80,
+                80,
+                80,
+                80
+              ],
+              "children": []
+            },
+            {
+              "id": "n3",
+              "name": "div.content",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "content"
+                ]
+              },
+              "type": "FRAME",
+              "x": 24,
+              "y": 24,
+              "width": 352,
+              "height": 56,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1,
+                    "a": 1
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "id": "n4",
+                  "type": "TEXT",
+                  "name": "Content above the circle",
+                  "x": 16,
+                  "y": 15.5,
+                  "width": 172.55,
+                  "height": 24,
+                  "characters": "Content above the circle",
+                  "autoResize": "WIDTH_AND_HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0,
+                            "g": 0,
+                            "b": 0,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 24
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "name": "div.layers",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "layers"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 264,
+          "width": 400,
+          "height": 72,
+          "fills": [],
+          "children": [
+            {
+              "id": "n8",
+              "name": "div.backdrop",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "backdrop"
+                ]
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 0,
+              "width": 400,
+              "height": 72,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.7490196078431373,
+                    "g": 0.8588235294117647,
+                    "b": 0.996078431372549,
+                    "a": 1
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "n7",
+              "type": "TEXT",
+              "name": "Label above the backdrop",
+              "x": 24,
+              "y": 23.5,
+              "width": 184.14,
+              "height": 24,
+              "characters": "Label above the backdrop",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 16,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 24
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 24
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 2
+    }
+  ],
+  "warnings": []
+}

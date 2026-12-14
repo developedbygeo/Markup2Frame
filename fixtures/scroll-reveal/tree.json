@@ -1,0 +1,199 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: scroll reveal",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: scroll reveal",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1752,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.tall",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "tall"
+            ]
+          },
+          "type": "FRAME",
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 1600,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.9568627450980393,
+                "g": 0.9568627450980393,
+                "b": 0.9607843137254902,
+                "a": 1
+              }
+            }
+          ],
+          "children": [
+            {
+              "id": "n3",
+              "type": "TEXT",
+              "name": "Above the fold",
+              "x": 40,
+              "y": 39.5,
+              "width": 102.3,
+              "height": 24,
+              "characters": "Above the fold",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 16,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 24
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "name": "div.reveal",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "reveal",
+              "in"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 1640,
+          "width": 1360,
+          "height": 72,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.1450980392156863,
+                "g": 0.38823529411764707,
+                "b": 0.9215686274509803,
+                "a": 1
+              }
+            }
+          ],
+          "children": [
+            {
+              "id": "n5",
+              "type": "TEXT",
+              "name": "Shown after scrolling",
+              "x": 24,
+              "y": 23.5,
+              "width": 148.52,
+              "height": 24,
+              "characters": "Shown after scrolling",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 16,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 24
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 1,
+                        "g": 1,
+                        "b": 1,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 21
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 2
+    }
+  ],
+  "warnings": []
+}

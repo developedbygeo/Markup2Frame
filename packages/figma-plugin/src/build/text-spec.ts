@@ -1,5 +1,6 @@
 import type { TextNode, TextRun } from "@markup2frame/schema/types";
 import type { BuildContext, TextRangeSpec, TextSpec } from "../types/index.ts";
+import { supportedHyperlink } from "./hyperlink.ts";
 import { toFigmaPaints } from "./paints.ts";
 import { toLayerSpec } from "./shape-spec.ts";
 
@@ -30,6 +31,6 @@ function toRangeSpec(run: TextRun, nodeId: string, context: BuildContext): TextR
     letterSpacing: run.letterSpacing,
     decoration: run.decoration ?? "NONE",
     textCase: run.textCase === undefined ? "ORIGINAL" : TEXT_CASE_BY_TREE_CASE[run.textCase],
-    hyperlink: run.link ?? null,
+    hyperlink: supportedHyperlink(run.link),
   };
 }

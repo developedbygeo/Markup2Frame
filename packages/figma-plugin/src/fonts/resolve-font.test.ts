@@ -67,6 +67,20 @@ describe("resolveFont", () => {
     });
   });
 
+  it("does not call it a substitute when the page only asked for a kind of font", () => {
+    const requested = font({
+      family: "ui-sans-serif",
+      style: "Bold",
+      weight: 700,
+      fallbacks: ["system-ui", "Arial", "sans-serif"],
+    });
+
+    expect(resolveFont(requested, AVAILABLE)).toEqual({
+      font: { family: "Arial", style: "Bold" },
+      isSubstitute: false,
+    });
+  });
+
   it("uses Inter at the matching weight as the last resort", () => {
     const requested = font({ family: "Missing Sans", style: "Medium", weight: 500 });
 

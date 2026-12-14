@@ -10,6 +10,7 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @markup2frame/desktop tauri dev",
+    "dev:plugin": "pnpm --filter @markup2frame/figma-plugin build",
     "build": "pnpm -r --if-present build",
     "build:embedded": "pnpm --filter @markup2frame/schema build && pnpm --filter @markup2frame/extractor build",
     "test": "vitest run",

@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { bundleExtractor, extractFixture } from "./testing/browser-extraction.ts";
 import { listFixtureNames } from "./testing/fixtures.ts";
 import { resolvePendingImages } from "./testing/resolve-pending-images.ts";
-import { findFrame, findRect, findText, textNodes } from "./testing/tree-queries.ts";
+import { allNodes, findFrame, findRect, findText, textNodes } from "./testing/tree-queries.ts";
 import type { ExtractionResult } from "./types/index.ts";
 
 const BROWSER_START_TIMEOUT = 60_000;
@@ -340,6 +340,63 @@ describe.each([
       expect(tree.warnings).toMatchObject([
         { code: "UNSUPPORTED_CSS", message: "background-image: radial-gradient" },
       ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "scrolls through the page so content that waits for scrolling is visible",
+    async () => {
+      const { tree } = await extract("scroll-reveal");
+
+      const revealed = findFrame(tree, "div.reveal");
+
+      expect(revealed.opacity).toBeUndefined();
+      expect(revealed.y).toBe(1640);
+      expect(tree.warnings).toEqual([]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "puts content with a z-index above a decoration that comes later in the page",
+    async () => {
+      const { tree } = await extract("stacking");
+
+      const panel = findFrame(tree, "div.panel");
+
+      expect(panel.children.map((child) => child.name)).toEqual(["::after", "div.content"]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "puts a negative z-index below the content before it",
+    async () => {
+      const { tree } = await extract("stacking");
+
+      const layers = findFrame(tree, "div.layers");
+
+      expect(layers.children.map((child) => child.name)).toEqual([
+        "div.backdrop",
+        "Label above the backdrop",
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "copies strokes that come from CSS rules into the SVG markup",
+    async () => {
+      const { tree } = await extract("inline-svg");
+
+      const connector = allNodes(tree).find((node) => node.name === "svg.connector");
+      const markup = connector?.type === "SVG" ? connector.markup : "";
+
+      expect(markup).toContain('fill="none"');
+      expect(markup).toContain('stroke="rgb(20, 83, 45)"');
+      expect(markup).toContain('stroke-width="2"');
+      expect(markup).toContain('stroke-dasharray="6, 6"');
     },
     EXTRACTION_TIMEOUT,
   );

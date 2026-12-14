@@ -18,6 +18,7 @@ export interface FlexItemHint {
   isOutOfFlow: boolean;
   flexGrow: number;
   alignSelf: string;
+  paintLayer: number;
 }
 
 export interface FillableAxes {

@@ -185,36 +185,6 @@
           "fills": [],
           "children": [
             {
-              "id": "n8",
-              "name": "::before",
-              "source": {
-                "tag": "::before"
-              },
-              "type": "FRAME",
-              "x": 0,
-              "y": 6,
-              "width": 8,
-              "height": 8,
-              "fills": [
-                {
-                  "type": "SOLID",
-                  "color": {
-                    "r": 0.08627450980392157,
-                    "g": 0.6392156862745098,
-                    "b": 0.2901960784313726,
-                    "a": 1
-                  }
-                }
-              ],
-              "radius": [
-                4,
-                4,
-                4,
-                4
-              ],
-              "children": []
-            },
-            {
               "id": "n9",
               "type": "TEXT",
               "name": "Online",
@@ -260,6 +230,36 @@
                   "end": 6
                 }
               ]
+            },
+            {
+              "id": "n8",
+              "name": "::before",
+              "source": {
+                "tag": "::before"
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 6,
+              "width": 8,
+              "height": 8,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.08627450980392157,
+                    "g": 0.6392156862745098,
+                    "b": 0.2901960784313726,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "children": []
             }
           ]
         },

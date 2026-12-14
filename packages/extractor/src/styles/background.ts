@@ -42,11 +42,13 @@ function splitIntoLayers(style: BackgroundStyle): BackgroundLayer[] {
   const sizes = splitOutsideParentheses(style.size, ",");
   const repeats = splitOutsideParentheses(style.repeat, ",");
 
-  return images.map((image, index) => ({
-    image,
-    size: valueForLayer(sizes, index, "auto"),
-    repeat: valueForLayer(repeats, index, "repeat"),
-  }));
+  return images
+    .map((image, index) => ({
+      image,
+      size: valueForLayer(sizes, index, "auto"),
+      repeat: valueForLayer(repeats, index, "repeat"),
+    }))
+    .filter((layer) => layer.image !== "none");
 }
 
 function valueForLayer(values: string[], layerIndex: number, fallback: string): string {
@@ -71,8 +73,8 @@ function mapLayer(
     return { value: gradient, unsupported: [] };
   }
 
-  const functionName = layer.image.slice(0, layer.image.indexOf("("));
-  return { value: undefined, unsupported: [`background-image: ${functionName || layer.image}`] };
+  const [functionName = layer.image] = layer.image.split("(");
+  return { value: undefined, unsupported: [`background-image: ${functionName}`] };
 }
 
 function mapImageLayer(

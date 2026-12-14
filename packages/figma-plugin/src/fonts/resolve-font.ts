@@ -1,4 +1,5 @@
 import type { FontResolution, RequestedFont } from "../types/index.ts";
+import { isGenericFamily } from "./generic-family.ts";
 import { traitsOfStyle } from "./style-traits.ts";
 
 export const LAST_RESORT_FAMILY = "Inter";
@@ -17,6 +18,7 @@ export function resolveFont(
   }
 
   const familiesToTry = [requested.family, ...requested.fallbacks, LAST_RESORT_FAMILY];
+  const namesNoParticularFont = isGenericFamily(requested.family);
   const wantsItalic = traitsOfStyle(requested.style).isItalic;
 
   for (const [index, family] of familiesToTry.entries()) {
@@ -24,7 +26,7 @@ export function resolveFont(
     if (closest !== null) {
       const isRequestedFamily = index === 0;
       const hasRequestedLook = isRequestedFamily && looksTheSame(closest, requested);
-      return { font: closest, isSubstitute: !hasRequestedLook };
+      return { font: closest, isSubstitute: !hasRequestedLook && !namesNoParticularFont };
     }
   }
   return { font: LAST_RESORT_FONT, isSubstitute: true };

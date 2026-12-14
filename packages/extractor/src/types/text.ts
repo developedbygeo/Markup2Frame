@@ -38,3 +38,10 @@ export interface TextBox {
   box: PageBox;
   lineCount: number;
 }
+
+export interface UsedFamily {
+  family: string;
+  fallbacks: string[];
+}
+
+export type FontAvailabilityCheck = (family: string) => boolean;

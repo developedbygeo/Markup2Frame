@@ -7,6 +7,7 @@ import {
   INITIAL_UI_STATE,
   isBusy,
   reduceUiState,
+  tokenLengthHint,
 } from "./ui-state.ts";
 
 const SAVED_CONNECTION = { port: 48125, token: "saved-token", autoPull: true };
@@ -46,6 +47,17 @@ describe("connection", () => {
     expect(canConnect(DEFAULT_CONNECTION)).toBe(false);
     expect(canConnect({ ...DEFAULT_CONNECTION, token: "   " })).toBe(false);
     expect(canConnect(SAVED_CONNECTION)).toBe(true);
+  });
+});
+
+describe("tokenLengthHint", () => {
+  it("says nothing about an empty field or a token of the right length", () => {
+    expect(tokenLengthHint("")).toBeNull();
+    expect(tokenLengthHint("x".repeat(43))).toBeNull();
+  });
+
+  it("points out a pasted value that cannot be a token", () => {
+    expect(tokenLengthHint("x".repeat(28))).toMatch(/has 43 characters, but this has 28/);
   });
 });
 

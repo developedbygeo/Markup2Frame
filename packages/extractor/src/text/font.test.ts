@@ -26,9 +26,11 @@ describe("fontStyleName", () => {
   });
 });
 
+const everyFontIsInstalled = (): boolean => true;
+
 describe("toFont", () => {
   it("uses the first family and keeps the rest as fallbacks", () => {
-    expect(toFont("Arial, sans-serif", "700", "normal")).toEqual({
+    expect(toFont("Arial, sans-serif", "700", "normal", everyFontIsInstalled)).toEqual({
       family: "Arial",
       style: "Bold",
       weight: 700,
@@ -36,11 +38,24 @@ describe("toFont", () => {
     });
   });
 
+  it("names the family the browser used, skipping ones that are not installed", () => {
+    const onlyGeorgiaIsInstalled = (family: string): boolean => family === "Georgia";
+
+    const font = toFont(
+      '"Iowan Old Style", Georgia, serif',
+      "400",
+      "normal",
+      onlyGeorgiaIsInstalled,
+    );
+
+    expect(font).toMatchObject({ family: "Georgia", fallbacks: ["serif"] });
+  });
+
   it("treats oblique as italic", () => {
-    expect(toFont("Arial", "400", "oblique 10deg").style).toBe("Italic");
+    expect(toFont("Arial", "400", "oblique 10deg", everyFontIsInstalled).style).toBe("Italic");
   });
 
   it("falls back to regular weight when the weight is not a number", () => {
-    expect(toFont("Arial", "bold", "normal").weight).toBe(400);
+    expect(toFont("Arial", "bold", "normal", everyFontIsInstalled).weight).toBe(400);
   });
 });

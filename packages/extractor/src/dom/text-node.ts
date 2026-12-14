@@ -14,7 +14,13 @@ import {
   parseLetterSpacing,
   parseLineHeight,
 } from "../text/typography.ts";
-import type { ExtractionContext, PageBox, RunStyle, TextSegment } from "../types/index.ts";
+import type {
+  ExtractionContext,
+  FontAvailabilityCheck,
+  PageBox,
+  RunStyle,
+  TextSegment,
+} from "../types/index.ts";
 import { nameForText } from "./naming.ts";
 import { pageBoxOf, toPageBox } from "./page-box.ts";
 import { readBorderInsets, readPaddingInsets } from "./read-styles.ts";
@@ -29,7 +35,10 @@ export function buildTextNode(
   const segments = collectTextSegments(inlineNodes, container);
   const preservesWhitespace = containerStyle.whiteSpace.startsWith("pre");
   const layout = layOutCharacters(segments, preservesWhitespace);
-  const runs = buildRuns(layout.spans, segments.map(readRunStyle));
+  const runs = buildRuns(
+    layout.spans,
+    segments.map((segment) => readRunStyle(segment, context.isFontAvailable)),
+  );
   if (layout.characters === "" || runs.length === 0) {
     return null;
   }
@@ -77,12 +86,12 @@ function measureLineRects(inlineNodes: Node[]): PageBox[] {
   return Array.from(range.getClientRects()).map(toPageBox).filter(hasArea);
 }
 
-function readRunStyle(segment: TextSegment): RunStyle {
+function readRunStyle(segment: TextSegment, isFontAvailable: FontAvailabilityCheck): RunStyle {
   const style = getComputedStyle(segment.styleSource);
   const color = parseColor(style.color);
 
   return {
-    font: toFont(style.fontFamily, style.fontWeight, style.fontStyle),
+    font: toFont(style.fontFamily, style.fontWeight, style.fontStyle, isFontAvailable),
     size: parsePixels(style.fontSize) ?? 0,
     lineHeight: parseLineHeight(style.lineHeight),
     letterSpacing: parseLetterSpacing(style.letterSpacing),

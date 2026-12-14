@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: stacking</title>
+    <!--
+      Tests z-index. The panel's content has z-index 2, so it must end up above the
+      decorative circle, which comes later in the page (as ::after) and has no z-index.
+      The backdrop has a negative z-index and must end up below the label.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .panel {
+        position: relative;
+        width: 400px;
+        height: 200px;
+        padding: 24px;
+        background-color: #14532d;
+        overflow: hidden;
+      }
+      .panel::after {
+        content: "";
+        position: absolute;
+        left: -40px;
+        top: 60px;
+        width: 160px;
+        height: 160px;
+        border-radius: 80px;
+        background-color: #fb7185;
+      }
+      .content {
+        position: relative;
+        z-index: 2;
+        padding: 16px;
+        background-color: #ffffff;
+      }
+      .layers {
+        position: relative;
+        z-index: 0;
+        width: 400px;
+        margin-top: 24px;
+        padding: 24px;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: #bfdbfe;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <div class="content">Content above the circle</div>
+    </div>
+    <div class="layers">
+      <span class="label">Label above the backdrop</span>
+      <div class="backdrop"></div>
+    </div>
+  </body>
+</html>

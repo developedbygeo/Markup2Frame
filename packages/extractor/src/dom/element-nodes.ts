@@ -3,6 +3,7 @@ import { relativeTo } from "../geometry.ts";
 import type { ExtractionContext, PageBox } from "../types/index.ts";
 import { readBoxVisuals } from "./box-visuals.ts";
 import { identifyElement } from "./identity.ts";
+import { serializeSvgWithComputedStyles } from "./svg-markup.ts";
 
 const SCALE_MODE_BY_OBJECT_FIT: Partial<Record<string, ImagePaint["scaleMode"]>> = {
   fill: "FILL",
@@ -63,12 +64,10 @@ export function buildSvgNode(
   parentBox: PageBox,
   context: ExtractionContext,
 ): SvgNode {
-  const serializedMarkup = new XMLSerializer().serializeToString(svg);
-
   return {
     ...identifyElement(svg, context),
     type: "SVG",
     ...relativeTo(box, parentBox),
-    markup: serializedMarkup.replace(/currentColor/gi, style.color),
+    markup: serializeSvgWithComputedStyles(svg).replace(/currentColor/gi, style.color),
   };
 }

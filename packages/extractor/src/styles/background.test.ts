@@ -67,6 +67,13 @@ describe("mapBackground", () => {
     expect(mapping.value.map((paint) => paint.type)).toEqual(["SOLID", "GRADIENT_LINEAR", "IMAGE"]);
   });
 
+  it("skips an empty layer between real ones", () => {
+    const mapping = map({ image: "none, linear-gradient(rgb(0, 0, 0), rgb(255, 255, 255))" });
+
+    expect(mapping.value.map((paint) => paint.type)).toEqual(["GRADIENT_LINEAR"]);
+    expect(mapping.unsupported).toEqual([]);
+  });
+
   it("reports an image function it cannot map", () => {
     const mapping = map({ image: "radial-gradient(rgb(0, 0, 0), rgb(255, 255, 255))" });
 

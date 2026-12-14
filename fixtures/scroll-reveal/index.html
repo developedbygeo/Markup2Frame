@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: scroll reveal</title>
+    <!--
+      Tests content that stays invisible until it is scrolled into view. The extractor has
+      to scroll through the page first, or the section below the fold would come out at
+      0% opacity and shifted down. The page is taller than the viewport on purpose.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background-color: #ffffff;
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .tall {
+        height: 1600px;
+        padding: 40px;
+        background-color: #f4f4f5;
+      }
+      .reveal {
+        margin: 40px;
+        padding: 24px;
+        background-color: #2563eb;
+        color: #ffffff;
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tall">Above the fold</div>
+    <div class="reveal">Shown after scrolling</div>
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+            }
+          }
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    </script>
+  </body>
+</html>

@@ -6,7 +6,8 @@
     <title>Fixture: inline SVG</title>
     <!--
       Tests inline <svg> elements becoming SVG nodes: an icon that takes its color from
-      currentColor next to a label in a flex row, and a standalone illustration.
+      currentColor next to a label in a flex row, a standalone illustration, and a connector
+      whose dashed stroke comes from a CSS rule, not from attributes.
     -->
     <style>
       * {
@@ -37,6 +38,18 @@
         width: 120px;
         height: 60px;
       }
+      .connector {
+        display: block;
+        width: 120px;
+        height: 40px;
+        margin-top: 24px;
+      }
+      .connector path {
+        fill: none;
+        stroke: #14532d;
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+      }
     </style>
   </head>
   <body>
@@ -49,6 +62,9 @@
     <svg class="illustration" viewBox="0 0 120 60">
       <rect width="120" height="60" rx="8" fill="#bfdbfe" />
       <circle cx="30" cy="30" r="14" fill="#2563eb" />
+    </svg>
+    <svg class="connector" viewBox="0 0 120 40">
+      <path d="M0 5 C 60 5, 60 35, 120 35" />
     </svg>
   </body>
 </html>

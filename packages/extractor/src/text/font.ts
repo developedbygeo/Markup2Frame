@@ -1,4 +1,6 @@
 import type { TextRun } from "@markup2frame/schema/types";
+import type { FontAvailabilityCheck } from "../types/index.ts";
+import { pickUsedFamily } from "./used-family.ts";
 
 const WEIGHT_NAMES: Partial<Record<number, string>> = {
   100: "Thin",
@@ -15,7 +17,6 @@ const REGULAR_WEIGHT = 400;
 const LIGHTEST_WEIGHT = 100;
 const HEAVIEST_WEIGHT = 900;
 const WEIGHT_STEP = 100;
-const FALLBACK_FAMILY = "sans-serif";
 
 export function parseFontFamilies(cssFontFamily: string): string[] {
   return cssFontFamily
@@ -39,8 +40,9 @@ export function toFont(
   cssFontFamily: string,
   cssFontWeight: string,
   cssFontStyle: string,
+  isAvailable: FontAvailabilityCheck,
 ): TextRun["font"] {
-  const [family = FALLBACK_FAMILY, ...fallbacks] = parseFontFamilies(cssFontFamily);
+  const { family, fallbacks } = pickUsedFamily(parseFontFamilies(cssFontFamily), isAvailable);
   const parsedWeight = Number(cssFontWeight);
   const weight = Number.isFinite(parsedWeight) && parsedWeight > 0 ? parsedWeight : REGULAR_WEIGHT;
   const isItalic = cssFontStyle.startsWith("italic") || cssFontStyle.startsWith("oblique");

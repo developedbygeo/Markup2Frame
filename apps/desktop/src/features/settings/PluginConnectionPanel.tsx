@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { errorMessageOf } from "@/api/backend-error";
 import { getBridgeToken, regenerateBridgeToken } from "@/api/bridge-token";
+import { copyText } from "@/api/clipboard";
 import { getBridgeStatus } from "@/api/design";
 import { Button } from "@/components/ui/button";
 import type { BridgeToken } from "@/types";
@@ -49,7 +50,7 @@ export function PluginConnectionPanel() {
       return;
     }
     try {
-      await navigator.clipboard.writeText(token.value);
+      await copyText(token.value);
       setNotice("Token copied. Paste it into the Figma plugin.");
     } catch {
       setNotice("The token could not be copied. Show it and copy it by hand.");

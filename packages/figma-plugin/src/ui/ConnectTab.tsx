@@ -1,6 +1,6 @@
 import type { Connection } from "../types/index.ts";
 import { BRIDGE_PORTS } from "./bridge-client.ts";
-import { canConnect } from "./ui-state.ts";
+import { canConnect, tokenLengthHint } from "./ui-state.ts";
 
 interface ConnectTabProps {
   connection: Connection;
@@ -11,6 +11,8 @@ interface ConnectTabProps {
 }
 
 export function ConnectTab({ connection, notice, isBusy, onEdit, onPull }: ConnectTabProps) {
+  const tokenHint = tokenLengthHint(connection.token);
+
   return (
     <div className="stack">
       <label className="field">
@@ -39,6 +41,7 @@ export function ConnectTab({ connection, notice, isBusy, onEdit, onPull }: Conne
             onEdit({ ...connection, token: event.target.value.trim() });
           }}
         />
+        {tokenHint !== null && <span className="hint">{tokenHint}</span>}
       </label>
 
       <label className="checkbox">

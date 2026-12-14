@@ -1,4 +1,5 @@
 import type { InheritedTextState, TextSegment } from "../types/index.ts";
+import { externalLink } from "../text/link.ts";
 import { isPainted } from "./read-styles.ts";
 
 export function collectTextSegments(inlineNodes: Node[], container: Element): TextSegment[] {
@@ -6,7 +7,7 @@ export function collectTextSegments(inlineNodes: Node[], container: Element): Te
   const containerState = inheritFrom(container, {
     isUnderlined: false,
     isStruckThrough: false,
-    link: container.closest("a[href]")?.getAttribute("href") ?? undefined,
+    link: externalLink(container.closest("a[href]")?.getAttribute("href")),
   });
 
   for (const inlineNode of inlineNodes) {
@@ -48,7 +49,7 @@ function collectFromNode(
 
 function inheritFrom(element: Element, inherited: InheritedTextState): InheritedTextState {
   const decorationLine = getComputedStyle(element).textDecorationLine;
-  const ownLink = element.tagName === "A" ? element.getAttribute("href") : null;
+  const ownLink = element.tagName === "A" ? externalLink(element.getAttribute("href")) : undefined;
 
   return {
     isUnderlined: inherited.isUnderlined || decorationLine.includes("underline"),

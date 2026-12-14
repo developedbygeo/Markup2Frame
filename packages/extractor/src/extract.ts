@@ -2,7 +2,7 @@ import type { Paint, RootFrame } from "@markup2frame/schema/types";
 import { SCHEMA_VERSION } from "@markup2frame/schema/version";
 import { materializePseudoElements } from "./dom/pseudo-elements.ts";
 import { readBackgroundStyle } from "./dom/read-styles.ts";
-import { walkChildren } from "./dom/walk.ts";
+import { walkChildrenInPaintOrder } from "./dom/walk.ts";
 import { createExtractionContext } from "./extraction-context.ts";
 import { settle } from "./settle.ts";
 import { mapBackground } from "./styles/background.ts";
@@ -56,7 +56,7 @@ function buildRootFrame(context: ExtractionContext): RootFrame {
     viewport: { width: window.innerWidth, height: window.innerHeight, dpr: 1 },
     fills: readPageBackground(pageBox, id, context),
     clipsContent: true,
-    children: walkChildren(document.body, pageBox, context),
+    children: walkChildrenInPaintOrder(document.body, pageBox, context),
   };
 }
 

@@ -62,7 +62,7 @@
               "y": 2,
               "width": 16,
               "height": 16,
-              "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"rgb(37, 99, 235)\" stroke-width=\"2\">\n        <path d=\"M3 8h10M9 4l4 4-4 4\"/>\n      </svg>"
+              "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"rgb(37, 99, 235)\" stroke-width=\"2\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stop-color=\"rgb(0, 0, 0)\" stop-opacity=\"1\" opacity=\"1\">\n        <path d=\"M3 8h10M9 4l4 4-4 4\" fill=\"none\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"rgb(37, 99, 235)\" stroke-width=\"2\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stop-color=\"rgb(0, 0, 0)\" stop-opacity=\"1\" opacity=\"1\"/>\n      </svg>"
             },
             {
               "id": "n5",
@@ -143,7 +143,23 @@
           "y": 84,
           "width": 120,
           "height": 60,
-          "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"illustration\" viewBox=\"0 0 120 60\">\n      <rect width=\"120\" height=\"60\" rx=\"8\" fill=\"#bfdbfe\"/>\n      <circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"#2563eb\"/>\n    </svg>"
+          "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"illustration\" viewBox=\"0 0 120 60\" fill=\"rgb(0, 0, 0)\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"none\" stroke-width=\"1\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stop-color=\"rgb(0, 0, 0)\" stop-opacity=\"1\" opacity=\"1\">\n      <rect width=\"120\" height=\"60\" rx=\"8\" fill=\"rgb(191, 219, 254)\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"none\" stroke-width=\"1\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stop-color=\"rgb(0, 0, 0)\" stop-opacity=\"1\" opacity=\"1\"/>\n      <circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"rgb(37, 99, 235)\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"none\" stroke-width=\"1\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stop-color=\"rgb(0, 0, 0)\" stop-opacity=\"1\" opacity=\"1\"/>\n    </svg>"
+        },
+        {
+          "id": "n7",
+          "name": "svg.connector",
+          "source": {
+            "tag": "svg",
+            "classes": [
+              "connector"
+            ]
+          },
+          "type": "SVG",
+          "x": 40,
+          "y": 168,
+          "width": 120,
+          "height": 40,
+          "markup": "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"connector\" viewBox=\"0 0 120 40\" fill=\"rgb(0, 0, 0)\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"none\" stroke-width=\"1\" stroke-opacity=\"1\" stroke-dasharray=\"none\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stop-color=\"rgb(0, 0, 0)\" stop-opacity=\"1\" opacity=\"1\">\n      <path d=\"M0 5 C 60 5, 60 35, 120 35\" fill=\"none\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"rgb(20, 83, 45)\" stroke-width=\"2\" stroke-opacity=\"1\" stroke-dasharray=\"6, 6\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stop-color=\"rgb(0, 0, 0)\" stop-opacity=\"1\" opacity=\"1\"/>\n    </svg>"
         }
       ]
     }

@@ -2,6 +2,7 @@ import type { Connection, PullOutcome, UiEvent, UiState } from "../types/index.t
 import { BRIDGE_PORTS } from "./bridge-client.ts";
 
 const DEFAULT_PORT = BRIDGE_PORTS[0] ?? 48123;
+const TOKEN_LENGTH = 43;
 
 export const DEFAULT_CONNECTION: Connection = { port: DEFAULT_PORT, token: "", autoPull: false };
 
@@ -48,6 +49,13 @@ export function isBusy(state: UiState): boolean {
 
 export function canConnect(connection: Connection): boolean {
   return connection.token.trim() !== "";
+}
+
+export function tokenLengthHint(token: string): string | null {
+  if (token === "" || token.length === TOKEN_LENGTH) {
+    return null;
+  }
+  return `A token has ${TOKEN_LENGTH} characters, but this has ${token.length}. Use the Copy button in the app's settings and paste again.`;
 }
 
 export function connectionNoticeFor(outcome: PullOutcome): string | null {
