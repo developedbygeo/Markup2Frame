@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: grid layout</title>
+    <!--
+      Tests CSS grids becoming Figma grids: equal fractions, fixed tracks next to a flexible one
+      with a child that spans two columns, an automatic repeat, children centred in their cells,
+      a single-column grid that becomes a plain column, and a grid that falls back to fixed
+      positions because a margin pushes a child away from where its cell would put it.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      body > * {
+        width: 640px;
+        margin: 0 0 24px;
+      }
+      .cell {
+        min-height: 48px;
+        background-color: #dbeafe;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding: 16px;
+        background-color: #f4f4f5;
+      }
+      .dashboard {
+        display: grid;
+        grid-template-columns: 160px 1fr 120px;
+        grid-template-rows: 48px 96px;
+        column-gap: 12px;
+        row-gap: 8px;
+      }
+      .dashboard .header {
+        grid-column: span 2;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+      }
+      .icons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        place-items: center;
+        height: 80px;
+        background-color: #f4f4f5;
+      }
+      .icon {
+        width: 24px;
+        height: 24px;
+        background-color: #2563eb;
+      }
+      .list {
+        display: grid;
+        gap: 8px;
+      }
+      .pushed {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        height: 64px;
+        background-color: #f4f4f5;
+      }
+      .pushed .icon {
+        margin: 10px 0 0 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cards">
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+    </div>
+
+    <div class="dashboard">
+      <div class="cell header"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+    </div>
+
+    <div class="gallery">
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+    </div>
+
+    <div class="icons">
+      <div class="icon"></div>
+      <div class="icon"></div>
+      <div class="icon"></div>
+      <div class="icon"></div>
+    </div>
+
+    <div class="list">
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+    </div>
+
+    <div class="pushed">
+      <div class="icon"></div>
+      <div class="icon"></div>
+    </div>
+  </body>
+</html>

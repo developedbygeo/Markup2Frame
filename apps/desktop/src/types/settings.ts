@@ -1,5 +1,6 @@
 export interface Settings {
   viewportWidths: number[];
+  smartLayout: boolean;
   workspacesFolder: string;
   localEndpoint: string;
   localModelId: string;

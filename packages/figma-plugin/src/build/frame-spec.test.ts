@@ -96,14 +96,44 @@ describe("toFrameSpec", () => {
   it("uses top alignment where Figma has no baseline alignment", () => {
     const node = frame({ layout: layout({ mode: "VERTICAL", counterAlign: "BASELINE" }) });
 
-    expect(toFrameSpec(node, buildContext()).autoLayout?.counterAxisAlignItems).toBe("MIN");
+    expect(toFrameSpec(node, buildContext()).autoLayout).toMatchObject({
+      counterAxisAlignItems: "MIN",
+    });
   });
 
-  it("keeps fixed positions for a grid and warns about it", () => {
+  it("maps the tracks and gaps of a grid", () => {
+    const grid = {
+      columns: [
+        { type: "FIXED" as const, value: 160 },
+        { type: "FLEX" as const, value: 2 },
+      ],
+      rows: [{ type: "HUG" as const }],
+    };
+    const node = frame({
+      layout: layout({ mode: "GRID", gap: 12, counterGap: 8, padding: [1, 2, 3, 4], grid }),
+    });
+
+    expect(toFrameSpec(node, buildContext()).autoLayout).toEqual({
+      mode: "GRID",
+      columns: [
+        { type: "FIXED", size: 160 },
+        { type: "FLEX", share: 2 },
+      ],
+      rows: [{ type: "HUG" }],
+      columnGap: 12,
+      rowGap: 8,
+      paddingTop: 1,
+      paddingRight: 2,
+      paddingBottom: 3,
+      paddingLeft: 4,
+    });
+  });
+
+  it("keeps fixed positions for a grid without tracks and warns about it", () => {
     const context = buildContext();
     const node = frame({ id: "grid", layout: layout({ mode: "GRID" }) });
 
     expect(toFrameSpec(node, context).autoLayout).toBeNull();
-    expect(context.warnings).toMatchObject([{ code: "UNSUPPORTED_CSS", nodeId: "grid" }]);
+    expect(context.warnings).toMatchObject([{ code: "GRID_FALLBACK_ABSOLUTE", nodeId: "grid" }]);
   });
 });

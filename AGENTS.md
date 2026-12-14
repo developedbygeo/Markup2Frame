@@ -18,7 +18,7 @@ Extractor (`packages/extractor/src`), CSS → Design Tree:
 
 - `styles/` one computed CSS value → one Design Tree value (colour, radius, border, shadow, gradient, background). Pure functions, no DOM.
 - `text/` fonts, typography, runs, line counting.
-- `layout/` flex → auto layout, sizing, paint order.
+- `layout/` flex, grid and stacked blocks → auto layout, sizing (hug, fill, fixed), paint order.
 - `dom/` walks the page and calls the folders above. The only place that touches `Element` and `getComputedStyle`.
 - `simplify/` tree clean-up after the walk.
 

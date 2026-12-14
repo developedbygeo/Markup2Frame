@@ -55,7 +55,8 @@ The terminal drawer (`` Ctrl+` ``) opens a shell in the workspace folder, with p
 | Works                                                   | Not yet                                  |
 | ------------------------------------------------------- | ---------------------------------------- |
 | Text with mixed styles, links, line breaks              | Radial and conic gradients               |
-| Flexbox → auto layout (checked against the browser)     | CSS grid as auto layout (positions kept) |
+| Flexbox → auto layout (checked against the browser)     | Grids with overlapping or absolute items |
+| CSS grid → Figma grid (fixed and `fr` tracks, spans)    | Auto layout for floats and inline blocks |
 | Solid fills, linear gradients, borders, radii, shadows  | Transforms and rotation                  |
 | Images from the workspace and `data:` URLs, inline SVG  | Remote images (never downloaded), AVIF   |
 | `::before` / `::after`, `z-index`, absolute positioning | Text inside form controls                |

@@ -25,20 +25,36 @@ export interface StrokeSpec {
   dashPattern: number[];
 }
 
-export interface AutoLayoutSpec {
-  mode: "HORIZONTAL" | "VERTICAL";
-  wraps: boolean;
-  itemSpacing: number;
-  counterAxisSpacing: number | null;
+export interface PaddingSpec {
   paddingTop: number;
   paddingRight: number;
   paddingBottom: number;
   paddingLeft: number;
+}
+
+export interface FlowLayoutSpec extends PaddingSpec {
+  mode: "HORIZONTAL" | "VERTICAL";
+  wraps: boolean;
+  itemSpacing: number;
+  counterAxisSpacing: number | null;
   primaryAxisAlignItems: "MIN" | "CENTER" | "MAX" | "SPACE_BETWEEN";
   counterAxisAlignItems: "MIN" | "CENTER" | "MAX" | "BASELINE";
   hugsPrimaryAxis: boolean;
   hugsCounterAxis: boolean;
 }
+
+export type GridTrackSpec =
+  { type: "FIXED"; size: number } | { type: "FLEX"; share: number } | { type: "HUG" };
+
+export interface GridLayoutSpec extends PaddingSpec {
+  mode: "GRID";
+  columns: GridTrackSpec[];
+  rows: GridTrackSpec[];
+  columnGap: number;
+  rowGap: number;
+}
+
+export type AutoLayoutSpec = FlowLayoutSpec | GridLayoutSpec;
 
 export interface ShapeSpec extends LayerSpec {
   fills: Paint[];
@@ -79,4 +95,15 @@ export interface SvgSpec extends LayerSpec {
 
 export type ChildPlacement =
   | { kind: "absolute"; x: number; y: number; isInsideAutoLayout: boolean }
-  | { kind: "flow"; fillsHorizontally: boolean; fillsVertically: boolean; grows: boolean };
+  | { kind: "flow"; fillsHorizontally: boolean; fillsVertically: boolean; grows: boolean }
+  | {
+      kind: "grid";
+      row: number;
+      column: number;
+      rowSpan: number;
+      columnSpan: number;
+      horizontalAlign: "MIN" | "CENTER" | "MAX";
+      verticalAlign: "MIN" | "CENTER" | "MAX";
+      fillsHorizontally: boolean;
+      fillsVertically: boolean;
+    };

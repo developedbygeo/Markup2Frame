@@ -5,33 +5,30 @@ export function applyAutoLayout(frame: FrameNode, plan: AutoLayoutPlan): void {
   frame.layout = plan.layout;
   frame.sizing = plan.sizing;
 
-  const isHorizontal = plan.layout.mode === "HORIZONTAL";
   for (const child of frame.children) {
     const placement = plan.placements.find((candidate) => candidate.id === child.id);
     if (placement !== undefined) {
-      applyPlacement(child, placement, isHorizontal);
+      applyPlacement(child, placement);
     }
   }
 }
 
-function applyPlacement(child: Node, placement: ChildPlacement, isHorizontal: boolean): void {
+function applyPlacement(child: Node, placement: ChildPlacement): void {
   if (placement.isOutOfFlow) {
     child.layoutPositioning = "ABSOLUTE";
     return;
   }
-  if (!placement.fillsPrimary && !placement.fillsCounter) {
-    return;
+  if (placement.gridCell !== undefined) {
+    child.gridCell = placement.gridCell;
   }
-
-  const fillsHorizontally = isHorizontal ? placement.fillsPrimary : placement.fillsCounter;
-  const fillsVertically = isHorizontal ? placement.fillsCounter : placement.fillsPrimary;
-  const ownSizing = child.sizing ?? defaultSizing(child);
-
-  child.sizing = {
-    h: fillsHorizontally ? "FILL" : ownSizing.h,
-    v: fillsVertically ? "FILL" : ownSizing.v,
-  };
-  if (placement.fillsPrimary) {
+  if (placement.fillsHorizontally || placement.fillsVertically) {
+    const ownSizing = child.sizing ?? defaultSizing(child);
+    child.sizing = {
+      h: placement.fillsHorizontally ? "FILL" : ownSizing.h,
+      v: placement.fillsVertically ? "FILL" : ownSizing.v,
+    };
+  }
+  if (placement.grows) {
     child.layoutGrow = 1;
   }
 }

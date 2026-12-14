@@ -5,6 +5,7 @@ use tauri::{AppHandle, Manager, WebviewWindow};
 use tokio::sync::{mpsc, Mutex};
 use tokio::time::{sleep, timeout};
 
+use super::options::ExtractionOptions;
 use super::result::parse_poll_reply;
 use super::script::{extraction_script, READ_RESULT};
 use super::viewport::Viewport;
@@ -20,22 +21,30 @@ pub struct RenderQueue {
     one_render_at_a_time: Mutex<()>,
 }
 
-pub async fn extract_page(app: &AppHandle, viewport: Viewport) -> AppResult<Value> {
+pub async fn extract_page(
+    app: &AppHandle,
+    viewport: Viewport,
+    options: ExtractionOptions,
+) -> AppResult<Value> {
     let queue = app.state::<RenderQueue>();
     let _turn = queue.one_render_at_a_time.lock().await;
 
     let window = open_render_window(app, viewport).await?;
-    let result = run_extractor(&window, viewport).await;
+    let result = run_extractor(&window, viewport, options).await;
     let _ = window.destroy();
     result
 }
 
-async fn run_extractor(window: &WebviewWindow, viewport: Viewport) -> AppResult<Value> {
+async fn run_extractor(
+    window: &WebviewWindow,
+    viewport: Viewport,
+    options: ExtractionOptions,
+) -> AppResult<Value> {
     let script_failed = |detail: String| {
         AppError::render_with_detail(RenderCode::ScriptFailed, viewport.width, detail)
     };
     window
-        .eval(extraction_script())
+        .eval(extraction_script(options))
         .map_err(|error| script_failed(error.to_string()))?;
 
     let deadline = Instant::now() + EXTRACTION_TIMEOUT;

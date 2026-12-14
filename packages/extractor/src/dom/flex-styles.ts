@@ -1,9 +1,6 @@
-import { paintLayerOf } from "../layout/paint-order.ts";
 import { parsePixels } from "../styles/css-values.ts";
-import type { FlexContainerStyle, FlexItemHint } from "../types/index.ts";
+import type { FlexContainerStyle } from "../types/index.ts";
 import { readBorderInsets, readPaddingInsets } from "./read-styles.ts";
-
-const OUT_OF_FLOW_POSITIONS = new Set(["absolute", "fixed"]);
 
 export function readFlexContainerStyle(style: CSSStyleDeclaration): FlexContainerStyle {
   return {
@@ -16,14 +13,5 @@ export function readFlexContainerStyle(style: CSSStyleDeclaration): FlexContaine
     columnGap: parsePixels(style.columnGap) ?? 0,
     padding: readPaddingInsets(style),
     border: readBorderInsets(style),
-  };
-}
-
-export function readFlexItemHint(style: CSSStyleDeclaration): FlexItemHint {
-  return {
-    isOutOfFlow: OUT_OF_FLOW_POSITIONS.has(style.position),
-    flexGrow: Number(style.flexGrow) || 0,
-    alignSelf: style.alignSelf,
-    paintLayer: paintLayerOf(style.position, style.zIndex),
   };
 }

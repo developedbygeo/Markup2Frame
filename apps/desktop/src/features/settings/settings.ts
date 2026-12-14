@@ -11,6 +11,7 @@ const LOOPBACK_HOSTS = ["localhost", "127.0.0.1"];
 
 export const DEFAULT_SETTINGS: Settings = {
   viewportWidths: DEFAULT_VIEWPORT_WIDTHS,
+  smartLayout: false,
   workspacesFolder: "",
   localEndpoint: "http://localhost:1234",
   localModelId: "",
@@ -18,6 +19,7 @@ export const DEFAULT_SETTINGS: Settings = {
 
 export const settingsSchema = z.object({
   viewportWidths: viewportWidthsSchema,
+  smartLayout: z.boolean(),
   workspacesFolder: z.string().trim(),
   localEndpoint: z.string().trim().refine(isLoopbackAddress, {
     error: "Use an address on this computer, such as http://localhost:1234.",

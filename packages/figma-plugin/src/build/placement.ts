@@ -1,16 +1,30 @@
 import type { Node } from "@markup2frame/schema/types";
-import type { ChildPlacement } from "../types/index.ts";
+import type { AutoLayoutSpec, ChildPlacement } from "../types/index.ts";
 
-export function placeChild(child: Node, parentHasAutoLayout: boolean): ChildPlacement {
-  const isInFlow = parentHasAutoLayout && child.layoutPositioning !== "ABSOLUTE";
-  if (!isInFlow) {
-    return { kind: "absolute", x: child.x, y: child.y, isInsideAutoLayout: parentHasAutoLayout };
+export function placeChild(child: Node, parentLayout: AutoLayoutSpec | null): ChildPlacement {
+  const isInFlow = parentLayout !== null && child.layoutPositioning !== "ABSOLUTE";
+  const isOutsideGridCells = parentLayout?.mode === "GRID" && child.gridCell === undefined;
+  if (!isInFlow || isOutsideGridCells) {
+    return { kind: "absolute", x: child.x, y: child.y, isInsideAutoLayout: parentLayout !== null };
   }
 
-  return {
-    kind: "flow",
+  const fills = {
     fillsHorizontally: child.sizing?.h === "FILL",
     fillsVertically: child.sizing?.v === "FILL",
-    grows: (child.layoutGrow ?? 0) > 0,
   };
+  if (child.gridCell !== undefined && parentLayout.mode === "GRID") {
+    const { row, column, rowSpan = 1, columnSpan = 1 } = child.gridCell;
+    const { horizontalAlign = "MIN", verticalAlign = "MIN" } = child.gridCell;
+    return {
+      kind: "grid",
+      row,
+      column,
+      rowSpan,
+      columnSpan,
+      horizontalAlign,
+      verticalAlign,
+      ...fills,
+    };
+  }
+  return { kind: "flow", ...fills, grows: (child.layoutGrow ?? 0) > 0 };
 }

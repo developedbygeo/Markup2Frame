@@ -23,7 +23,10 @@ function wrappingText(id: string): TextNode {
   };
 }
 
-function plan(mode: "HORIZONTAL" | "VERTICAL", placements: ChildPlacement[]): AutoLayoutPlan {
+function plan(
+  mode: "HORIZONTAL" | "VERTICAL" | "GRID",
+  placements: ChildPlacement[],
+): AutoLayoutPlan {
   return {
     layout: { mode, gap: 0, padding: [0, 0, 0, 0], primaryAlign: "MIN", counterAlign: "MIN" },
     sizing: { h: "FIXED", v: "HUG" },
@@ -32,7 +35,14 @@ function plan(mode: "HORIZONTAL" | "VERTICAL", placements: ChildPlacement[]): Au
 }
 
 function placement(id: string, overrides: Partial<ChildPlacement> = {}): ChildPlacement {
-  return { id, isOutOfFlow: false, fillsPrimary: false, fillsCounter: false, ...overrides };
+  return {
+    id,
+    isOutOfFlow: false,
+    fillsHorizontally: false,
+    fillsVertically: false,
+    grows: false,
+    ...overrides,
+  };
 }
 
 describe("applyAutoLayout", () => {
@@ -58,7 +68,8 @@ describe("applyAutoLayout", () => {
   it("makes a growing child of a row fill horizontally", () => {
     const parent = frame("parent", [frame("growing")]);
 
-    applyAutoLayout(parent, plan("HORIZONTAL", [placement("growing", { fillsPrimary: true })]));
+    const growing = placement("growing", { fillsHorizontally: true, grows: true });
+    applyAutoLayout(parent, plan("HORIZONTAL", [growing]));
 
     expect(parent.children[0]).toMatchObject({ layoutGrow: 1, sizing: { h: "FILL", v: "FIXED" } });
   });
@@ -66,7 +77,8 @@ describe("applyAutoLayout", () => {
   it("makes a stretched child of a column fill horizontally", () => {
     const parent = frame("parent", [frame("stretched")]);
 
-    applyAutoLayout(parent, plan("VERTICAL", [placement("stretched", { fillsCounter: true })]));
+    const stretched = placement("stretched", { fillsHorizontally: true });
+    applyAutoLayout(parent, plan("VERTICAL", [stretched]));
 
     expect(parent.children[0]?.sizing).toEqual({ h: "FILL", v: "FIXED" });
   });
@@ -74,9 +86,20 @@ describe("applyAutoLayout", () => {
   it("keeps wrapping text hugging its height when it fills the width", () => {
     const parent = frame("parent", [wrappingText("paragraph")]);
 
-    applyAutoLayout(parent, plan("VERTICAL", [placement("paragraph", { fillsCounter: true })]));
+    const paragraph = placement("paragraph", { fillsHorizontally: true });
+    applyAutoLayout(parent, plan("VERTICAL", [paragraph]));
 
     expect(parent.children[0]?.sizing).toEqual({ h: "FILL", v: "HUG" });
+  });
+
+  it("puts a child of a grid in its cell", () => {
+    const parent = frame("parent", [frame("card")]);
+    const gridCell = { row: 1, column: 2, columnSpan: 2 };
+
+    applyAutoLayout(parent, plan("GRID", [placement("card", { gridCell })]));
+
+    expect(parent.children[0]).toMatchObject({ gridCell });
+    expect(parent.children[0]?.layoutGrow).toBeUndefined();
   });
 
   it("leaves a child that neither fills nor floats untouched", () => {

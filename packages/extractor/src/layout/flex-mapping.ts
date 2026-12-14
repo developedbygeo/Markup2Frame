@@ -11,10 +11,12 @@ const PRIMARY_ALIGN_BY_JUSTIFY_CONTENT: Partial<Record<string, AutoLayout["prima
   start: "MIN",
   left: "MIN",
   "flex-start": "MIN",
+  "flow-start": "MIN",
   center: "CENTER",
   end: "MAX",
   right: "MAX",
   "flex-end": "MAX",
+  "flow-end": "MAX",
   "space-between": "SPACE_BETWEEN",
 };
 
@@ -23,9 +25,11 @@ const COUNTER_ALIGN_BY_ALIGN_ITEMS: Partial<Record<string, AutoLayout["counterAl
   stretch: "MIN",
   start: "MIN",
   "flex-start": "MIN",
+  "flow-start": "MIN",
   center: "CENTER",
   end: "MAX",
   "flex-end": "MAX",
+  "flow-end": "MAX",
   baseline: "BASELINE",
 };
 

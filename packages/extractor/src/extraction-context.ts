@@ -1,16 +1,18 @@
 import type { AssetId, TextRun } from "@markup2frame/schema/types";
 import { createFontAvailabilityCheck } from "./dom/font-availability.ts";
-import type { ExtractionContext } from "./types/index.ts";
+import type { ExtractionContext, ExtractionOptions } from "./types/index.ts";
 
-export function createExtractionContext(): ExtractionContext {
+export function createExtractionContext(options: ExtractionOptions): ExtractionContext {
   const context: ExtractionContext = {
+    options,
     warnings: [],
     pendingImages: [],
     fonts: [],
-    flexItemHints: new Map(),
+    layoutItemHints: new Map(),
     nextNodeId,
     registerImage,
     warnUnsupported,
+    warnGridFallback,
     recordFont,
     isFontAvailable: createFontAvailabilityCheck(),
   };
@@ -36,6 +38,14 @@ export function createExtractionContext(): ExtractionContext {
     for (const cssFeature of cssFeatures) {
       context.warnings.push({ code: "UNSUPPORTED_CSS", message: cssFeature, nodeId });
     }
+  }
+
+  function warnGridFallback(nodeId: string, reason: string): void {
+    context.warnings.push({
+      code: "GRID_FALLBACK_ABSOLUTE",
+      message: `This grid keeps fixed positions because ${reason}.`,
+      nodeId,
+    });
   }
 
   function recordFont(font: TextRun["font"]): void {

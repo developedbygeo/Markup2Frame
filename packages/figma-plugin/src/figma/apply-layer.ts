@@ -1,4 +1,12 @@
-import type { AutoLayoutSpec, LayerSpec, ShapeSpec } from "../types/index.ts";
+import type {
+  AutoLayoutSpec,
+  FlowLayoutSpec,
+  GridLayoutSpec,
+  GridTrackSpec,
+  LayerSpec,
+  PaddingSpec,
+  ShapeSpec,
+} from "../types/index.ts";
 
 const SMALLEST_SIZE_FIGMA_ACCEPTS = 0.01;
 
@@ -45,17 +53,22 @@ export function applyShape(node: ShapeNode, spec: ShapeSpec): void {
 }
 
 export function applyAutoLayout(frame: FrameNode, layout: AutoLayoutSpec): void {
-  frame.layoutMode = layout.mode;
+  if (layout.mode === "GRID") {
+    applyGridLayout(frame, layout);
+  } else {
+    applyFlowLayout(frame, layout);
+  }
   frame.strokesIncludedInLayout = true;
+  applyPadding(frame, layout);
+}
+
+function applyFlowLayout(frame: FrameNode, layout: FlowLayoutSpec): void {
+  frame.layoutMode = layout.mode;
   frame.primaryAxisSizingMode = layout.hugsPrimaryAxis ? "AUTO" : "FIXED";
   frame.counterAxisSizingMode = layout.hugsCounterAxis ? "AUTO" : "FIXED";
   frame.primaryAxisAlignItems = layout.primaryAxisAlignItems;
   frame.counterAxisAlignItems = layout.counterAxisAlignItems;
   frame.itemSpacing = layout.itemSpacing;
-  frame.paddingTop = layout.paddingTop;
-  frame.paddingRight = layout.paddingRight;
-  frame.paddingBottom = layout.paddingBottom;
-  frame.paddingLeft = layout.paddingLeft;
 
   if (layout.wraps) {
     frame.layoutWrap = "WRAP";
@@ -63,4 +76,39 @@ export function applyAutoLayout(frame: FrameNode, layout: AutoLayoutSpec): void 
       frame.counterAxisSpacing = layout.counterAxisSpacing;
     }
   }
+}
+
+function applyGridLayout(frame: FrameNode, layout: GridLayoutSpec): void {
+  frame.layoutMode = "GRID";
+  frame.layoutSizingHorizontal = "FIXED";
+  frame.layoutSizingVertical = "FIXED";
+  frame.gridColumnCount = layout.columns.length;
+  frame.gridRowCount = layout.rows.length;
+  frame.gridColumnGap = layout.columnGap;
+  frame.gridRowGap = layout.rowGap;
+  applyGridTracks(frame.gridColumnSizes, layout.columns);
+  applyGridTracks(frame.gridRowSizes, layout.rows);
+}
+
+function applyGridTracks(tracks: GridTrackSize[], specs: GridTrackSpec[]): void {
+  specs.forEach((spec, index) => {
+    const track = tracks[index];
+    if (track === undefined) {
+      return;
+    }
+    track.type = spec.type;
+    if (spec.type === "FIXED") {
+      track.value = spec.size;
+    }
+    if (spec.type === "FLEX") {
+      track.value = spec.share;
+    }
+  });
+}
+
+function applyPadding(frame: FrameNode, padding: PaddingSpec): void {
+  frame.paddingTop = padding.paddingTop;
+  frame.paddingRight = padding.paddingRight;
+  frame.paddingBottom = padding.paddingBottom;
+  frame.paddingLeft = padding.paddingLeft;
 }

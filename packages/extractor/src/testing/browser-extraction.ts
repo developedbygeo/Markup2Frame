@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import type { Browser } from "playwright";
 import type { ExtractionResult } from "../types/index.ts";
-import { fixturePagePath } from "./fixtures.ts";
+import { fixturePagePath, readFixtureOptions } from "./fixtures.ts";
 
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, "../..");
 const DEFAULT_VIEWPORT_WIDTH = 1440;
@@ -39,7 +39,10 @@ export async function extractFixture(
     await page.goto(fixtureUrl.href);
     await page.addScriptTag({ content: extractorBundle });
 
-    const result = await page.evaluate(() => window.__M2F_EXTRACT__?.());
+    const result = await page.evaluate(
+      (options) => window.__M2F_EXTRACT__?.(options),
+      readFixtureOptions(fixtureName),
+    );
     if (result === undefined) {
       throw new Error("The extractor bundle did not define window.__M2F_EXTRACT__");
     }

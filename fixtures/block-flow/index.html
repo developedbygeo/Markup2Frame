@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: block flow</title>
+    <!--
+      Tests smart layout (switched on in options.json): stacked blocks with even spacing become
+      a column, a centred container stays centred, and blocks with uneven spacing or side by
+      side keep fixed positions.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      body > * {
+        width: 480px;
+        margin: 0 0 24px;
+      }
+      .block {
+        height: 40px;
+        background-color: #dbeafe;
+      }
+      .stack {
+        padding: 24px;
+        border: 1px solid #d4d4d8;
+        background-color: #f4f4f5;
+      }
+      .stack > * + * {
+        margin-top: 12px;
+      }
+      .stack .narrow {
+        width: 160px;
+      }
+      .section {
+        padding: 32px 0;
+        background-color: #f4f4f5;
+      }
+      .container {
+        width: 320px;
+        margin: 0 auto;
+      }
+      .container h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 32px;
+      }
+      .container p {
+        margin: 0 0 8px;
+      }
+      .uneven {
+        background-color: #f4f4f5;
+      }
+      .uneven .second {
+        margin-top: 8px;
+      }
+      .uneven .third {
+        margin-top: 40px;
+      }
+      .side-by-side {
+        background-color: #f4f4f5;
+      }
+      .side-by-side .block {
+        display: inline-block;
+        width: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stack">
+      <div class="block"></div>
+      <div class="block"></div>
+      <div class="block narrow"></div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <h2>Centred container</h2>
+        <p>A paragraph under the heading.</p>
+        <div class="block"></div>
+      </div>
+    </div>
+
+    <div class="uneven">
+      <div class="block"></div>
+      <div class="block second"></div>
+      <div class="block third"></div>
+    </div>
+
+    <div class="side-by-side">
+      <div class="block"></div>
+      <div class="block"></div>
+    </div>
+  </body>
+</html>

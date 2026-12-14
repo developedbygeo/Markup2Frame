@@ -439,4 +439,133 @@ describe.each([
     },
     EXTRACTION_TIMEOUT,
   );
+
+  it(
+    "turns a grid of equal fractions into a Figma grid",
+    async () => {
+      const { tree } = await extract("grid-layout");
+
+      const cards = findFrame(tree, "div.cards");
+
+      expect(cards.layout).toMatchObject({
+        mode: "GRID",
+        gap: 16,
+        counterGap: 16,
+        grid: {
+          columns: [
+            { type: "FLEX", value: 1 },
+            { type: "FLEX", value: 1 },
+            { type: "FLEX", value: 1 },
+          ],
+          rows: [
+            { type: "FIXED", value: 48 },
+            { type: "FIXED", value: 48 },
+          ],
+        },
+      });
+      expect(cards.children.map((card) => card.gridCell)).toEqual([
+        { row: 0, column: 0 },
+        { row: 0, column: 1 },
+        { row: 0, column: 2 },
+        { row: 1, column: 0 },
+        { row: 1, column: 1 },
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "keeps fixed tracks and spans in a grid",
+    async () => {
+      const { tree } = await extract("grid-layout");
+
+      const dashboard = findFrame(tree, "div.dashboard");
+
+      expect(dashboard.layout?.grid?.columns).toEqual([
+        { type: "FIXED", value: 160 },
+        { type: "FLEX", value: 1 },
+        { type: "FIXED", value: 120 },
+      ]);
+      expect(dashboard.children[0]?.gridCell).toEqual({ row: 0, column: 0, columnSpan: 2 });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "warns when a grid has to keep fixed positions",
+    async () => {
+      const { tree } = await extract("grid-layout");
+
+      const pushed = findFrame(tree, "div.pushed");
+
+      expect(pushed.layout).toBeUndefined();
+      expect(tree.warnings).toEqual([
+        expect.objectContaining({ code: "GRID_FALLBACK_ABSOLUTE", nodeId: pushed.id }),
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "keeps children centred in their grid cells",
+    async () => {
+      const { tree } = await extract("grid-layout");
+
+      const icons = findFrame(tree, "div.icons");
+
+      expect(icons.layout?.mode).toBe("GRID");
+      expect(icons.children.map((icon) => icon.gridCell)).toEqual([
+        { row: 0, column: 0, horizontalAlign: "CENTER", verticalAlign: "CENTER" },
+        { row: 0, column: 1, horizontalAlign: "CENTER", verticalAlign: "CENTER" },
+        { row: 0, column: 2, horizontalAlign: "CENTER", verticalAlign: "CENTER" },
+        { row: 0, column: 3, horizontalAlign: "CENTER", verticalAlign: "CENTER" },
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "turns a single-column grid into a column of auto layout",
+    async () => {
+      const { tree } = await extract("grid-layout");
+
+      expect(findFrame(tree, "div.list")).toMatchObject({
+        layout: { mode: "VERTICAL", gap: 8 },
+        sizing: { h: "FIXED", v: "HUG" },
+      });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "stacks evenly spaced blocks when smart layout is on",
+    async () => {
+      const { tree } = await extract("block-flow");
+
+      expect(findFrame(tree, "div.stack")).toMatchObject({
+        layout: { mode: "VERTICAL", gap: 12, padding: [24, 24, 24, 24], counterAlign: "MIN" },
+        sizing: { h: "FIXED", v: "HUG" },
+      });
+      expect(findFrame(tree, "div.section").layout).toMatchObject({ counterAlign: "CENTER" });
+      expect(findFrame(tree, "div.uneven").layout).toBeUndefined();
+      expect(findFrame(tree, "div.side-by-side").layout).toBeUndefined();
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "tells hugging, filling and fixed sizes apart",
+    async () => {
+      const { tree } = await extract("sizing");
+
+      expect(findFrame(tree, "div.hugging").sizing).toEqual({ h: "HUG", v: "HUG" });
+      expect(findFrame(tree, "div.declared").sizing).toEqual({ h: "FIXED", v: "FIXED" });
+      expect(findFrame(tree, "div.field")).toMatchObject({
+        layoutGrow: 1,
+        sizing: { h: "FILL", v: "FIXED" },
+      });
+      expect(findFrame(tree, "div.full").sizing).toEqual({ h: "FILL", v: "FIXED" });
+    },
+    EXTRACTION_TIMEOUT,
+  );
 });

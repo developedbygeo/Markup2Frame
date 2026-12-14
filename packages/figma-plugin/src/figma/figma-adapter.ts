@@ -48,7 +48,11 @@ export function createFigmaAdapter(): FigmaAdapter {
       if (parent.type !== "FRAME") {
         throw new Error(`A ${parent.type} layer cannot contain other layers.`);
       }
-      parent.appendChild(child);
+      if (placement.kind === "grid") {
+        parent.appendChildAt(child, placement.row, placement.column);
+      } else {
+        parent.appendChild(child);
+      }
       place(child, placement);
     },
     pause: () =>
@@ -72,13 +76,19 @@ function place(child: SceneNode, placement: ChildPlacement): void {
     return;
   }
 
+  if (placement.kind === "grid") {
+    child.gridRowSpan = placement.rowSpan;
+    child.gridColumnSpan = placement.columnSpan;
+    child.gridChildHorizontalAlign = placement.horizontalAlign;
+    child.gridChildVerticalAlign = placement.verticalAlign;
+  }
   if (placement.fillsHorizontally) {
     child.layoutSizingHorizontal = "FILL";
   }
   if (placement.fillsVertically) {
     child.layoutSizingVertical = "FILL";
   }
-  if (placement.grows) {
+  if (placement.kind === "flow" && placement.grows) {
     child.layoutGrow = 1;
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "source": {
     "kind": "html",
     "name": "Fixture: flex layout",
@@ -292,11 +292,7 @@
                   }
                 }
               ],
-              "children": [],
-              "sizing": {
-                "h": "FIXED",
-                "v": "FILL"
-              }
+              "children": []
             },
             {
               "id": "n12",
@@ -326,7 +322,7 @@
               "children": [],
               "sizing": {
                 "h": "FILL",
-                "v": "FILL"
+                "v": "FIXED"
               },
               "layoutGrow": 1
             }
@@ -345,7 +341,7 @@
           },
           "sizing": {
             "h": "FIXED",
-            "v": "FIXED"
+            "v": "HUG"
           }
         },
         {
@@ -682,11 +678,7 @@
                   }
                 }
               ],
-              "children": [],
-              "sizing": {
-                "h": "FIXED",
-                "v": "FILL"
-              }
+              "children": []
             },
             {
               "id": "n24",
@@ -737,7 +729,7 @@
           },
           "sizing": {
             "h": "FIXED",
-            "v": "FIXED"
+            "v": "HUG"
           }
         }
       ]

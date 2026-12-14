@@ -10,12 +10,15 @@ export const sizingSchema = z.object({
 
 const gridTrackIndexSchema = z.number().int().min(0);
 const gridTrackSpanSchema = z.number().int().min(1);
+const gridCellAlignSchema = z.enum(["MIN", "CENTER", "MAX"]);
 
 export const gridCellSchema = z.object({
   row: gridTrackIndexSchema,
   column: gridTrackIndexSchema,
   rowSpan: gridTrackSpanSchema.optional(),
   columnSpan: gridTrackSpanSchema.optional(),
+  horizontalAlign: gridCellAlignSchema.optional(),
+  verticalAlign: gridCellAlignSchema.optional(),
 });
 
 export const gridTrackSchema = z.discriminatedUnion("type", [

@@ -24,10 +24,10 @@ const COLLAPSED_SIZE = "0%";
 
 export function AppLayout() {
   const { workspace } = useWorkspace();
-  const { viewportWidths } = useSettings().settings;
+  const { viewportWidths, smartLayout } = useSettings().settings;
 
   return (
-    <DesignProvider key={workspace?.path} viewportWidths={viewportWidths}>
+    <DesignProvider key={workspace?.path} viewportWidths={viewportWidths} smartLayout={smartLayout}>
       <InspectProvider>
         <Workbench />
       </InspectProvider>

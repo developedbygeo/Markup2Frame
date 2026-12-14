@@ -99,6 +99,22 @@ export function SettingsForm({ onSaved }: SettingsFormProps) {
         </select>
       </Field>
 
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center gap-2">
+          <input
+            id="smart-layout"
+            type="checkbox"
+            className="size-4 accent-primary"
+            {...form.register("smartLayout")}
+          />
+          <Label htmlFor="smart-layout">Smart layout</Label>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Turns evenly spaced stacks of blocks into vertical auto layout. Without it, only flex and
+          grid containers get auto layout.
+        </p>
+      </div>
+
       <Button type="submit" className="self-start">
         Save settings
       </Button>

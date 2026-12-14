@@ -1,7 +1,8 @@
 import type {
   FillableAxes,
   FlexContainerStyle,
-  FlexItemHint,
+  GridContainerStyle,
+  LayoutItemHint,
   LayoutChild,
   PageBox,
 } from "../types/index.ts";
@@ -24,16 +25,41 @@ export function flexContainer(overrides: Partial<FlexContainerStyle> = {}): Flex
   };
 }
 
+export function gridContainer(overrides: Partial<GridContainerStyle> = {}): GridContainerStyle {
+  return {
+    columnSizes: [],
+    rowSizes: [],
+    columnTemplate: null,
+    rowTemplate: null,
+    columnGap: 0,
+    rowGap: 0,
+    justifyItems: "normal",
+    alignItems: "normal",
+    alignContent: "normal",
+    padding: NO_INSETS,
+    border: NO_INSETS,
+    ...overrides,
+  };
+}
+
 export function layoutChild(
   id: string,
   box: PageBox,
-  hint: Partial<FlexItemHint> = {},
+  hint: Partial<LayoutItemHint> = {},
   fillableAxes: FillableAxes = BOTH_AXES,
 ): LayoutChild {
   return {
     id,
     box,
-    hint: { isOutOfFlow: false, flexGrow: 0, alignSelf: "auto", paintLayer: 0, ...hint },
+    hint: {
+      isOutOfFlow: false,
+      flexGrow: 0,
+      alignSelf: "auto",
+      justifySelf: "auto",
+      paintLayer: 0,
+      specifiedSizes: { width: "AUTO", height: "AUTO" },
+      ...hint,
+    },
     fillableAxes,
   };
 }

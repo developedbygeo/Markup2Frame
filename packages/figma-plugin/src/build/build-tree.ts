@@ -96,7 +96,7 @@ async function buildFrame<Layer>(node: FrameNode, run: BuildRun<Layer>): Promise
 
   for (const child of node.children) {
     const childLayer = await buildNode(child, run);
-    run.api.appendChild(frame, childLayer, placeChild(child, spec.autoLayout !== null));
+    run.api.appendChild(frame, childLayer, placeChild(child, spec.autoLayout));
   }
   return frame;
 }

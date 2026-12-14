@@ -7,12 +7,14 @@ use tauri::{AppHandle, Manager};
 
 use crate::error::AppResult;
 use crate::pipeline::build_design_tree;
+use crate::render::ExtractionOptions;
 use crate::workspace::paths::canonical_folder;
 use crate::workspace::ActiveWorkspace;
 
 const WORKSPACE_VARIABLE: &str = "M2F_SMOKE_WORKSPACE";
 const OUTPUT_VARIABLE: &str = "M2F_SMOKE_OUTPUT";
 const WIDTHS_VARIABLE: &str = "M2F_SMOKE_WIDTHS";
+const SMART_LAYOUT_VARIABLE: &str = "M2F_SMOKE_SMART_LAYOUT";
 const DEFAULT_WIDTH: u32 = 1440;
 
 pub fn run_if_requested(app: &AppHandle) {
@@ -38,7 +40,10 @@ async fn convert_workspace(app: &AppHandle, workspace: &Path) -> AppResult<Value
     let workspace_root = canonical_folder(workspace)?;
     app.state::<ActiveWorkspace>().open(workspace_root.clone());
 
-    build_design_tree(app, workspace_root, &requested_widths()).await
+    let options = ExtractionOptions {
+        smart_layout: env::var_os(SMART_LAYOUT_VARIABLE).is_some(),
+    };
+    build_design_tree(app, workspace_root, &requested_widths(), options).await
 }
 
 fn requested_widths() -> Vec<u32> {

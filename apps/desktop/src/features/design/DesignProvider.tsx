@@ -16,10 +16,11 @@ interface Extraction {
 
 interface DesignProviderProps {
   viewportWidths: number[];
+  smartLayout: boolean;
   children: ReactNode;
 }
 
-export function DesignProvider({ viewportWidths, children }: DesignProviderProps) {
+export function DesignProvider({ viewportWidths, smartLayout, children }: DesignProviderProps) {
   const revision = useWorkspaceRevision();
   const [extraction, setExtraction] = useState<Extraction | null>(null);
   const [published, setPublished] = useState<Published | null>(null);
@@ -30,7 +31,7 @@ export function DesignProvider({ viewportWidths, children }: DesignProviderProps
     setIsSending(true);
     setErrorMessage(null);
     try {
-      const tree = await extractDesign(viewportWidths);
+      const tree = await extractDesign(viewportWidths, smartLayout);
       setExtraction({ tree, summary: summariseDesign(tree), revision });
       setPublished(await publishDesign());
     } catch (thrown) {
@@ -38,7 +39,7 @@ export function DesignProvider({ viewportWidths, children }: DesignProviderProps
     } finally {
       setIsSending(false);
     }
-  }, [viewportWidths, revision]);
+  }, [viewportWidths, smartLayout, revision]);
 
   const value = useMemo<DesignContextValue>(
     () => ({

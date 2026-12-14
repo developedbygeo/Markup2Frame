@@ -53,6 +53,12 @@ describe("mapFlexContainer", () => {
   ])("leaves %j to absolute positioning", (overrides) => {
     expect(mapFlexContainer(flexContainer(overrides))).toBeNull();
   });
+
+  it("understands the names newer Chromium gives flex-start and flex-end", () => {
+    const style = flexContainer({ justifyContent: "flow-end", alignItems: "flow-start" });
+
+    expect(mapFlexContainer(style)).toMatchObject({ primaryAlign: "MAX", counterAlign: "MIN" });
+  });
 });
 
 describe("stretchesAcrossContainer", () => {

@@ -4,20 +4,23 @@ import { applyAutoLayout } from "../layout/apply-auto-layout.ts";
 import { fillableAxesOf } from "../layout/fillable-axes.ts";
 import { sortByPaintOrder } from "../layout/paint-order.ts";
 import { planAutoLayout } from "../layout/plan-auto-layout.ts";
+import { planGridLayout } from "../layout/plan-grid-layout.ts";
 import { collapseWrapper } from "../simplify/collapse-wrapper.ts";
-import type { ExtractionContext, FlexItemHint, PageBox } from "../types/index.ts";
+import type {
+  ExtractionContext,
+  GridLayoutOutcome,
+  LayoutChild,
+  LayoutItemHint,
+  PageBox,
+} from "../types/index.ts";
 import { buildFrameNode, buildImageNode, buildSvgNode } from "./element-nodes.ts";
-import { readFlexContainerStyle, readFlexItemHint } from "./flex-styles.ts";
+import { readFlexContainerStyle } from "./flex-styles.ts";
+import { isGridContainer, readGridContainerStyle } from "./grid-styles.ts";
 import { isIgnorableNode, isInlineContent } from "./inline-content.ts";
+import { readLayoutItemHint, TEXT_ITEM_HINT } from "./layout-item-hint.ts";
 import { pageBoxOf } from "./page-box.ts";
 import { buildTextNode } from "./text-node.ts";
 
-const IN_FLOW_HINT: FlexItemHint = {
-  isOutOfFlow: false,
-  flexGrow: 0,
-  alignSelf: "auto",
-  paintLayer: 0,
-};
 const SKIPPED_TAGS = new Set(["SCRIPT", "STYLE", "HEAD", "TEMPLATE", "NOSCRIPT", "META", "LINK"]);
 
 function walkChildren(parent: Element, parentBox: PageBox, context: ExtractionContext): TreeNode[] {
@@ -57,7 +60,7 @@ export function walkChildrenInPaintOrder(
 ): TreeNode[] {
   return sortByPaintOrder(
     walkChildren(parent, parentBox, context),
-    (child) => (context.flexItemHints.get(child.id) ?? IN_FLOW_HINT).paintLayer,
+    (child) => (context.layoutItemHints.get(child.id) ?? TEXT_ITEM_HINT).paintLayer,
   );
 }
 
@@ -73,17 +76,19 @@ function walkElement(element: Element, parentBox: PageBox, context: ExtractionCo
     return walkChildren(element, parentBox, context);
   }
 
-  const node = buildNode(element, style, parentBox, context);
+  const hint = readLayoutItemHint(element, style);
+  const node = buildNode(element, style, hint, parentBox, context);
   if (node === null) {
     return [];
   }
-  context.flexItemHints.set(node.id, readFlexItemHint(style));
+  context.layoutItemHints.set(node.id, hint);
   return [node];
 }
 
 function buildNode(
   element: Element,
   style: CSSStyleDeclaration,
+  hint: LayoutItemHint,
   parentBox: PageBox,
   context: ExtractionContext,
 ): TreeNode | null {
@@ -102,26 +107,54 @@ function buildNode(
   if (isInvisibleLeaf) {
     return null;
   }
-  layOutChildren(frame, style, context);
+  layOutChildren(frame, element, style, hint, context);
   return collapseWrapper(frame);
 }
 
 function layOutChildren(
   frame: FrameNode,
+  element: Element,
   style: CSSStyleDeclaration,
+  hint: LayoutItemHint,
   context: ExtractionContext,
 ): void {
+  const children = frame.children.map((child): LayoutChild => ({
+    id: child.id,
+    box: child,
+    hint: context.layoutItemHints.get(child.id) ?? TEXT_ITEM_HINT,
+    fillableAxes: fillableAxesOf(child),
+  }));
+  if (isGridContainer(style)) {
+    const outcome = planGridLayout({
+      frameSize: frame,
+      ownSizes: hint.specifiedSizes,
+      style: readGridContainerStyle(element, style),
+      children,
+    });
+    applyGridOutcome(frame, outcome, context);
+    return;
+  }
+
   const plan = planAutoLayout({
     frameSize: frame,
+    ownSizes: hint.specifiedSizes,
     style: readFlexContainerStyle(style),
-    children: frame.children.map((child) => ({
-      id: child.id,
-      box: child,
-      hint: context.flexItemHints.get(child.id) ?? IN_FLOW_HINT,
-      fillableAxes: fillableAxesOf(child),
-    })),
+    children,
+    stacksBlockFlow: context.options.smartLayout,
   });
   if (plan !== null) {
     applyAutoLayout(frame, plan);
+  }
+}
+
+function applyGridOutcome(
+  frame: FrameNode,
+  outcome: GridLayoutOutcome,
+  context: ExtractionContext,
+): void {
+  if ("plan" in outcome) {
+    applyAutoLayout(frame, outcome.plan);
+  } else if (frame.children.length > 0) {
+    context.warnGridFallback(frame.id, outcome.fallbackReason);
   }
 }

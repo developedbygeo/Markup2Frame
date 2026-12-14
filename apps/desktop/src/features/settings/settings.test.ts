@@ -89,6 +89,13 @@ describe("parseSettings", () => {
     expect(parseSettings(savedByOlderVersion)).toEqual(settings({ localModelId: "qwen" }));
   });
 
+  it("leaves smart layout off until it is switched on", () => {
+    expect(DEFAULT_SETTINGS.smartLayout).toBe(false);
+    expect(parseSettings(JSON.stringify({ smartLayout: true }))).toEqual(
+      settings({ smartLayout: true }),
+    );
+  });
+
   it("keeps the single width an older version saved", () => {
     const savedByOlderVersion = JSON.stringify({ viewportWidth: 1280 });
 

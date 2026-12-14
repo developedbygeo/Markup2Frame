@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: sizing</title>
+    <!--
+      Tests hug, fill and fixed sizing: a row sized by its content hugs, a row with a declared
+      width stays fixed even though its children fit exactly, a field declared 100% wide takes
+      the space left next to a button, and a full-width child of a column fills it without
+      stretching.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      body > * {
+        margin: 0 0 24px;
+      }
+      .box {
+        width: 80px;
+        height: 40px;
+        flex-shrink: 0;
+        background-color: #dbeafe;
+      }
+      .hugging {
+        display: inline-flex;
+        gap: 8px;
+        padding: 8px;
+        background-color: #f4f4f5;
+      }
+      .declared {
+        display: flex;
+        gap: 8px;
+        width: 184px;
+        height: 56px;
+        padding: 8px;
+        background-color: #f4f4f5;
+      }
+      .search {
+        display: flex;
+        gap: 8px;
+        width: 400px;
+        background-color: #f4f4f5;
+      }
+      .search .field {
+        width: 100%;
+        height: 40px;
+        background-color: #e4e4e7;
+      }
+      .column {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        width: 240px;
+        background-color: #f4f4f5;
+      }
+      .column .full {
+        width: 100%;
+        height: 40px;
+        background-color: #e4e4e7;
+      }
+    </style>
+  </head>
+  <body>
+    <div><div class="hugging"><div class="box"></div><div class="box"></div></div></div>
+
+    <div class="declared">
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+
+    <div class="search">
+      <div class="field"></div>
+      <div class="box"></div>
+    </div>
+
+    <div class="column">
+      <div class="full"></div>
+      <div class="box"></div>
+    </div>
+  </body>
+</html>

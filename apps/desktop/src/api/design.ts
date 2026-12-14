@@ -6,8 +6,8 @@ import { callBackend } from "./call-backend";
 
 const ACK_EVENT = "bridge://ack";
 
-export function extractDesign(widths: number[]): Promise<DesignTree> {
-  return callBackend<DesignTree>("extract", { widths });
+export function extractDesign(widths: number[], smartLayout: boolean): Promise<DesignTree> {
+  return callBackend<DesignTree>("extract", { widths, smartLayout });
 }
 
 export function publishDesign(): Promise<Published> {

@@ -6,19 +6,26 @@ import { walkChildrenInPaintOrder } from "./dom/walk.ts";
 import { createExtractionContext } from "./extraction-context.ts";
 import { settle } from "./settle.ts";
 import { mapBackground } from "./styles/background.ts";
-import type { ExtractionContext, ExtractionResult, PageBox } from "./types/index.ts";
+import type {
+  ExtractionContext,
+  ExtractionOptions,
+  ExtractionResult,
+  PageBox,
+} from "./types/index.ts";
 
 const SETTLE_TIMEOUT_IN_MILLISECONDS = 10_000;
 const TIMEOUT_MESSAGE = "The page did not finish loading within 10 seconds.";
 
-export async function extract(): Promise<ExtractionResult> {
+const DEFAULT_OPTIONS: ExtractionOptions = { smartLayout: false };
+
+export async function extract(options: Partial<ExtractionOptions> = {}): Promise<ExtractionResult> {
   if (window.devicePixelRatio !== 1) {
     throw new Error(
       `The page must be rendered at device scale factor 1, but it is ${window.devicePixelRatio}.`,
     );
   }
 
-  const context = createExtractionContext();
+  const context = createExtractionContext({ ...DEFAULT_OPTIONS, ...options });
   const settleOutcome = await settle(SETTLE_TIMEOUT_IN_MILLISECONDS);
   if (settleOutcome.timedOut) {
     context.warnings.push({ code: "TIMEOUT_PARTIAL", message: TIMEOUT_MESSAGE });
