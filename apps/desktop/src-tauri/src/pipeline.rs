@@ -5,6 +5,7 @@ use serde_json::Value;
 use tauri::{AppHandle, Manager, State};
 
 use crate::assets::{resolve_assets, AssetCache};
+use crate::combine::{combine_viewport_trees, ViewportTree};
 use crate::error::{AppError, AppResult, AssetCode};
 use crate::render::{extract_page, Viewport};
 use crate::validation::validate_design_tree;
@@ -35,9 +36,9 @@ pub async fn extract(
     app: AppHandle,
     active: State<'_, ActiveWorkspace>,
     last_extraction: State<'_, LastExtraction>,
-    width: u32,
+    widths: Vec<u32>,
 ) -> AppResult<Value> {
-    let tree = build_design_tree(&app, active.root()?, width).await?;
+    let tree = build_design_tree(&app, active.root()?, &widths).await?;
     last_extraction.remember(tree.clone());
     Ok(tree)
 }
@@ -45,14 +46,26 @@ pub async fn extract(
 pub async fn build_design_tree(
     app: &AppHandle,
     workspace_root: PathBuf,
-    width: u32,
+    widths: &[u32],
 ) -> AppResult<Value> {
+    let viewports = Viewport::list(widths)?;
     let cache_folder = asset_cache_folder(app)?;
-    let extraction = extract_page(app, Viewport::with_width(width)?).await?;
+
+    let mut extractions = Vec::with_capacity(viewports.len());
+    for viewport in viewports {
+        extractions.push((viewport.width, extract_page(app, viewport).await?));
+    }
 
     let resolving = tauri::async_runtime::spawn_blocking(move || {
         let cache = AssetCache::in_folder(&cache_folder)?;
-        let tree = resolve_assets(extraction, &workspace_root, &cache)?;
+        let viewport_trees = extractions
+            .into_iter()
+            .map(|(width, extraction)| {
+                let tree = resolve_assets(extraction, &workspace_root, &cache)?;
+                Ok(ViewportTree { width, tree })
+            })
+            .collect::<AppResult<Vec<_>>>()?;
+        let tree = combine_viewport_trees(viewport_trees)?;
         validate_design_tree(&tree)?;
         Ok(tree)
     });

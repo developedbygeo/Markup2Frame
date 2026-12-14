@@ -34,13 +34,8 @@ describe("settingsSchema", () => {
     expect(firstErrorOf(DEFAULT_SETTINGS)).toBeUndefined();
   });
 
-  it.each([
-    [319, "Use at least 320 px."],
-    [3841, "Use at most 3840 px."],
-    [1440.5, "Use a whole number of pixels."],
-    [Number.NaN, "Enter a width in pixels."],
-  ])("rejects a viewport width of %d", (viewportWidth, message) => {
-    expect(firstErrorOf(settings({ viewportWidth }))).toBe(message);
+  it("rejects a list without a viewport width", () => {
+    expect(firstErrorOf(settings({ viewportWidths: [] }))).toBeDefined();
   });
 
   it("rejects a model server that is not on this computer", () => {
@@ -89,23 +84,37 @@ describe("parseSettings", () => {
   });
 
   it("fills in settings that an older version did not save", () => {
-    const savedByOlderVersion = JSON.stringify({ viewportWidth: 1280 });
+    const savedByOlderVersion = JSON.stringify({ localModelId: "qwen" });
 
-    expect(parseSettings(savedByOlderVersion)).toEqual(settings({ viewportWidth: 1280 }));
+    expect(parseSettings(savedByOlderVersion)).toEqual(settings({ localModelId: "qwen" }));
   });
 
-  it.each(["not json", "[]", '{"viewportWidth":"wide"}', '{"localEndpoint":"http://evil.test"}'])(
-    "falls back to the defaults for %j",
-    (saved) => {
-      expect(parseSettings(saved)).toEqual(DEFAULT_SETTINGS);
-    },
-  );
+  it("keeps the single width an older version saved", () => {
+    const savedByOlderVersion = JSON.stringify({ viewportWidth: 1280 });
+
+    expect(parseSettings(savedByOlderVersion)).toEqual(settings({ viewportWidths: [1280] }));
+  });
+
+  it("prefers the list of widths over the single width of an older version", () => {
+    const saved = JSON.stringify({ viewportWidth: 1280, viewportWidths: [390] });
+
+    expect(parseSettings(saved)).toEqual(settings({ viewportWidths: [390] }));
+  });
+
+  it.each([
+    "not json",
+    "[]",
+    '{"viewportWidths":["wide"]}',
+    '{"localEndpoint":"http://evil.test"}',
+  ])("falls back to the defaults for %j", (saved) => {
+    expect(parseSettings(saved)).toEqual(DEFAULT_SETTINGS);
+  });
 });
 
 describe("storing and loading", () => {
   it("gets back the settings that were stored", () => {
     const storage = memoryStorage();
-    const chosen = settings({ viewportWidth: 390, workspacesFolder: "D:\\work" });
+    const chosen = settings({ viewportWidths: [390], workspacesFolder: "D:\\work" });
 
     storeSettings(storage, chosen);
 

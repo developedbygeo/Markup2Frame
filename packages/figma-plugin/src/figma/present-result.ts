@@ -1,4 +1,4 @@
-const GAP_BETWEEN_ROOTS = 80;
+const GAP_BETWEEN_ROOTS = 100;
 
 export function presentRoots(roots: SceneNode[]): void {
   const totalWidth =

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: responsive</title>
+    <!--
+      Tests one page at several viewport widths: the plans sit in a row on a wide viewport and
+      stack in a column below 600 px, where the heading also gets smaller and the note is hidden.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      h1 {
+        margin: 0 0 24px;
+        font-size: 32px;
+        line-height: 40px;
+      }
+      .plans {
+        display: flex;
+        gap: 24px;
+      }
+      .plan {
+        flex: 1;
+        padding: 16px;
+        border-radius: 8px;
+        background-color: #f4f4f5;
+      }
+      .note {
+        margin: 24px 0 0;
+        color: #71717a;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 24px;
+          line-height: 32px;
+        }
+        .plans {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .note {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Plans</h1>
+    <div class="plans">
+      <div class="plan">Starter</div>
+      <div class="plan">Team</div>
+      <div class="plan">Company</div>
+    </div>
+    <p class="note">Prices exclude tax.</p>
+  </body>
+</html>

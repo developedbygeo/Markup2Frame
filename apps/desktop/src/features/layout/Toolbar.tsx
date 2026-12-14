@@ -2,10 +2,10 @@ import { PanelLeftCloseIcon, PanelLeftOpenIcon, SquareTerminalIcon } from "lucid
 import { Button } from "@/components/ui/button";
 import { SendToFigmaButton } from "@/features/design/SendToFigmaButton";
 import { SettingsDialog } from "@/features/settings/SettingsDialog";
+import { ViewportWidthsControl } from "@/features/viewports/ViewportWidthsControl";
 import { SwitchWorkspaceDialog } from "@/features/workspace/SwitchWorkspaceDialog";
 
 interface ToolbarProps {
-  viewportWidth: number;
   isEditorOpen: boolean;
   isTerminalOpen: boolean;
   onToggleEditor: () => void;
@@ -13,7 +13,6 @@ interface ToolbarProps {
 }
 
 export function Toolbar({
-  viewportWidth,
   isEditorOpen,
   isTerminalOpen,
   onToggleEditor,
@@ -34,7 +33,7 @@ export function Toolbar({
         <EditorIcon className="size-4" />
       </Button>
       <SwitchWorkspaceDialog />
-      <span className="text-xs text-muted-foreground">Viewport {viewportWidth} px</span>
+      <ViewportWidthsControl />
 
       <div className="ml-auto flex items-center gap-2">
         <Button

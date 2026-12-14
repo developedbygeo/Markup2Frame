@@ -12,7 +12,8 @@ use crate::workspace::ActiveWorkspace;
 
 const WORKSPACE_VARIABLE: &str = "M2F_SMOKE_WORKSPACE";
 const OUTPUT_VARIABLE: &str = "M2F_SMOKE_OUTPUT";
-const WIDTH: u32 = 1440;
+const WIDTHS_VARIABLE: &str = "M2F_SMOKE_WIDTHS";
+const DEFAULT_WIDTH: u32 = 1440;
 
 pub fn run_if_requested(app: &AppHandle) {
     let (Some(workspace), Some(output)) = (
@@ -37,5 +38,19 @@ async fn convert_workspace(app: &AppHandle, workspace: &Path) -> AppResult<Value
     let workspace_root = canonical_folder(workspace)?;
     app.state::<ActiveWorkspace>().open(workspace_root.clone());
 
-    build_design_tree(app, workspace_root, WIDTH).await
+    build_design_tree(app, workspace_root, &requested_widths()).await
+}
+
+fn requested_widths() -> Vec<u32> {
+    let widths: Vec<u32> = env::var(WIDTHS_VARIABLE)
+        .unwrap_or_default()
+        .split(',')
+        .filter_map(|width| width.trim().parse().ok())
+        .collect();
+
+    if widths.is_empty() {
+        vec![DEFAULT_WIDTH]
+    } else {
+        widths
+    }
 }

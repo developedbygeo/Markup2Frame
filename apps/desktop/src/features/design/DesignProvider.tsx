@@ -7,11 +7,11 @@ import { DesignContext } from "./design-context";
 import { summariseDesign } from "./design-summary";
 
 interface DesignProviderProps {
-  viewportWidth: number;
+  viewportWidths: number[];
   children: ReactNode;
 }
 
-export function DesignProvider({ viewportWidth, children }: DesignProviderProps) {
+export function DesignProvider({ viewportWidths, children }: DesignProviderProps) {
   const [summary, setSummary] = useState<DesignSummary | null>(null);
   const [published, setPublished] = useState<Published | null>(null);
   const [isSending, setIsSending] = useState(false);
@@ -21,7 +21,7 @@ export function DesignProvider({ viewportWidth, children }: DesignProviderProps)
     setIsSending(true);
     setErrorMessage(null);
     try {
-      const tree = await extractDesign(viewportWidth);
+      const tree = await extractDesign(viewportWidths);
       setSummary(summariseDesign(tree));
       setPublished(await publishDesign());
     } catch (thrown) {
@@ -29,7 +29,7 @@ export function DesignProvider({ viewportWidth, children }: DesignProviderProps)
     } finally {
       setIsSending(false);
     }
-  }, [viewportWidth]);
+  }, [viewportWidths]);
 
   const value = useMemo<DesignContextValue>(
     () => ({

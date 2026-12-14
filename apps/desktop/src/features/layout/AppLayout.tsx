@@ -23,10 +23,10 @@ const COLLAPSED_SIZE = "0%";
 
 export function AppLayout() {
   const { workspace } = useWorkspace();
-  const { viewportWidth } = useSettings().settings;
+  const { viewportWidths } = useSettings().settings;
 
   return (
-    <DesignProvider key={workspace?.path} viewportWidth={viewportWidth}>
+    <DesignProvider key={workspace?.path} viewportWidths={viewportWidths}>
       <Workbench />
     </DesignProvider>
   );
@@ -35,7 +35,7 @@ export function AppLayout() {
 function Workbench() {
   const { workspace } = useWorkspace();
   const design = useDesign();
-  const { viewportWidth } = useSettings().settings;
+  const { viewportWidths } = useSettings().settings;
   const editor = useCollapsiblePanel(true);
   const terminal = useCollapsiblePanel(false, TERMINAL_OPEN_SIZE);
   const [terminalWasOpened, setTerminalWasOpened] = useState(false);
@@ -44,7 +44,6 @@ function Workbench() {
   return (
     <div className="flex h-screen flex-col bg-background text-foreground">
       <Toolbar
-        viewportWidth={viewportWidth}
         isEditorOpen={editor.isOpen}
         isTerminalOpen={terminal.isOpen}
         onToggleEditor={editor.toggle}
@@ -71,7 +70,7 @@ function Workbench() {
               </ResizablePanel>
               <ResizableHandle />
               <ResizablePanel minSize={PREVIEW_MIN_SIZE}>
-                <LivePreview viewportWidth={viewportWidth} />
+                <LivePreview viewportWidths={viewportWidths} />
               </ResizablePanel>
             </ResizablePanelGroup>
           </ResizablePanel>

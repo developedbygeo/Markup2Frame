@@ -1,5 +1,5 @@
-export interface PreviewFrame {
+export interface PreviewLayout {
   scale: number;
-  width: number;
-  height: number;
+  pageHeight: number;
+  showsLabels: boolean;
 }

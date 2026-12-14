@@ -1,5 +1,6 @@
 mod assets;
 mod bridge;
+mod combine;
 mod error;
 mod local_models;
 mod pipeline;

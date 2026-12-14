@@ -6,7 +6,8 @@ import type { ExtractionResult } from "../types/index.ts";
 import { fixturePagePath } from "./fixtures.ts";
 
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, "../..");
-const VIEWPORT = { width: 1440, height: 900 };
+const DEFAULT_VIEWPORT_WIDTH = 1440;
+const VIEWPORT_HEIGHT = 900;
 
 export async function bundleExtractor(): Promise<string> {
   const result = await build({
@@ -27,8 +28,12 @@ export async function extractFixture(
   browser: Browser,
   extractorBundle: string,
   fixtureName: string,
+  viewportWidth = DEFAULT_VIEWPORT_WIDTH,
 ): Promise<ExtractionResult> {
-  const page = await browser.newPage({ viewport: VIEWPORT, deviceScaleFactor: 1 });
+  const page = await browser.newPage({
+    viewport: { width: viewportWidth, height: VIEWPORT_HEIGHT },
+    deviceScaleFactor: 1,
+  });
   try {
     const fixtureUrl = pathToFileURL(fixturePagePath(fixtureName));
     await page.goto(fixtureUrl.href);

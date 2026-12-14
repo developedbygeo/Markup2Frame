@@ -4,6 +4,8 @@ use serde::Serialize;
 #[serde(rename_all = "camelCase")]
 pub enum RenderCode {
     InvalidViewport,
+    NoViewport,
+    TooManyViewports,
     WindowFailed,
     Timeout,
     ScriptFailed,
@@ -20,6 +22,13 @@ pub fn render_message(code: RenderCode, viewport_width: u32, detail: Option<&str
         RenderCode::InvalidViewport => format!(
             "A viewport {viewport_width} px wide cannot be rendered. Choose a width between 320 and 3840 px."
         ),
+        RenderCode::NoViewport => {
+            "There is no viewport width to convert at. Add one in the toolbar.".to_string()
+        }
+        RenderCode::TooManyViewports => {
+            "At most 4 viewport widths can be converted in one go. Remove one in the toolbar."
+                .to_string()
+        }
         RenderCode::WindowFailed => format!(
             "The page could not be opened for rendering{reason}. Try again, and restart the app if it keeps happening."
         ),

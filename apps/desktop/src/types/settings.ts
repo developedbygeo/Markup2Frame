@@ -1,9 +1,11 @@
 export interface Settings {
-  viewportWidth: number;
+  viewportWidths: number[];
   workspacesFolder: string;
   localEndpoint: string;
   localModelId: string;
 }
+
+export type WidthAddition = { ok: true; widths: number[] } | { ok: false; message: string };
 
 export interface SettingsContextValue {
   settings: Settings;

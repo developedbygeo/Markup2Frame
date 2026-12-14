@@ -1,0 +1,440 @@
+{
+  "version": "0.1.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: responsive",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: responsive",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n3",
+          "type": "TEXT",
+          "name": "Plans",
+          "x": 40,
+          "y": 40,
+          "width": 1360,
+          "height": 40,
+          "characters": "Plans",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "lineCount": 1,
+          "runs": [
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Bold",
+                "weight": 700,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 32,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 40
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.09411764705882353,
+                    "g": 0.09411764705882353,
+                    "b": 0.10588235294117647,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 0,
+              "end": 5
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "name": "div.plans",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "plans"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 104,
+          "width": 1360,
+          "height": 52,
+          "fills": [],
+          "children": [
+            {
+              "id": "n5",
+              "name": "div.plan",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "plan"
+                ]
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 0,
+              "width": 437.33,
+              "height": 52,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "children": [
+                {
+                  "id": "n6",
+                  "type": "TEXT",
+                  "name": "Starter",
+                  "x": 16,
+                  "y": 16,
+                  "width": 42.02,
+                  "height": 20,
+                  "characters": "Starter",
+                  "autoResize": "WIDTH_AND_HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 7
+                    }
+                  ]
+                }
+              ],
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "layoutGrow": 1
+            },
+            {
+              "id": "n7",
+              "name": "div.plan",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "plan"
+                ]
+              },
+              "type": "FRAME",
+              "x": 461.33,
+              "y": 0,
+              "width": 437.34,
+              "height": 52,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "children": [
+                {
+                  "id": "n8",
+                  "type": "TEXT",
+                  "name": "Team",
+                  "x": 16,
+                  "y": 16,
+                  "width": 34.23,
+                  "height": 20,
+                  "characters": "Team",
+                  "autoResize": "WIDTH_AND_HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 4
+                    }
+                  ]
+                }
+              ],
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "layoutGrow": 1
+            },
+            {
+              "id": "n9",
+              "name": "div.plan",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "plan"
+                ]
+              },
+              "type": "FRAME",
+              "x": 922.67,
+              "y": 0,
+              "width": 437.33,
+              "height": 52,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                8,
+                8,
+                8,
+                8
+              ],
+              "children": [
+                {
+                  "id": "n10",
+                  "type": "TEXT",
+                  "name": "Company",
+                  "x": 16,
+                  "y": 16,
+                  "width": 59.92,
+                  "height": 20,
+                  "characters": "Company",
+                  "autoResize": "WIDTH_AND_HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 7
+                    }
+                  ]
+                }
+              ],
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "layoutGrow": 1
+            }
+          ],
+          "layout": {
+            "mode": "HORIZONTAL",
+            "gap": 24,
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "primaryAlign": "MIN",
+            "counterAlign": "MIN"
+          },
+          "sizing": {
+            "h": "FIXED",
+            "v": "FIXED"
+          }
+        },
+        {
+          "id": "n12",
+          "type": "TEXT",
+          "name": "Prices exclude tax.",
+          "x": 40,
+          "y": 180,
+          "width": 1360,
+          "height": 20,
+          "characters": "Prices exclude tax.",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "lineCount": 1,
+          "runs": [
+            {
+              "font": {
+                "family": "Arial",
+                "style": "Regular",
+                "weight": 400,
+                "fallbacks": [
+                  "sans-serif"
+                ]
+              },
+              "size": 14,
+              "lineHeight": {
+                "unit": "PIXELS",
+                "value": 20
+              },
+              "letterSpacing": {
+                "unit": "PIXELS",
+                "value": 0
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.44313725490196076,
+                    "g": 0.44313725490196076,
+                    "b": 0.47843137254901963,
+                    "a": 1
+                  }
+                }
+              ],
+              "start": 0,
+              "end": 19
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Bold",
+      "weight": 700,
+      "usedBy": 1
+    },
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 4
+    }
+  ],
+  "warnings": []
+}

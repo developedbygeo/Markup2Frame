@@ -34,28 +34,12 @@ export function SettingsForm({ onSaved }: SettingsFormProps) {
   };
 
   const submit = form.handleSubmit((values) => {
-    saveSettings(values);
+    saveSettings({ ...values, viewportWidths: settings.viewportWidths });
     onSaved();
   });
 
   return (
     <form className="flex flex-col gap-5" onSubmit={(event) => void submit(event)}>
-      <Field
-        id="viewport-width"
-        label="Viewport width (px)"
-        hint="The width the page is rendered at for the preview and for Figma."
-        error={errors.viewportWidth?.message}
-      >
-        <Input
-          id="viewport-width"
-          type="number"
-          inputMode="numeric"
-          className="w-32"
-          aria-invalid={errors.viewportWidth !== undefined}
-          {...form.register("viewportWidth", { valueAsNumber: true })}
-        />
-      </Field>
-
       <Field
         id="workspaces-folder"
         label="Folder for new workspaces"

@@ -1,30 +1,31 @@
 import { z } from "zod";
+import {
+  DEFAULT_VIEWPORT_WIDTHS,
+  viewportWidthSchema,
+  viewportWidthsSchema,
+} from "@/features/viewports/viewport-widths";
 import type { Settings } from "@/types";
 
 const STORAGE_KEY = "m2f.settings";
-const MIN_VIEWPORT_WIDTH = 320;
-const MAX_VIEWPORT_WIDTH = 3840;
 const LOOPBACK_HOSTS = ["localhost", "127.0.0.1"];
 
 export const DEFAULT_SETTINGS: Settings = {
-  viewportWidth: 1440,
+  viewportWidths: DEFAULT_VIEWPORT_WIDTHS,
   workspacesFolder: "",
   localEndpoint: "http://localhost:1234",
   localModelId: "",
 };
 
 export const settingsSchema = z.object({
-  viewportWidth: z
-    .number({ error: "Enter a width in pixels." })
-    .int("Use a whole number of pixels.")
-    .min(MIN_VIEWPORT_WIDTH, `Use at least ${MIN_VIEWPORT_WIDTH} px.`)
-    .max(MAX_VIEWPORT_WIDTH, `Use at most ${MAX_VIEWPORT_WIDTH} px.`),
+  viewportWidths: viewportWidthsSchema,
   workspacesFolder: z.string().trim(),
   localEndpoint: z.string().trim().refine(isLoopbackAddress, {
     error: "Use an address on this computer, such as http://localhost:1234.",
   }),
   localModelId: z.string(),
 });
+
+const savedByOlderVersionSchema = z.object({ viewportWidth: viewportWidthSchema });
 
 export function isLoopbackAddress(address: string): boolean {
   let url: URL;
@@ -46,10 +47,18 @@ export function parseSettings(serialized: string | null): Settings {
   try {
     const saved: unknown = JSON.parse(serialized);
     const parsed = settingsSchema.partial().safeParse(saved);
-    return parsed.success ? { ...DEFAULT_SETTINGS, ...parsed.data } : DEFAULT_SETTINGS;
+    if (!parsed.success) {
+      return DEFAULT_SETTINGS;
+    }
+    return { ...DEFAULT_SETTINGS, ...widthsSavedByOlderVersion(saved), ...parsed.data };
   } catch {
     return DEFAULT_SETTINGS;
   }
+}
+
+function widthsSavedByOlderVersion(saved: unknown): Partial<Settings> {
+  const parsed = savedByOlderVersionSchema.safeParse(saved);
+  return parsed.success ? { viewportWidths: [parsed.data.viewportWidth] } : {};
 }
 
 export function loadSettings(storage: Pick<Storage, "getItem">): Settings {

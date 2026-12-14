@@ -20,8 +20,8 @@ describe.each([
   let browser: Browser;
   let extractorBundle: string;
 
-  const extract = (fixtureName: string): Promise<ExtractionResult> =>
-    extractFixture(browser, extractorBundle, fixtureName);
+  const extract = (fixtureName: string, viewportWidth?: number): Promise<ExtractionResult> =>
+    extractFixture(browser, extractorBundle, fixtureName, viewportWidth);
 
   beforeAll(async () => {
     extractorBundle = await bundleExtractor();
@@ -410,6 +410,32 @@ describe.each([
         { family: "Arial", style: "Regular", weight: 400, usedBy: 6 },
         { family: "Arial", style: "Bold", weight: 700, usedBy: 1 },
       ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "lays a responsive page out for the width it is rendered at",
+    async () => {
+      const wide = await extract("responsive", 1440);
+      const narrow = await extract("responsive", 390);
+
+      expect(wide.tree.roots[0]?.viewport.width).toBe(1440);
+      expect(findFrame(wide.tree, "div.plans").layout).toMatchObject({
+        mode: "HORIZONTAL",
+        gap: 24,
+      });
+      expect(findText(wide.tree, "Plans").runs[0]?.size).toBe(32);
+
+      expect(narrow.tree.roots[0]).toMatchObject({ width: 390, viewport: { width: 390 } });
+      expect(findFrame(narrow.tree, "div.plans").layout).toMatchObject({
+        mode: "VERTICAL",
+        gap: 12,
+      });
+      expect(findText(narrow.tree, "Plans").runs[0]?.size).toBe(24);
+      expect(textNodes(narrow.tree).map((text) => text.characters)).not.toContain(
+        "Prices exclude tax.",
+      );
     },
     EXTRACTION_TIMEOUT,
   );
