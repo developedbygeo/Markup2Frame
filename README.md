@@ -1,3 +1,87 @@
-# Markup2Frame (WIP)
+# Markup2Frame
 
-README.md is coming soon
+Turn an HTML page into editable Figma layers, on your own machine.
+
+Markup2Frame is a desktop app with a Figma plugin. The app renders your HTML, reads the result from the browser engine (boxes, text, colours, flex layout) and hands it to the plugin, which builds real frames, auto layout and text layers. Nothing leaves your computer: the app and the plugin talk over `localhost`.
+
+> Status: early. Windows is the only tested platform.
+
+## What you need
+
+- Node 22 or newer and [pnpm](https://pnpm.io) 10
+- Rust (stable) and the [Tauri 2 prerequisites](https://tauri.app/start/prerequisites/)
+- The Figma desktop app
+
+## Quick start
+
+### 1. Install and run the app
+
+```sh
+pnpm install
+pnpm dev
+```
+
+The first run compiles the Rust core, which takes a few minutes.
+
+### 2. Build and import the plugin
+
+```sh
+pnpm --filter @markup2frame/figma-plugin build
+```
+
+In Figma: **Plugins → Development → Import plugin from manifest…** and choose `packages/figma-plugin/manifest.json`.
+
+### 3. Connect the plugin to the app
+
+1. In the app, open **Settings** and copy the plugin token.
+2. In Figma, run the Markup2Frame plugin and paste the token on the **Connect** tab. The port is 48123 unless Settings shows another one.
+
+The token is stored in your OS keychain by the app and in Figma's plugin storage by the plugin.
+
+### 4. Convert a page
+
+1. In the app, create a workspace and paste your HTML, or open a folder that has an `index.html`.
+2. Check the live preview, then click **Send to Figma**.
+3. In the plugin, click **Pull latest**. Tick **auto-pull** to have every later send built without clicking.
+
+The plugin has to be open to receive a design. It can also build from Design Tree JSON pasted on its **Paste JSON** tab, without the app running.
+
+## Working on the page with an agent
+
+The terminal drawer (`` Ctrl+` ``) opens a shell in the workspace folder, with presets for Claude Code and Codex, including local models served by LM Studio. The preview reloads when a file in the workspace changes, whoever changed it.
+
+## What converts today
+
+| Works                                                   | Not yet                                  |
+| ------------------------------------------------------- | ---------------------------------------- |
+| Text with mixed styles, links, line breaks              | Radial and conic gradients               |
+| Flexbox → auto layout (checked against the browser)     | CSS grid as auto layout (positions kept) |
+| Solid fills, linear gradients, borders, radii, shadows  | Transforms and rotation                  |
+| Images from the workspace and `data:` URLs, inline SVG  | Remote images (never downloaded), AVIF   |
+| `::before` / `::after`, `z-index`, absolute positioning | Text inside form controls                |
+
+Anything skipped is listed as a warning in the app and in the plugin.
+
+## Repository layout
+
+| Path                    | What it is                                                       |
+| ----------------------- | ---------------------------------------------------------------- |
+| `apps/desktop`          | The Tauri app: React frontend in `src`, Rust core in `src-tauri` |
+| `packages/schema`       | The Design Tree: the one format the app and the plugin share     |
+| `packages/extractor`    | Runs inside the rendered page and produces a Design Tree         |
+| `packages/figma-plugin` | Builds Figma layers from a Design Tree                           |
+| `fixtures`              | Test pages with their expected Design Trees                      |
+| `templates/workspace`   | Files copied into each new workspace                             |
+
+## Development
+
+```sh
+pnpm lint && pnpm typecheck && pnpm format:check
+pnpm exec playwright install chromium webkit   # once, for the browser tests
+pnpm test
+cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
+```
+
+The Rust core embeds files built from the TypeScript packages. `pnpm dev` builds them for you; before running `cargo` on its own, run `pnpm build` once.
+
+Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
