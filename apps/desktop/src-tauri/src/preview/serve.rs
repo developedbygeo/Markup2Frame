@@ -5,16 +5,19 @@ use percent_encoding::percent_decode_str;
 use tauri::http::{Method, Response, StatusCode};
 
 use super::content_type::content_type_for;
+use super::overlay::with_inspect_overlay;
 use crate::error::{AppError, WorkspaceCode};
 use crate::workspace::paths::resolve_existing;
 
 const DEFAULT_PAGE: &str = "index.html";
+const HTML: &str = "text/html";
 const PLAIN_TEXT: &str = "text/plain; charset=utf-8";
 
 pub fn respond(
     workspace_root: Option<&Path>,
     method: &Method,
     url_path: &str,
+    is_preview: bool,
 ) -> Response<Vec<u8>> {
     if method != Method::GET && method != Method::HEAD {
         return plain(StatusCode::METHOD_NOT_ALLOWED, "Only GET is supported.");
@@ -34,17 +37,24 @@ pub fn respond(
     };
 
     match resolve_existing(root, relative) {
-        Ok(file) if file.is_file() => serve_file(&file),
+        Ok(file) if file.is_file() => serve_file(&file, is_preview),
         Ok(_) => plain(StatusCode::NOT_FOUND, "Not found."),
         Err(error) => plain(status_for(&error), "Not found."),
     }
 }
 
-fn serve_file(file: &Path) -> Response<Vec<u8>> {
-    match fs::read(file) {
-        Ok(bytes) => response(StatusCode::OK, content_type_for(file), bytes),
-        Err(_) => plain(StatusCode::NOT_FOUND, "Not found."),
-    }
+fn serve_file(file: &Path, is_preview: bool) -> Response<Vec<u8>> {
+    let Ok(bytes) = fs::read(file) else {
+        return plain(StatusCode::NOT_FOUND, "Not found.");
+    };
+
+    let content_type = content_type_for(file);
+    let body = if is_preview && content_type.starts_with(HTML) {
+        with_inspect_overlay(bytes)
+    } else {
+        bytes
+    };
+    response(StatusCode::OK, content_type, body)
 }
 
 fn status_for(error: &AppError) -> StatusCode {
@@ -98,7 +108,11 @@ mod tests {
     }
 
     fn get(workspace: &Workspace, url_path: &str) -> Response<Vec<u8>> {
-        respond(Some(&workspace.root), &Method::GET, url_path)
+        respond(Some(&workspace.root), &Method::GET, url_path, false)
+    }
+
+    fn get_for_preview(workspace: &Workspace, url_path: &str) -> Response<Vec<u8>> {
+        respond(Some(&workspace.root), &Method::GET, url_path, true)
     }
 
     fn content_type(response: &Response<Vec<u8>>) -> &str {
@@ -116,6 +130,27 @@ mod tests {
         assert_eq!(response.status(), StatusCode::OK);
         assert_eq!(content_type(&response), "text/html; charset=utf-8");
         assert_eq!(response.body(), b"<p>page</p>");
+    }
+
+    #[test]
+    fn adds_the_inspect_overlay_to_a_page_shown_in_the_preview() {
+        let workspace = workspace();
+
+        let response = get_for_preview(&workspace, "/index.html");
+
+        assert!(response.body().starts_with(
+            b"<p>page</p>
+<script>"
+        ));
+    }
+
+    #[test]
+    fn leaves_other_preview_files_as_they_are() {
+        let workspace = workspace();
+
+        let response = get_for_preview(&workspace, "/my%20assets/logo.svg");
+
+        assert_eq!(response.body(), b"<svg/>");
     }
 
     #[test]
@@ -171,7 +206,7 @@ mod tests {
 
     #[test]
     fn answers_not_found_when_no_workspace_is_open() {
-        let response = respond(None, &Method::GET, "/index.html");
+        let response = respond(None, &Method::GET, "/index.html", false);
 
         assert_eq!(response.status(), StatusCode::NOT_FOUND);
     }
@@ -180,7 +215,7 @@ mod tests {
     fn rejects_methods_that_could_change_something() {
         let workspace = workspace();
 
-        let response = respond(Some(&workspace.root), &Method::POST, "/index.html");
+        let response = respond(Some(&workspace.root), &Method::POST, "/index.html", false);
 
         assert_eq!(response.status(), StatusCode::METHOD_NOT_ALLOWED);
     }

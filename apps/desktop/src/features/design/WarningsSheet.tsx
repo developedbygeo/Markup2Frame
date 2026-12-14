@@ -6,6 +6,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useState } from "react";
+import { useInspect } from "@/features/inspect/use-inspect";
 import type { DesignWarning } from "@/types";
 import { countLabel } from "./design-summary";
 
@@ -14,13 +16,15 @@ interface WarningsSheetProps {
 }
 
 export function WarningsSheet({ warnings }: WarningsSheetProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const { canInspect, showNodeInPreview } = useInspect();
   const label = countLabel(warnings.length, "warning");
   if (warnings.length === 0) {
     return <span>{label}</span>;
   }
 
   return (
-    <Sheet>
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger className="rounded-sm text-amber-700 underline underline-offset-2 hover:text-amber-900">
         {label}
       </SheetTrigger>
@@ -46,10 +50,34 @@ export function WarningsSheet({ warnings }: WarningsSheetProps) {
               {warning.explanation !== null && (
                 <p className="text-xs text-muted-foreground">{warning.explanation}</p>
               )}
+              {canInspect && warning.nodeId !== null && (
+                <ShowInPreviewButton
+                  onClick={() => {
+                    showNodeInPreview(warning.nodeId ?? "");
+                    setIsOpen(false);
+                  }}
+                />
+              )}
             </li>
           ))}
         </ul>
       </SheetContent>
     </Sheet>
+  );
+}
+
+interface ShowInPreviewButtonProps {
+  onClick: () => void;
+}
+
+function ShowInPreviewButton({ onClick }: ShowInPreviewButtonProps) {
+  return (
+    <button
+      type="button"
+      className="self-start rounded-sm text-xs font-medium underline underline-offset-2 hover:text-foreground"
+      onClick={onClick}
+    >
+      Show in preview
+    </button>
   );
 }

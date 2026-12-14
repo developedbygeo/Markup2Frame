@@ -12,7 +12,7 @@
     "dev": "pnpm --filter @markup2frame/desktop tauri dev",
     "dev:plugin": "pnpm --filter @markup2frame/figma-plugin build",
     "build": "pnpm -r --if-present build",
-    "build:embedded": "pnpm --filter @markup2frame/schema build && pnpm --filter @markup2frame/extractor build",
+    "build:embedded": "pnpm --filter @markup2frame/schema --filter @markup2frame/extractor --filter @markup2frame/inspect-overlay build",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "pnpm -r --if-present typecheck",

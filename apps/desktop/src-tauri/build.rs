@@ -20,6 +20,7 @@ const APP_COMMANDS: &[&str] = &[
 
 const EMBEDDED_FILES: &[&str] = &[
     "../../../packages/extractor/dist/extractor.iife.js",
+    "../../../packages/inspect-overlay/dist/overlay.iife.js",
     "../../../packages/schema/dist/design-tree.schema.json",
 ];
 

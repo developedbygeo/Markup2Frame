@@ -17,6 +17,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.3",
     "@hookform/resolvers": "^7.0.12",
+    "@markup2frame/inspect-overlay": "workspace:*",
     "@markup2frame/schema": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/api": "^2.13.0",

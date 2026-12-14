@@ -10,12 +10,16 @@ export function summariseDesign(tree: DesignTree): DesignSummary {
 
   return {
     nodeCount: nodeNamesById.size,
-    warnings: tree.warnings.map((warning) => ({
-      code: warning.code,
-      explanation: isWarningCode(warning.code) ? WARNINGS[warning.code] : null,
-      message: warning.message,
-      nodeName: nodeNamesById.get(warning.nodeId ?? "") ?? null,
-    })),
+    warnings: tree.warnings.map((warning) => {
+      const nodeName = nodeNamesById.get(warning.nodeId ?? "") ?? null;
+      return {
+        code: warning.code,
+        explanation: isWarningCode(warning.code) ? WARNINGS[warning.code] : null,
+        message: warning.message,
+        nodeId: nodeName === null ? null : (warning.nodeId ?? null),
+        nodeName,
+      };
+    }),
   };
 }
 

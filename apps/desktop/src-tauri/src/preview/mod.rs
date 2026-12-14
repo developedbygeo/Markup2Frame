@@ -1,5 +1,6 @@
 mod address;
 mod content_type;
+mod overlay;
 mod serve;
 
 use tauri::http::{Request, Response};
@@ -19,5 +20,6 @@ pub fn handle<R: Runtime>(
         workspace_root.as_deref(),
         request.method(),
         request.uri().path(),
+        overlay::is_preview_request(request.uri().query()),
     )
 }

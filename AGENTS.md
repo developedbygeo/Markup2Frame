@@ -7,6 +7,7 @@ Markup2Frame turns HTML into editable Figma layers. Read `docs/ARCHITECTURE.md` 
 - `apps/desktop/` Tauri 2 app. `src/` is React 19 + TS (Vite, port 1420) with Tailwind v4, shadcn/ui (`pnpm dlx shadcn@latest add <component>` from `apps/desktop`), zod and react-hook-form; `@/` maps to `src/`. `src-tauri/` is the Rust core.
 - `packages/schema/` Design Tree types. The single contract; change it deliberately.
 - `packages/extractor/` runs inside a rendered page; bundled to `dist/extractor.iife.js`. Must not use Node APIs.
+- `packages/inspect-overlay/` runs inside the live preview; bundled to `dist/overlay.iife.js` and added to the page only when the preview requests it. It receives messages from the app and never sends any.
 - `packages/figma-plugin/` Figma dev plugin. `src/code.ts` is the main thread (no DOM, no network); `src/ui/` is the iframe (can fetch).
 - `packages/mcp-server/` placeholder for phase 3.
 - `templates/workspace/` copied into new user workspaces. `fixtures/` test pages.
@@ -39,7 +40,7 @@ Types live in a `types/` folder in each package. Types shared across packages co
 - Install: `pnpm install`
 - Check everything: `pnpm lint && pnpm typecheck && pnpm format:check && pnpm test`
 - Browser tests need `pnpm exec playwright install chromium webkit` once.
-- Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, each with `--manifest-path apps/desktop/src-tauri/Cargo.toml`. Run `pnpm build` first: the Rust core embeds the extractor bundle, the JSON schema and the frontend.
+- Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, each with `--manifest-path apps/desktop/src-tauri/Cargo.toml`. Run `pnpm build` first: the Rust core embeds the extractor bundle, the inspect overlay, the JSON schema and the frontend.
 - Run the app: `pnpm dev`
 - Build plugin: `pnpm --filter @markup2frame/figma-plugin build`
 

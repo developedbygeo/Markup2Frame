@@ -38,6 +38,7 @@ describe("summariseDesign", () => {
         code: "ASSET_SKIPPED",
         explanation: "An image could not be loaded and was replaced by a placeholder.",
         message: "photo.png was left out.",
+        nodeId: "n2",
         nodeName: "img.hero",
       },
     ]);
@@ -52,6 +53,7 @@ describe("summariseDesign", () => {
     const summary = summariseDesign(treeWith([], warnings));
 
     expect(summary.warnings.map((warning) => warning.nodeName)).toEqual([null, null]);
+    expect(summary.warnings.map((warning) => warning.nodeId)).toEqual([null, null]);
     expect(summary.warnings[1]?.explanation).toBeNull();
   });
 });

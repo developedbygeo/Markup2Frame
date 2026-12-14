@@ -1,10 +1,18 @@
 import type { ReactNode } from "react";
 import { useCallback, useMemo, useState } from "react";
 import { errorMessageOf } from "@/api/backend-error";
+import type { DesignTree } from "@markup2frame/schema/types";
 import { extractDesign, publishDesign } from "@/api/design";
+import { useWorkspaceRevision } from "@/features/workspace/use-workspace-revision";
 import type { DesignContextValue, DesignSummary, Published } from "@/types";
 import { DesignContext } from "./design-context";
 import { summariseDesign } from "./design-summary";
+
+interface Extraction {
+  tree: DesignTree;
+  summary: DesignSummary;
+  revision: number;
+}
 
 interface DesignProviderProps {
   viewportWidths: number[];
@@ -12,7 +20,8 @@ interface DesignProviderProps {
 }
 
 export function DesignProvider({ viewportWidths, children }: DesignProviderProps) {
-  const [summary, setSummary] = useState<DesignSummary | null>(null);
+  const revision = useWorkspaceRevision();
+  const [extraction, setExtraction] = useState<Extraction | null>(null);
   const [published, setPublished] = useState<Published | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -22,18 +31,20 @@ export function DesignProvider({ viewportWidths, children }: DesignProviderProps
     setErrorMessage(null);
     try {
       const tree = await extractDesign(viewportWidths);
-      setSummary(summariseDesign(tree));
+      setExtraction({ tree, summary: summariseDesign(tree), revision });
       setPublished(await publishDesign());
     } catch (thrown) {
       setErrorMessage(errorMessageOf(thrown));
     } finally {
       setIsSending(false);
     }
-  }, [viewportWidths]);
+  }, [viewportWidths, revision]);
 
   const value = useMemo<DesignContextValue>(
     () => ({
-      summary,
+      tree: extraction?.tree ?? null,
+      matchesThePage: extraction?.revision === revision,
+      summary: extraction?.summary ?? null,
       published,
       isSending,
       errorMessage,
@@ -42,7 +53,7 @@ export function DesignProvider({ viewportWidths, children }: DesignProviderProps
         setErrorMessage(null);
       },
     }),
-    [summary, published, isSending, errorMessage, sendToFigma],
+    [extraction, revision, published, isSending, errorMessage, sendToFigma],
   );
 
   return <DesignContext value={value}>{children}</DesignContext>;

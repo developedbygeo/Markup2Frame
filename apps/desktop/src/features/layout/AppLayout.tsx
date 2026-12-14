@@ -4,6 +4,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/componen
 import { DesignProvider } from "@/features/design/DesignProvider";
 import { useDesign } from "@/features/design/use-design";
 import { EditorPane } from "@/features/editor/EditorPane";
+import { InspectProvider } from "@/features/inspect/InspectProvider";
 import { LivePreview } from "@/features/preview/LivePreview";
 import { useSettings } from "@/features/settings/use-settings";
 import { useTerminalShortcut } from "@/features/terminal/terminal-shortcut";
@@ -27,7 +28,9 @@ export function AppLayout() {
 
   return (
     <DesignProvider key={workspace?.path} viewportWidths={viewportWidths}>
-      <Workbench />
+      <InspectProvider>
+        <Workbench />
+      </InspectProvider>
     </DesignProvider>
   );
 }
