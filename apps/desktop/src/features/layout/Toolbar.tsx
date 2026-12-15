@@ -2,6 +2,7 @@ import { PanelLeftCloseIcon, PanelLeftOpenIcon, SquareTerminalIcon } from "lucid
 import { Button } from "@/components/ui/button";
 import { SendToFigmaButton } from "@/features/design/SendToFigmaButton";
 import { InspectToggle } from "@/features/inspect/InspectToggle";
+import { SnapshotsSheet } from "@/features/snapshots/SnapshotsSheet";
 import { SettingsDialog } from "@/features/settings/SettingsDialog";
 import { ViewportWidthsControl } from "@/features/viewports/ViewportWidthsControl";
 import { SwitchWorkspaceDialog } from "@/features/workspace/SwitchWorkspaceDialog";
@@ -47,6 +48,7 @@ export function Toolbar({
           <SquareTerminalIcon />
           Terminal
         </Button>
+        <SnapshotsSheet />
         <InspectToggle />
         <SendToFigmaButton />
         <SettingsDialog />

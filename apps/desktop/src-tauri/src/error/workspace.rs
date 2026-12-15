@@ -13,6 +13,7 @@ pub enum WorkspaceCode {
     PermissionDenied,
     ReadWriteFailed,
     WatchFailed,
+    SnapshotNotFound,
 }
 
 pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
@@ -46,6 +47,9 @@ pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
         ),
         WorkspaceCode::WatchFailed => format!(
             "Changes in \"{path}\" cannot be watched, so the preview would not update. Check that the folder still exists and try opening it again."
+        ),
+        WorkspaceCode::SnapshotNotFound => format!(
+            "The snapshot \"{path}\" no longer exists. Choose another one from the list."
         ),
     }
 }

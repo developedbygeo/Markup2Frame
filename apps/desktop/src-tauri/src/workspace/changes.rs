@@ -1,6 +1,6 @@
 use std::path::{Path, PathBuf};
 
-const IGNORED_FOLDERS: &[&str] = &[".m2f", ".git", "node_modules"];
+pub const IGNORED_FOLDERS: &[&str] = &[".m2f", ".git", "node_modules"];
 
 pub fn changed_files<'a>(root: &Path, paths: impl IntoIterator<Item = &'a PathBuf>) -> Vec<String> {
     let mut changed: Vec<String> = paths

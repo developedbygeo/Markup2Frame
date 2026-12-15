@@ -10,6 +10,7 @@ mod render;
 mod secrets;
 #[cfg(debug_assertions)]
 mod smoke;
+mod snapshots;
 mod validation;
 mod workspace;
 
@@ -38,6 +39,9 @@ pub fn run() {
             workspace::commands::workspace_open,
             workspace::commands::file_read,
             workspace::commands::file_write,
+            snapshots::commands::snapshot_create,
+            snapshots::commands::snapshot_list,
+            snapshots::commands::snapshot_restore,
             pipeline::extract,
             bridge::commands::publish,
             bridge::commands::bridge_status,

@@ -50,6 +50,8 @@ The plugin has to be open to receive a design. It can also build from Design Tre
 
 The terminal drawer (`` Ctrl+` ``) opens a shell in the workspace folder, with presets for Claude Code and Codex, including local models served by LM Studio. The preview reloads when a file in the workspace changes, whoever changed it.
 
+Each **Send to Figma** first saves a copy of the workspace files in `.m2f/snapshots/` (the last 20 are kept; nothing is saved when no file changed). **Snapshots** in the toolbar lists them, and **Restore** puts the files back as they were, removing files added since. The current files are saved before a restore, so it can be undone. `.m2f`, `.git` and `node_modules` are neither saved nor touched. If the workspace is a git repository, add `.m2f/` to its `.gitignore`.
+
 ## What converts today
 
 | Works                                                   | Not yet                                  |

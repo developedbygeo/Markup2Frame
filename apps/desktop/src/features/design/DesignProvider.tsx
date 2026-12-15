@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import { errorMessageOf } from "@/api/backend-error";
 import type { DesignTree } from "@markup2frame/schema/types";
 import { extractDesign, publishDesign } from "@/api/design";
+import { createSnapshot } from "@/api/snapshots";
 import { useWorkspaceRevision } from "@/features/workspace/use-workspace-revision";
 import type { DesignContextValue, DesignSummary, Published } from "@/types";
 import { DesignContext } from "./design-context";
@@ -31,6 +32,7 @@ export function DesignProvider({ viewportWidths, smartLayout, children }: Design
     setIsSending(true);
     setErrorMessage(null);
     try {
+      await createSnapshot();
       const tree = await extractDesign(viewportWidths, smartLayout);
       setExtraction({ tree, summary: summariseDesign(tree), revision });
       setPublished(await publishDesign());
