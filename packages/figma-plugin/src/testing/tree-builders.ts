@@ -7,7 +7,8 @@ import type {
   TextNode,
   TextRun,
 } from "@markup2frame/schema/types";
-import type { BuildContext, BuildWarning, RequestedFont } from "../types/index.ts";
+import { NO_VARIABLES } from "../build/variables/variable-lookup.ts";
+import type { BuildContext, BuildWarning, RequestedFont, VariableLookup } from "../types/index.ts";
 
 let nextNodeNumber = 1;
 
@@ -83,10 +84,14 @@ export interface TestContext extends BuildContext {
   warnings: BuildWarning[];
 }
 
-export function buildContext(imageHashes: Record<string, string> = {}): TestContext {
+export function buildContext(
+  imageHashes: Record<string, string> = {},
+  variables: VariableLookup = NO_VARIABLES,
+): TestContext {
   const warnings: BuildWarning[] = [];
   return {
     warnings,
+    variables,
     imageHashByAssetId: new Map(Object.entries(imageHashes)),
     resolveFont: (requested) => ({ family: requested.family, style: requested.style }),
     warn: (warning) => warnings.push(warning),

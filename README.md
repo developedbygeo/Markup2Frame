@@ -64,6 +64,11 @@ The terminal drawer (`` Ctrl+` ``) opens a shell in the workspace folder, with p
 
 Anything skipped is listed as a warning in the app and in the plugin.
 
+Two experimental options in the plugin are off by default:
+
+- **Components:** parts of the page that look the same three times or more (apart from their text and images) become one component with instances.
+- **Variables:** colours and lengths declared as custom properties on `:root` become Figma variables in a "Markup2Frame" collection, and matching fills, paddings, gaps and corner radii are bound to them.
+
 ## Repository layout
 
 | Path                    | What it is                                                       |

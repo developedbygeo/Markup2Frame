@@ -80,6 +80,21 @@ textarea {
   gap: 8px;
 }
 
+.preferences {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--figma-color-border, #e4e4e7);
+  border-radius: 6px;
+}
+
+.preferences legend {
+  padding: 0 4px;
+  color: var(--figma-color-text-secondary, #71717a);
+}
+
 button.primary {
   align-self: flex-start;
   padding: 7px 14px;

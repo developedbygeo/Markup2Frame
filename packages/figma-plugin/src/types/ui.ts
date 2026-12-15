@@ -1,4 +1,4 @@
-import type { BuildProgress, BuildWarning } from "./build.ts";
+import type { BuildPreferences, BuildProgress, BuildWarning } from "./build.ts";
 import type { Connection, PreparedDesign } from "./messages.ts";
 
 export type HttpFetch = (url: string, init?: RequestInit) => Promise<Response>;
@@ -16,6 +16,8 @@ export type PrepareOutcome =
 
 export interface BuildReport {
   nodeCount: number;
+  componentCount: number;
+  variableCount: number;
   warnings: BuildWarning[];
 }
 
@@ -28,6 +30,7 @@ export type BuildPhase =
 
 export interface UiState {
   connection: Connection;
+  preferences: BuildPreferences;
   hasLoadedConnection: boolean;
   phase: BuildPhase;
   lastBuiltEtag: string | null;
@@ -37,6 +40,8 @@ export interface UiState {
 export type UiEvent =
   | { type: "connectionLoaded"; connection: Connection | null }
   | { type: "connectionEdited"; connection: Connection }
+  | { type: "preferencesLoaded"; preferences: BuildPreferences | null }
+  | { type: "preferencesEdited"; preferences: BuildPreferences }
   | { type: "preparing" }
   | { type: "buildStarted" }
   | { type: "progressed"; progress: BuildProgress }

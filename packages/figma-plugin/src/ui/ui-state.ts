@@ -1,4 +1,11 @@
-import type { Connection, PullOutcome, UiEvent, UiState } from "../types/index.ts";
+import type {
+  BuildPreferences,
+  BuildReport,
+  Connection,
+  PullOutcome,
+  UiEvent,
+  UiState,
+} from "../types/index.ts";
 import { BRIDGE_PORTS } from "./bridge-client.ts";
 
 const DEFAULT_PORT = BRIDGE_PORTS[0] ?? 48123;
@@ -6,8 +13,14 @@ const TOKEN_LENGTH = 43;
 
 export const DEFAULT_CONNECTION: Connection = { port: DEFAULT_PORT, token: "", autoPull: false };
 
+export const DEFAULT_PREFERENCES: BuildPreferences = {
+  createsComponents: false,
+  createsVariables: false,
+};
+
 export const INITIAL_UI_STATE: UiState = {
   connection: DEFAULT_CONNECTION,
+  preferences: DEFAULT_PREFERENCES,
   hasLoadedConnection: false,
   phase: { name: "idle" },
   lastBuiltEtag: null,
@@ -24,6 +37,10 @@ export function reduceUiState(state: UiState, event: UiEvent): UiState {
       };
     case "connectionEdited":
       return { ...state, connection: event.connection, connectionNotice: null };
+    case "preferencesLoaded":
+      return { ...state, preferences: event.preferences ?? state.preferences };
+    case "preferencesEdited":
+      return { ...state, preferences: event.preferences };
     case "preparing":
       return { ...state, phase: { name: "preparing" }, connectionNotice: null };
     case "buildStarted":
@@ -56,6 +73,20 @@ export function tokenLengthHint(token: string): string | null {
     return null;
   }
   return `A token has ${TOKEN_LENGTH} characters, but this has ${token.length}. Use the Copy button in the app's settings and paste again.`;
+}
+
+export function builtSummary(report: BuildReport): string {
+  const parts = [
+    countOf(report.nodeCount, "layer"),
+    ...(report.componentCount > 0 ? [countOf(report.componentCount, "component")] : []),
+    ...(report.variableCount > 0 ? [countOf(report.variableCount, "variable")] : []),
+  ];
+  const lastPart = parts.pop() ?? "";
+  return parts.length === 0 ? `Built ${lastPart}.` : `Built ${parts.join(", ")} and ${lastPart}.`;
+}
+
+function countOf(count: number, singular: string): string {
+  return count === 1 ? `1 ${singular}` : `${count} ${singular}s`;
 }
 
 export function connectionNoticeFor(outcome: PullOutcome): string | null {

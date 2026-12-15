@@ -1,0 +1,1616 @@
+{
+  "version": "0.4.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: repeated cards",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: repeated cards",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.cards",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "cards"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 720,
+          "height": 384,
+          "fills": [],
+          "children": [
+            {
+              "id": "n3",
+              "name": "div.card",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "card"
+                ]
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 0,
+              "width": 224,
+              "height": 112,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "n5",
+                  "type": "TEXT",
+                  "name": "Starter",
+                  "x": 16,
+                  "y": 16,
+                  "width": 192,
+                  "height": 24,
+                  "characters": "Starter",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 7
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n7",
+                  "type": "TEXT",
+                  "name": "For trying things out.",
+                  "x": 16,
+                  "y": 48,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "For trying things out.",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 22
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n9",
+                  "type": "TEXT",
+                  "name": "Choose Starter",
+                  "x": 16,
+                  "y": 76,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "Choose Starter",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.1450980392156863,
+                            "g": 0.38823529411764707,
+                            "b": 0.9215686274509803,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 14
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [
+                  16,
+                  16,
+                  16,
+                  16
+                ],
+                "primaryAlign": "MIN",
+                "counterAlign": "MIN"
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "gridCell": {
+                "row": 0,
+                "column": 0
+              }
+            },
+            {
+              "id": "n10",
+              "name": "div.card",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "card"
+                ]
+              },
+              "type": "FRAME",
+              "x": 248,
+              "y": 0,
+              "width": 224,
+              "height": 112,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "n12",
+                  "type": "TEXT",
+                  "name": "Team",
+                  "x": 16,
+                  "y": 16,
+                  "width": 192,
+                  "height": 24,
+                  "characters": "Team",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 4
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n14",
+                  "type": "TEXT",
+                  "name": "For small groups.",
+                  "x": 16,
+                  "y": 48,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "For small groups.",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 17
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n16",
+                  "type": "TEXT",
+                  "name": "Choose Team",
+                  "x": 16,
+                  "y": 76,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "Choose Team",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.1450980392156863,
+                            "g": 0.38823529411764707,
+                            "b": 0.9215686274509803,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 11
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [
+                  16,
+                  16,
+                  16,
+                  16
+                ],
+                "primaryAlign": "MIN",
+                "counterAlign": "MIN"
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "gridCell": {
+                "row": 0,
+                "column": 1
+              }
+            },
+            {
+              "id": "n17",
+              "name": "div.card",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "card"
+                ]
+              },
+              "type": "FRAME",
+              "x": 496,
+              "y": 0,
+              "width": 224,
+              "height": 112,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "n19",
+                  "type": "TEXT",
+                  "name": "Business",
+                  "x": 16,
+                  "y": 16,
+                  "width": 192,
+                  "height": 24,
+                  "characters": "Business",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 8
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n21",
+                  "type": "TEXT",
+                  "name": "For whole companies.",
+                  "x": 16,
+                  "y": 48,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "For whole companies.",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 20
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n23",
+                  "type": "TEXT",
+                  "name": "Choose Business",
+                  "x": 16,
+                  "y": 76,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "Choose Business",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.1450980392156863,
+                            "g": 0.38823529411764707,
+                            "b": 0.9215686274509803,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 15
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [
+                  16,
+                  16,
+                  16,
+                  16
+                ],
+                "primaryAlign": "MIN",
+                "counterAlign": "MIN"
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "gridCell": {
+                "row": 0,
+                "column": 2
+              }
+            },
+            {
+              "id": "n24",
+              "name": "div.card",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "card"
+                ]
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 136,
+              "width": 224,
+              "height": 112,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "n26",
+                  "type": "TEXT",
+                  "name": "Education",
+                  "x": 16,
+                  "y": 16,
+                  "width": 192,
+                  "height": 24,
+                  "characters": "Education",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 9
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n28",
+                  "type": "TEXT",
+                  "name": "For schools.",
+                  "x": 16,
+                  "y": 48,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "For schools.",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 12
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n30",
+                  "type": "TEXT",
+                  "name": "Choose Education",
+                  "x": 16,
+                  "y": 76,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "Choose Education",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.1450980392156863,
+                            "g": 0.38823529411764707,
+                            "b": 0.9215686274509803,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 16
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [
+                  16,
+                  16,
+                  16,
+                  16
+                ],
+                "primaryAlign": "MIN",
+                "counterAlign": "MIN"
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "gridCell": {
+                "row": 1,
+                "column": 0
+              }
+            },
+            {
+              "id": "n31",
+              "name": "div.card",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "card"
+                ]
+              },
+              "type": "FRAME",
+              "x": 248,
+              "y": 136,
+              "width": 224,
+              "height": 112,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "n33",
+                  "type": "TEXT",
+                  "name": "Nonprofit",
+                  "x": 16,
+                  "y": 16,
+                  "width": 192,
+                  "height": 24,
+                  "characters": "Nonprofit",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 9
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n35",
+                  "type": "TEXT",
+                  "name": "For charities.",
+                  "x": 16,
+                  "y": 48,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "For charities.",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 14
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n37",
+                  "type": "TEXT",
+                  "name": "Choose Nonprofit",
+                  "x": 16,
+                  "y": 76,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "Choose Nonprofit",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.1450980392156863,
+                            "g": 0.38823529411764707,
+                            "b": 0.9215686274509803,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 16
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [
+                  16,
+                  16,
+                  16,
+                  16
+                ],
+                "primaryAlign": "MIN",
+                "counterAlign": "MIN"
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "gridCell": {
+                "row": 1,
+                "column": 1
+              }
+            },
+            {
+              "id": "n38",
+              "name": "div.card",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "card"
+                ]
+              },
+              "type": "FRAME",
+              "x": 496,
+              "y": 136,
+              "width": 224,
+              "height": 112,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9568627450980393,
+                    "g": 0.9568627450980393,
+                    "b": 0.9607843137254902,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "n40",
+                  "type": "TEXT",
+                  "name": "Agency",
+                  "x": 16,
+                  "y": 16,
+                  "width": 192,
+                  "height": 24,
+                  "characters": "Agency",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 6
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n42",
+                  "type": "TEXT",
+                  "name": "For client work.",
+                  "x": 16,
+                  "y": 48,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "For client work.",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 16
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n44",
+                  "type": "TEXT",
+                  "name": "Choose Agency",
+                  "x": 16,
+                  "y": 76,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "Choose Agency",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.1450980392156863,
+                            "g": 0.38823529411764707,
+                            "b": 0.9215686274509803,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 13
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [
+                  16,
+                  16,
+                  16,
+                  16
+                ],
+                "primaryAlign": "MIN",
+                "counterAlign": "MIN"
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "gridCell": {
+                "row": 1,
+                "column": 2
+              }
+            },
+            {
+              "id": "n45",
+              "name": "div.card",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "card",
+                  "featured"
+                ]
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": 272,
+              "width": 224,
+              "height": 112,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.1450980392156863,
+                    "g": 0.38823529411764707,
+                    "b": 0.9215686274509803,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                12,
+                12,
+                12,
+                12
+              ],
+              "children": [
+                {
+                  "id": "n47",
+                  "type": "TEXT",
+                  "name": "Enterprise",
+                  "x": 16,
+                  "y": 16,
+                  "width": 192,
+                  "height": 24,
+                  "characters": "Enterprise",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 16,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 24
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 1,
+                            "g": 1,
+                            "b": 1,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 10
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n49",
+                  "type": "TEXT",
+                  "name": "For everything else.",
+                  "x": 16,
+                  "y": 48,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "For everything else.",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Regular",
+                        "weight": 400,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 1,
+                            "g": 1,
+                            "b": 1,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 20
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                },
+                {
+                  "id": "n51",
+                  "type": "TEXT",
+                  "name": "Talk to us",
+                  "x": 16,
+                  "y": 76,
+                  "width": 192,
+                  "height": 20,
+                  "characters": "Talk to us",
+                  "autoResize": "HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 1,
+                            "g": 1,
+                            "b": 1,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 10
+                    }
+                  ],
+                  "sizing": {
+                    "h": "FILL",
+                    "v": "HUG"
+                  }
+                }
+              ],
+              "layout": {
+                "mode": "VERTICAL",
+                "gap": 8,
+                "padding": [
+                  16,
+                  16,
+                  16,
+                  16
+                ],
+                "primaryAlign": "MIN",
+                "counterAlign": "MIN"
+              },
+              "sizing": {
+                "h": "FILL",
+                "v": "FILL"
+              },
+              "gridCell": {
+                "row": 2,
+                "column": 0
+              }
+            }
+          ],
+          "layout": {
+            "mode": "GRID",
+            "gap": 24,
+            "counterGap": 24,
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "primaryAlign": "MIN",
+            "counterAlign": "MIN",
+            "grid": {
+              "columns": [
+                {
+                  "type": "FLEX",
+                  "value": 1
+                },
+                {
+                  "type": "FLEX",
+                  "value": 1
+                },
+                {
+                  "type": "FLEX",
+                  "value": 1
+                }
+              ],
+              "rows": [
+                {
+                  "type": "FIXED",
+                  "value": 112
+                },
+                {
+                  "type": "FIXED",
+                  "value": 112
+                },
+                {
+                  "type": "FIXED",
+                  "value": 112
+                }
+              ]
+            }
+          },
+          "sizing": {
+            "h": "FIXED",
+            "v": "FIXED"
+          }
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Bold",
+      "weight": 700,
+      "usedBy": 14
+    },
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 7
+    }
+  ],
+  "warnings": [],
+  "variables": [
+    {
+      "name": "--color-brand",
+      "type": "COLOR",
+      "value": {
+        "r": 0.1450980392156863,
+        "g": 0.38823529411764707,
+        "b": 0.9215686274509803,
+        "a": 1
+      }
+    },
+    {
+      "name": "--color-surface",
+      "type": "COLOR",
+      "value": {
+        "r": 0.9568627450980393,
+        "g": 0.9568627450980393,
+        "b": 0.9607843137254902,
+        "a": 1
+      }
+    },
+    {
+      "name": "--color-ink",
+      "type": "COLOR",
+      "value": {
+        "r": 0.09411764705882353,
+        "g": 0.09411764705882353,
+        "b": 0.10588235294117647,
+        "a": 1
+      }
+    },
+    {
+      "name": "--space-4",
+      "type": "NUMBER",
+      "value": 16
+    },
+    {
+      "name": "--space-6",
+      "type": "NUMBER",
+      "value": 24
+    },
+    {
+      "name": "--radius-card",
+      "type": "NUMBER",
+      "value": 12
+    }
+  ]
+}

@@ -24,7 +24,7 @@ Extractor (`packages/extractor/src`), CSS → Design Tree:
 
 Figma plugin (`packages/figma-plugin/src`), Design Tree → Figma:
 
-- `build/` turns nodes into plain layer specs. Pure, tested against the fake in `testing/`.
+- `build/` turns nodes into plain layer specs. Pure, tested against the fake in `testing/`. `build/components/` finds repeated frames and their instance overrides; `build/variables/` matches values to variables.
 - `fonts/` matches requested fonts to installed ones.
 - `figma/` the only folder that calls the `figma` global.
 - `ui/` the React iframe and the bridge client.

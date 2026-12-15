@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef } from "react";
-import type { Connection, PrepareOutcome, PullOutcome, UiState } from "../types/index.ts";
+import type {
+  BuildPreferences,
+  Connection,
+  PrepareOutcome,
+  PullOutcome,
+  UiState,
+} from "../types/index.ts";
 import { reportBuild } from "./bridge-client.ts";
 import { onMainMessage, sendToMain } from "./plugin-channel.ts";
 import { preparePastedDesign, pullDesign } from "./prepare-design.ts";
@@ -16,6 +22,7 @@ const AUTO_PULL_INTERVAL_IN_MILLISECONDS = 2_000;
 export interface Plugin {
   state: UiState;
   editConnection: (connection: Connection) => void;
+  editPreferences: (preferences: BuildPreferences) => void;
   pullLatest: () => void;
   buildPasted: (pastedJson: string) => void;
 }
@@ -36,6 +43,9 @@ export function usePlugin(): Plugin {
         case "connection":
           dispatch({ type: "connectionLoaded", connection: message.connection });
           return;
+        case "preferences":
+          dispatch({ type: "preferencesLoaded", preferences: message.preferences });
+          return;
         case "progress":
           dispatch({ type: "progressed", progress: message });
           return;
@@ -53,13 +63,15 @@ export function usePlugin(): Plugin {
       }
     });
     sendToMain({ type: "loadConnection" });
+    sendToMain({ type: "loadPreferences" });
     return stopListening;
   }, []);
 
   const startBuild = useCallback((outcome: PrepareOutcome | PullOutcome, isAutomatic: boolean) => {
     if (outcome.kind === "ready") {
       dispatch({ type: "buildStarted" });
-      sendToMain({ type: "build", ...outcome.design });
+      const { preferences } = latestState.current;
+      sendToMain({ type: "build", ...outcome.design, preferences });
     } else if (outcome.kind === "invalid") {
       dispatch({ type: "failed", messages: outcome.errors });
     } else {
@@ -102,6 +114,11 @@ export function usePlugin(): Plugin {
     sendToMain({ type: "saveConnection", connection });
   }, []);
 
+  const editPreferences = useCallback((preferences: BuildPreferences) => {
+    dispatch({ type: "preferencesEdited", preferences });
+    sendToMain({ type: "savePreferences", preferences });
+  }, []);
+
   const buildPasted = useCallback(
     (pastedJson: string) => {
       const { connection } = latestState.current;
@@ -114,5 +131,11 @@ export function usePlugin(): Plugin {
     [startBuild],
   );
 
-  return { state, editConnection, pullLatest: () => void pull(false), buildPasted };
+  return {
+    state,
+    editConnection,
+    editPreferences,
+    pullLatest: () => void pull(false),
+    buildPasted,
+  };
 }

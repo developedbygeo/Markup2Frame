@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { UiEvent, UiState } from "../types/index.ts";
 import {
+  builtSummary,
   canConnect,
   connectionNoticeFor,
   DEFAULT_CONNECTION,
@@ -11,7 +12,7 @@ import {
 } from "./ui-state.ts";
 
 const SAVED_CONNECTION = { port: 48125, token: "saved-token", autoPull: true };
-const REPORT = { nodeCount: 3, warnings: [] };
+const REPORT = { nodeCount: 12, componentCount: 0, variableCount: 0, warnings: [] };
 
 function after(...events: UiEvent[]): UiState {
   return events.reduce(reduceUiState, INITIAL_UI_STATE);
@@ -131,5 +132,50 @@ describe("connectionNoticeFor", () => {
 
   it("has nothing to say about a design that is ready or invalid", () => {
     expect(connectionNoticeFor({ kind: "invalid", errors: [] })).toBeNull();
+  });
+});
+
+describe("build preferences", () => {
+  it("starts with components and variables switched off", () => {
+    expect(INITIAL_UI_STATE.preferences).toEqual({
+      createsComponents: false,
+      createsVariables: false,
+    });
+  });
+
+  it("uses the stored preferences once they are loaded", () => {
+    const preferences = { createsComponents: true, createsVariables: false };
+
+    const state = reduceUiState(INITIAL_UI_STATE, { type: "preferencesLoaded", preferences });
+
+    expect(state.preferences).toEqual(preferences);
+  });
+
+  it("keeps the defaults when nothing was stored", () => {
+    const state = reduceUiState(INITIAL_UI_STATE, { type: "preferencesLoaded", preferences: null });
+
+    expect(state.preferences).toEqual(INITIAL_UI_STATE.preferences);
+  });
+
+  it("takes an edit at once", () => {
+    const preferences = { createsComponents: false, createsVariables: true };
+
+    const state = reduceUiState(INITIAL_UI_STATE, { type: "preferencesEdited", preferences });
+
+    expect(state.preferences).toEqual(preferences);
+  });
+});
+
+describe("builtSummary", () => {
+  it("counts the layers", () => {
+    expect(builtSummary({ ...REPORT, nodeCount: 1 })).toBe("Built 1 layer.");
+    expect(builtSummary(REPORT)).toBe("Built 12 layers.");
+  });
+
+  it("mentions components and variables when some were made", () => {
+    expect(builtSummary({ ...REPORT, componentCount: 1 })).toBe("Built 12 layers and 1 component.");
+    expect(builtSummary({ ...REPORT, componentCount: 2, variableCount: 5 })).toBe(
+      "Built 12 layers, 2 components and 5 variables.",
+    );
   });
 });

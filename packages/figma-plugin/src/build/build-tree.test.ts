@@ -1,20 +1,35 @@
-import type { Node } from "@markup2frame/schema/types";
+import { parseTree } from "@markup2frame/schema";
+import type { DesignTree, Node } from "@markup2frame/schema/types";
 import { describe, expect, it } from "vitest";
+import repeatedCardsFixture from "../../../../fixtures/repeated-cards/tree.json" with { type: "json" };
 import type { FakeFigma, FakeLayer } from "../testing/fake-figma.ts";
 import { fakeFigma } from "../testing/fake-figma.ts";
 import { font, frame, rect, run, svg, text, treeWith } from "../testing/tree-builders.ts";
 import type { BuildOptions, BuildProgress } from "../types/index.ts";
 import { buildTree } from "./build-tree.ts";
-import { MAX_NODES } from "./count-nodes.ts";
+import { countNodes, MAX_NODES } from "./count-nodes.ts";
 
 const ASSET_ID = "sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824";
 
 function options(overrides: Partial<BuildOptions> = {}): BuildOptions {
-  return { imageBytesByAssetId: new Map(), onProgress: () => undefined, ...overrides };
+  return {
+    preferences: { createsComponents: false, createsVariables: false },
+    imageBytesByAssetId: new Map(),
+    onProgress: () => undefined,
+    ...overrides,
+  };
 }
 
 function build(children: Node[], figma: FakeFigma = fakeFigma(), buildOptions = options()) {
   return buildTree(treeWith(children), figma, buildOptions);
+}
+
+function repeatedCardsTree(): DesignTree {
+  const parsed = parseTree(repeatedCardsFixture);
+  if (!parsed.ok) {
+    throw new Error(parsed.errors.join("; "));
+  }
+  return parsed.tree;
 }
 
 function childrenOf(layer: FakeLayer | undefined) {
@@ -166,5 +181,128 @@ describe("buildTree", () => {
 
     await expect(build(tooManyRects, figma)).rejects.toThrow(/more than the 20000/);
     expect(figma.events).toEqual([]);
+  });
+
+  it("builds six cards that look the same as one component and six instances", async () => {
+    const figma = fakeFigma({
+      availableFonts: [
+        { family: "Arial", style: "Regular" },
+        { family: "Arial", style: "Bold" },
+      ],
+    });
+    const preferences = { createsComponents: true, createsVariables: false };
+
+    const result = await buildTree(repeatedCardsTree(), figma, options({ preferences }));
+
+    const [grid] = childrenOf(result.roots[0]);
+    const cards = childrenOf(grid?.layer).map((child) => child.layer);
+    expect(result.components).toHaveLength(1);
+    expect(cards.map((card) => card.kind)).toEqual([
+      "instance",
+      "instance",
+      "instance",
+      "instance",
+      "instance",
+      "instance",
+      "frame",
+    ]);
+    expect(
+      cards
+        .slice(0, 6)
+        .every((card) => card.kind === "instance" && card.component === result.components[0]),
+    ).toBe(true);
+    expect(result.nodeCount).toBe(countNodes(repeatedCardsTree()));
+  });
+
+  it("overrides the text of every instance that says something else", async () => {
+    const figma = fakeFigma({
+      availableFonts: [
+        { family: "Arial", style: "Regular" },
+        { family: "Arial", style: "Bold" },
+      ],
+    });
+    const preferences = { createsComponents: true, createsVariables: false };
+
+    const result = await buildTree(repeatedCardsTree(), figma, options({ preferences }));
+
+    const [grid] = childrenOf(result.roots[0]);
+    const [first, second] = childrenOf(grid?.layer).map((child) => child.layer);
+    expect(first).toMatchObject({ kind: "instance", overrides: [] });
+    expect(second).toMatchObject({
+      kind: "instance",
+      overrides: [
+        { kind: "text", path: [0], spec: { characters: "Team" } },
+        { kind: "text", path: [1], spec: { characters: "For small groups." } },
+        { kind: "text", path: [2], spec: { characters: "Choose Team" } },
+      ],
+    });
+  });
+
+  it("keeps every instance in the grid cell of the card it stands for", async () => {
+    const preferences = { createsComponents: true, createsVariables: false };
+
+    const result = await buildTree(repeatedCardsTree(), fakeFigma(), options({ preferences }));
+
+    const [grid] = childrenOf(result.roots[0]);
+    expect(childrenOf(grid?.layer)[4]?.placement).toMatchObject({
+      kind: "grid",
+      row: 1,
+      column: 1,
+    });
+  });
+
+  it("builds plain frames when components are switched off", async () => {
+    const result = await buildTree(repeatedCardsTree(), fakeFigma(), options());
+
+    const [grid] = childrenOf(result.roots[0]);
+    expect(result.components).toEqual([]);
+    expect(childrenOf(grid?.layer).every((child) => child.layer.kind === "frame")).toBe(true);
+  });
+
+  it("creates variables and binds fills, padding, gaps and corners to them", async () => {
+    const figma = fakeFigma();
+    const preferences = { createsComponents: false, createsVariables: true };
+
+    const result = await buildTree(repeatedCardsTree(), figma, options({ preferences }));
+
+    const [grid] = childrenOf(result.roots[0]);
+    const [card] = childrenOf(grid?.layer);
+    expect(result.variableCount).toBe(6);
+    expect(figma.createdVariables.map((variable) => variable.name)).toEqual([
+      "color-brand",
+      "color-surface",
+      "color-ink",
+      "space-4",
+      "space-6",
+      "radius-card",
+    ]);
+    expect(grid?.layer.kind === "frame" && grid.layer.spec.numberBindings).toEqual([
+      { field: "gridColumnGap", variableId: "variable:space-6" },
+      { field: "gridRowGap", variableId: "variable:space-6" },
+    ]);
+    expect(card?.layer.kind === "frame" && card.layer.spec).toMatchObject({
+      fills: [
+        { boundVariables: { color: { type: "VARIABLE_ALIAS", id: "variable:color-surface" } } },
+      ],
+      numberBindings: [
+        { field: "topLeftRadius", variableId: "variable:radius-card" },
+        { field: "topRightRadius", variableId: "variable:radius-card" },
+        { field: "bottomRightRadius", variableId: "variable:radius-card" },
+        { field: "bottomLeftRadius", variableId: "variable:radius-card" },
+        { field: "paddingTop", variableId: "variable:space-4" },
+        { field: "paddingRight", variableId: "variable:space-4" },
+        { field: "paddingBottom", variableId: "variable:space-4" },
+        { field: "paddingLeft", variableId: "variable:space-4" },
+      ],
+    });
+  });
+
+  it("creates no variables when they are switched off", async () => {
+    const figma = fakeFigma();
+
+    const result = await buildTree(repeatedCardsTree(), figma, options());
+
+    expect(result.variableCount).toBe(0);
+    expect(figma.createdVariables).toEqual([]);
   });
 });

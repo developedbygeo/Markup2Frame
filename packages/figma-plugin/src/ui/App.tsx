@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BuildStatus } from "./BuildStatus.tsx";
 import { ConnectTab } from "./ConnectTab.tsx";
 import { PasteTab } from "./PasteTab.tsx";
+import { PreferencesPanel } from "./PreferencesPanel.tsx";
 import { isBusy } from "./ui-state.ts";
 import { usePlugin } from "./use-plugin.ts";
 
@@ -43,6 +44,12 @@ export function App() {
       ) : (
         <PasteTab isBusy={busy} onBuild={plugin.buildPasted} />
       )}
+
+      <PreferencesPanel
+        preferences={plugin.state.preferences}
+        isBusy={busy}
+        onEdit={plugin.editPreferences}
+      />
 
       <BuildStatus phase={plugin.state.phase} />
     </main>

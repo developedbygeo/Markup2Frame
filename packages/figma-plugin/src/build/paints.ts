@@ -37,7 +37,7 @@ function toFigmaEffect(effect: TreeEffect): Effect {
 function toFigmaPaint(paint: TreePaint, nodeId: string, context: BuildContext): Paint {
   switch (paint.type) {
     case "SOLID":
-      return solidPaint(paint.color);
+      return solidPaint(paint.color, context.variables.colorVariableId(paint.color));
     case "GRADIENT_LINEAR":
     case "GRADIENT_RADIAL":
     case "GRADIENT_ANGULAR":
@@ -51,8 +51,16 @@ function toFigmaPaint(paint: TreePaint, nodeId: string, context: BuildContext): 
   }
 }
 
-function solidPaint(color: TreeColor): SolidPaint {
-  return { type: "SOLID", color: { r: color.r, g: color.g, b: color.b }, opacity: color.a };
+function solidPaint(color: TreeColor, variableId: string | null = null): SolidPaint {
+  const paint: SolidPaint = {
+    type: "SOLID",
+    color: { r: color.r, g: color.g, b: color.b },
+    opacity: color.a,
+  };
+  if (variableId === null) {
+    return paint;
+  }
+  return { ...paint, boundVariables: { color: { type: "VARIABLE_ALIAS", id: variableId } } };
 }
 
 function imagePaint(

@@ -1,4 +1,5 @@
 import type { BuildPhase, BuildWarning } from "../types/index.ts";
+import { builtSummary } from "./ui-state.ts";
 
 interface BuildStatusProps {
   phase: BuildPhase;
@@ -23,9 +24,7 @@ export function BuildStatus({ phase }: BuildStatusProps) {
     case "built":
       return (
         <div className="status">
-          <p>
-            Built {phase.report.nodeCount} {phase.report.nodeCount === 1 ? "layer" : "layers"}.
-          </p>
+          <p>{builtSummary(phase.report)}</p>
           <WarningList warnings={phase.report.warnings} />
         </div>
       );

@@ -695,4 +695,43 @@ describe.each([
     },
     EXTRACTION_TIMEOUT,
   );
+
+  it(
+    "reads the colours and lengths declared as custom properties on the root",
+    async () => {
+      const { tree } = await extract("repeated-cards");
+
+      expect(tree.variables).toEqual([
+        {
+          name: "--color-brand",
+          type: "COLOR",
+          value: { r: 37 / 255, g: 99 / 255, b: 235 / 255, a: 1 },
+        },
+        {
+          name: "--color-surface",
+          type: "COLOR",
+          value: { r: 244 / 255, g: 244 / 255, b: 245 / 255, a: 1 },
+        },
+        {
+          name: "--color-ink",
+          type: "COLOR",
+          value: { r: 24 / 255, g: 24 / 255, b: 27 / 255, a: 1 },
+        },
+        { name: "--space-4", type: "NUMBER", value: 16 },
+        { name: "--space-6", type: "NUMBER", value: 24 },
+        { name: "--radius-card", type: "NUMBER", value: 12 },
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "lists no variables for a page without custom properties",
+    async () => {
+      const { tree } = await extract("button");
+
+      expect(tree.variables).toBeUndefined();
+    },
+    EXTRACTION_TIMEOUT,
+  );
 });

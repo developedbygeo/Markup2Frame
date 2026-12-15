@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { rootFrameSchema } from "./nodes.ts";
 import { assetIdSchema } from "./paint.ts";
+import { rgbaSchema } from "./primitives.ts";
 import { VERSION_PATTERN } from "../version.ts";
 import { fontRefSchema } from "./text.ts";
 
@@ -18,6 +19,13 @@ export const warningSchema = z.object({
   nodeId: z.string().optional(),
 });
 
+const variableNameSchema = z.string().min(1);
+
+export const variableSchema = z.discriminatedUnion("type", [
+  z.object({ name: variableNameSchema, type: z.literal("COLOR"), value: rgbaSchema }),
+  z.object({ name: variableNameSchema, type: z.literal("NUMBER"), value: z.number() }),
+]);
+
 const sourceSchema = z.object({
   kind: z.enum(["html", "file", "url"]),
   name: z.string().optional(),
@@ -32,4 +40,5 @@ export const designTreeSchema = z.object({
   assets: z.record(assetIdSchema, assetSchema),
   fonts: z.array(fontRefSchema),
   warnings: z.array(warningSchema),
+  variables: z.array(variableSchema).optional(),
 });

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: repeated cards</title>
+    <!--
+      Tests design tokens and repeated structures: colours and lengths declared as custom
+      properties on :root (one in rem, one that is neither a colour nor a number), and six cards
+      that look the same apart from their text, next to one card that is styled differently.
+    -->
+    <style>
+      :root {
+        --color-brand: #2563eb;
+        --color-surface: #f4f4f5;
+        --color-ink: rgb(24 24 27);
+        --space-4: 16px;
+        --space-6: 1.5rem;
+        --radius-card: 12px;
+        --font-sans: Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-6);
+        width: 720px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: var(--space-4);
+        border-radius: var(--radius-card);
+        background-color: var(--color-surface);
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .card p {
+        margin: 0;
+      }
+      .card .more {
+        color: var(--color-brand);
+        font-weight: 700;
+      }
+      .card.featured {
+        background-color: var(--color-brand);
+        color: #ffffff;
+      }
+      .card.featured .more {
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cards">
+      <div class="card">
+        <h3>Starter</h3>
+        <p>For trying things out.</p>
+        <span class="more">Choose Starter</span>
+      </div>
+      <div class="card">
+        <h3>Team</h3>
+        <p>For small groups.</p>
+        <span class="more">Choose Team</span>
+      </div>
+      <div class="card">
+        <h3>Business</h3>
+        <p>For whole companies.</p>
+        <span class="more">Choose Business</span>
+      </div>
+      <div class="card">
+        <h3>Education</h3>
+        <p>For schools.</p>
+        <span class="more">Choose Education</span>
+      </div>
+      <div class="card">
+        <h3>Nonprofit</h3>
+        <p>For charities.</p>
+        <span class="more">Choose Nonprofit</span>
+      </div>
+      <div class="card">
+        <h3>Agency</h3>
+        <p>For client work.</p>
+        <span class="more">Choose Agency</span>
+      </div>
+      <div class="card featured">
+        <h3>Enterprise</h3>
+        <p>For everything else.</p>
+        <span class="more">Talk to us</span>
+      </div>
+    </div>
+  </body>
+</html>

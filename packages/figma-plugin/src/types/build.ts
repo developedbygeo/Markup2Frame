@@ -1,5 +1,14 @@
-import type { TextRun } from "@markup2frame/schema/types";
-import type { ChildPlacement, FrameSpec, RectangleSpec, SvgSpec, TextSpec } from "./specs.ts";
+import type { RGBA, TextRun } from "@markup2frame/schema/types";
+import type {
+  ChildPlacement,
+  FrameSpec,
+  RectangleSpec,
+  SvgSpec,
+  TextSpec,
+  VariableSpec,
+} from "./specs.ts";
+
+export type LayerPath = readonly number[];
 
 export interface FigmaApi<Layer> {
   listFonts: () => Promise<FontName[]>;
@@ -10,6 +19,11 @@ export interface FigmaApi<Layer> {
   createText: (spec: TextSpec) => Layer;
   createSvg: (spec: SvgSpec) => Layer;
   appendChild: (parent: Layer, child: Layer, placement: ChildPlacement) => void;
+  createVariables: (variables: VariableSpec[]) => Promise<string[]>;
+  createComponent: (frame: Layer) => Layer;
+  createInstance: (component: Layer) => Layer;
+  overrideText: (instance: Layer, path: LayerPath, spec: TextSpec) => void;
+  overrideFills: (instance: Layer, path: LayerPath, fills: Paint[]) => void;
   pause: () => Promise<void>;
 }
 
@@ -28,13 +42,21 @@ export interface BuildProgress {
   totalNodes: number;
 }
 
+export interface BuildPreferences {
+  createsComponents: boolean;
+  createsVariables: boolean;
+}
+
 export interface BuildOptions {
+  preferences: BuildPreferences;
   imageBytesByAssetId: ReadonlyMap<string, Uint8Array>;
   onProgress: (progress: BuildProgress) => void;
 }
 
 export interface BuildResult<Layer> {
   roots: Layer[];
+  components: Layer[];
+  variableCount: number;
   nodeCount: number;
   warnings: BuildWarning[];
 }
@@ -57,7 +79,19 @@ export interface StyleTraits {
   isItalic: boolean;
 }
 
+export type NumberPurpose = "SPACING" | "RADIUS";
+
+export interface VariableLookup {
+  colorVariableId: (color: RGBA) => string | null;
+  numberVariableId: (value: number, purpose: NumberPurpose) => string | null;
+}
+
+export interface RepeatPlan {
+  groupKeyByNodeId: ReadonlyMap<string, string>;
+}
+
 export interface BuildContext {
+  variables: VariableLookup;
   imageHashByAssetId: ReadonlyMap<string, string>;
   resolveFont: (requested: RequestedFont) => FontName;
   warn: (warning: BuildWarning) => void;

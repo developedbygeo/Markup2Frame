@@ -1,5 +1,5 @@
 import type { DesignTree } from "@markup2frame/schema/types";
-import type { BuildProgress, BuildWarning } from "./build.ts";
+import type { BuildPreferences, BuildProgress, BuildWarning } from "./build.ts";
 
 export interface Connection {
   port: number;
@@ -18,13 +18,27 @@ export interface PreparedDesign {
   etag: string | null;
 }
 
+export interface BuildRequest extends PreparedDesign {
+  preferences: BuildPreferences;
+}
+
 export type UiMessage =
   | { type: "loadConnection" }
   | { type: "saveConnection"; connection: Connection }
-  | ({ type: "build" } & PreparedDesign);
+  | { type: "loadPreferences" }
+  | { type: "savePreferences"; preferences: BuildPreferences }
+  | ({ type: "build" } & BuildRequest);
 
 export type MainMessage =
   | { type: "connection"; connection: Connection | null }
+  | { type: "preferences"; preferences: BuildPreferences | null }
   | ({ type: "progress" } & BuildProgress)
-  | { type: "built"; etag: string | null; nodeCount: number; warnings: BuildWarning[] }
+  | {
+      type: "built";
+      etag: string | null;
+      nodeCount: number;
+      componentCount: number;
+      variableCount: number;
+      warnings: BuildWarning[];
+    }
   | { type: "failed"; etag: string | null; message: string };

@@ -3,15 +3,7 @@ import { applyLayer, resizeTo } from "./apply-layer.ts";
 
 export function applyText(node: TextNode, spec: TextSpec): void {
   applyLayer(node, spec);
-
-  const [firstRange] = spec.ranges;
-  if (firstRange !== undefined) {
-    node.fontName = firstRange.fontName;
-    node.characters = spec.characters;
-    spec.ranges.forEach((range) => {
-      applyRange(node, range);
-    });
-  }
+  applyCharacters(node, spec);
 
   node.textAlignHorizontal = spec.alignHorizontal;
   node.textAlignVertical = spec.alignVertical;
@@ -20,6 +12,18 @@ export function applyText(node: TextNode, spec: TextSpec): void {
     node.textTruncation = "ENDING";
     node.maxLines = spec.maxLines;
   }
+}
+
+export function applyCharacters(node: TextNode, spec: TextSpec): void {
+  const [firstRange] = spec.ranges;
+  if (firstRange === undefined) {
+    return;
+  }
+  node.fontName = firstRange.fontName;
+  node.characters = spec.characters;
+  spec.ranges.forEach((range) => {
+    applyRange(node, range);
+  });
 }
 
 function applyRange(node: TextNode, range: TextRangeSpec): void {

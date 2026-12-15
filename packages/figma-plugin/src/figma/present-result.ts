@@ -1,5 +1,19 @@
 const GAP_BETWEEN_ROOTS = 100;
 
+const GAP_BETWEEN_COMPONENTS = 40;
+
+export function presentComponents(components: SceneNode[], roots: SceneNode[]): void {
+  const left = Math.min(...roots.map((root) => root.x));
+  const bottom = Math.max(...roots.map((root) => root.y + root.height));
+
+  let nextLeft = left;
+  for (const component of components) {
+    component.x = nextLeft;
+    component.y = bottom + GAP_BETWEEN_ROOTS;
+    nextLeft += component.width + GAP_BETWEEN_COMPONENTS;
+  }
+}
+
 export function presentRoots(roots: SceneNode[]): void {
   const totalWidth =
     roots.reduce((width, root) => width + root.width, 0) + GAP_BETWEEN_ROOTS * (roots.length - 1);

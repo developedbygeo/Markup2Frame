@@ -1,8 +1,14 @@
 import { buildTree } from "./build/build-tree.ts";
 import { loadConnection, saveConnection } from "./figma/connection-storage.ts";
 import { createFigmaAdapter } from "./figma/figma-adapter.ts";
-import { presentRoots, removeUnfinishedLayers, summarise } from "./figma/present-result.ts";
-import type { MainMessage, PreparedDesign, UiMessage } from "./types/index.ts";
+import { loadPreferences, savePreferences } from "./figma/preferences-storage.ts";
+import {
+  presentComponents,
+  presentRoots,
+  removeUnfinishedLayers,
+  summarise,
+} from "./figma/present-result.ts";
+import type { BuildRequest, MainMessage, UiMessage } from "./types/index.ts";
 
 const UI_SIZE = { width: 360, height: 520 };
 
@@ -24,17 +30,24 @@ async function handleMessage(message: UiMessage): Promise<void> {
     case "saveConnection":
       await saveConnection(message.connection);
       return;
+    case "loadPreferences":
+      send({ type: "preferences", preferences: await loadPreferences() });
+      return;
+    case "savePreferences":
+      await savePreferences(message.preferences);
+      return;
     case "build":
       await buildDesign(message);
   }
 }
 
-async function buildDesign(design: PreparedDesign): Promise<void> {
+async function buildDesign(design: BuildRequest): Promise<void> {
   const adapter = createFigmaAdapter();
   const imageBytesByAssetId = new Map(design.images.map((image) => [image.assetId, image.bytes]));
 
   try {
     const result = await buildTree(design.tree, adapter, {
+      preferences: design.preferences,
       imageBytesByAssetId,
       onProgress: (progress) => {
         send({ type: "progress", ...progress });
@@ -42,11 +55,14 @@ async function buildDesign(design: PreparedDesign): Promise<void> {
     });
 
     presentRoots(result.roots);
+    presentComponents(result.components, result.roots);
     figma.notify(summarise(result.nodeCount, result.warnings.length));
     send({
       type: "built",
       etag: design.etag,
       nodeCount: result.nodeCount,
+      componentCount: result.components.length,
+      variableCount: result.variableCount,
       warnings: result.warnings,
     });
   } catch (thrown) {

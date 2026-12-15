@@ -56,10 +56,19 @@ export interface GridLayoutSpec extends PaddingSpec {
 
 export type AutoLayoutSpec = FlowLayoutSpec | GridLayoutSpec;
 
+export interface NumberBinding {
+  field: VariableBindableNodeField;
+  variableId: string;
+}
+
+export type VariableSpec =
+  { name: string; type: "COLOR"; value: RGBA } | { name: string; type: "FLOAT"; value: number };
+
 export interface ShapeSpec extends LayerSpec {
   fills: Paint[];
   stroke: StrokeSpec | null;
   corners: CornerSpec | null;
+  numberBindings: NumberBinding[];
 }
 
 export interface FrameSpec extends ShapeSpec {

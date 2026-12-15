@@ -82,6 +82,8 @@ describe("reportBuild", () => {
     const http = fakeHttp(() => statusResponse(204));
     const report = {
       nodeCount: 42,
+      componentCount: 0,
+      variableCount: 0,
       warnings: [{ code: "FONT_FALLBACK", message: "Inter was used.", nodeId: null }],
     };
 

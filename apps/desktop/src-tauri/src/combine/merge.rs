@@ -44,6 +44,7 @@ fn absorb(combined: &mut Value, mut other: Value) {
     append_list(combined, &mut other, "warnings");
     add_assets(combined, &mut other);
     add_fonts(combined, &mut other);
+    add_variables(combined, &mut other);
 }
 
 fn append_list(combined: &mut Value, other: &mut Value, key: &str) {
@@ -72,6 +73,30 @@ fn add_fonts(combined: &mut Value, other: &mut Value) {
         match existing.iter_mut().find(|known| is_same_font(known, &font)) {
             Some(known) => add_uses(known, uses_of(&font)),
             None => existing.push(font),
+        }
+    }
+}
+
+fn add_variables(combined: &mut Value, other: &mut Value) {
+    let added = take_list(other, "variables");
+    if added.is_empty() {
+        return;
+    }
+    if list_mut(combined, "variables").is_none() {
+        if let Some(tree) = combined.as_object_mut() {
+            tree.insert("variables".to_string(), Value::Array(Vec::new()));
+        }
+    }
+    let Some(existing) = list_mut(combined, "variables") else {
+        return;
+    };
+
+    for variable in added {
+        let is_known = existing
+            .iter()
+            .any(|known| known.get("name") == variable.get("name"));
+        if !is_known {
+            existing.push(variable);
         }
     }
 }
@@ -198,6 +223,46 @@ mod tests {
                 { "family": "Arial", "style": "Regular", "weight": 400, "usedBy": 5 },
                 { "family": "Arial", "style": "Bold", "weight": 700, "usedBy": 1 },
             ])
+        );
+    }
+
+    #[test]
+    fn keeps_each_variable_once_and_prefers_the_first_viewport() {
+        let mut wide = tree(LOGO, 3);
+        wide["variables"] = json!([{ "name": "--gap", "type": "NUMBER", "value": 24 }]);
+        let mut narrow = tree(PHOTO, 2);
+        narrow["variables"] = json!([
+            { "name": "--gap", "type": "NUMBER", "value": 12 },
+            { "name": "--radius", "type": "NUMBER", "value": 8 },
+        ]);
+
+        let combined =
+            combine_viewport_trees(vec![viewport_tree(1440, wide), viewport_tree(390, narrow)])
+                .expect("combined");
+
+        assert_eq!(
+            combined["variables"],
+            json!([
+                { "name": "--gap", "type": "NUMBER", "value": 24 },
+                { "name": "--radius", "type": "NUMBER", "value": 8 },
+            ])
+        );
+    }
+
+    #[test]
+    fn takes_the_variables_of_a_later_viewport_when_the_first_has_none() {
+        let mut narrow = tree(PHOTO, 2);
+        narrow["variables"] = json!([{ "name": "--radius", "type": "NUMBER", "value": 8 }]);
+
+        let combined = combine_viewport_trees(vec![
+            viewport_tree(1440, tree(LOGO, 3)),
+            viewport_tree(390, narrow),
+        ])
+        .expect("combined");
+
+        assert_eq!(
+            combined["variables"],
+            json!([{ "name": "--radius", "type": "NUMBER", "value": 8 }])
         );
     }
 }

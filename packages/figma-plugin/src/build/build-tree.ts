@@ -6,16 +6,28 @@ import type {
   BuildResult,
   BuildWarning,
   FigmaApi,
+  RepeatPlan,
+  VariableLookup,
 } from "../types/index.ts";
-import { countNodes, MAX_NODES } from "./count-nodes.ts";
+import { findRepeatedFrames, NO_REPEATS } from "./components/find-repeats.ts";
+import { overridesFor } from "./components/instance-overrides.ts";
+import { countNodes, countWithDescendants, MAX_NODES } from "./count-nodes.ts";
 import { toFrameSpec } from "./frame-spec.ts";
 import { placeChild } from "./placement.ts";
 import { sanitizeSvg } from "./sanitize-svg.ts";
+import { toFigmaPaints } from "./paints.ts";
 import { toLayerSpec, toShapeSpec } from "./shape-spec.ts";
 import { toTextSpec } from "./text-spec.ts";
+import { createVariableLookup, NO_VARIABLES } from "./variables/variable-lookup.ts";
+import { toVariableSpec } from "./variables/variable-spec.ts";
 
 const NODES_BETWEEN_PAUSES = 200;
 const PLACEHOLDER_GRAY: Paint = { type: "SOLID", color: { r: 0.85, g: 0.85, b: 0.85 } };
+
+interface BuiltComponent<Layer> {
+  layer: Layer;
+  source: FrameNode;
+}
 
 interface BuildRun<Layer> {
   api: FigmaApi<Layer>;
@@ -23,6 +35,13 @@ interface BuildRun<Layer> {
   options: BuildOptions;
   totalNodes: number;
   builtNodes: number;
+  repeats: RepeatPlan;
+  componentsByGroupKey: Map<string, BuiltComponent<Layer>>;
+}
+
+interface CreatedVariables {
+  lookup: VariableLookup;
+  count: number;
 }
 
 export async function buildTree<Layer>(
@@ -42,12 +61,16 @@ export async function buildTree<Layer>(
   warnings.push(...fontPlan.warnings);
   await Promise.all(fontPlan.fontsToLoad.map((font) => api.loadFont(font)));
 
+  const variables = await createVariables(tree, api, options);
   const run: BuildRun<Layer> = {
     api,
     options,
     totalNodes,
     builtNodes: 0,
+    repeats: options.preferences.createsComponents ? findRepeatedFrames(tree) : NO_REPEATS,
+    componentsByGroupKey: new Map(),
     context: {
+      variables: variables.lookup,
       imageHashByAssetId: createImages(api, options),
       resolveFont: fontPlan.resolve,
       warn: (warning) => warnings.push(warning),
@@ -60,7 +83,26 @@ export async function buildTree<Layer>(
   }
   options.onProgress({ builtNodes: run.builtNodes, totalNodes });
 
-  return { roots, nodeCount: run.builtNodes, warnings };
+  return {
+    roots,
+    components: [...run.componentsByGroupKey.values()].map((component) => component.layer),
+    variableCount: variables.count,
+    nodeCount: run.builtNodes,
+    warnings,
+  };
+}
+
+async function createVariables<Layer>(
+  tree: DesignTree,
+  api: FigmaApi<Layer>,
+  options: BuildOptions,
+): Promise<CreatedVariables> {
+  const variables = tree.variables ?? [];
+  if (!options.preferences.createsVariables || variables.length === 0) {
+    return { lookup: NO_VARIABLES, count: 0 };
+  }
+  const variableIds = await api.createVariables(variables.map(toVariableSpec));
+  return { lookup: createVariableLookup(variables, variableIds), count: variableIds.length };
 }
 
 function createImages<Layer>(api: FigmaApi<Layer>, options: BuildOptions): Map<string, string> {
@@ -80,7 +122,7 @@ async function buildNode<Layer>(node: Node, run: BuildRun<Layer>): Promise<Layer
 
   switch (node.type) {
     case "FRAME":
-      return buildFrame(node, run);
+      return buildFrameOrInstance(node, run);
     case "TEXT":
       return run.api.createText(toTextSpec(node, run.context));
     case "RECT":
@@ -88,6 +130,32 @@ async function buildNode<Layer>(node: Node, run: BuildRun<Layer>): Promise<Layer
     case "SVG":
       return buildSvg(node, run);
   }
+}
+
+async function buildFrameOrInstance<Layer>(node: FrameNode, run: BuildRun<Layer>): Promise<Layer> {
+  const groupKey = run.repeats.groupKeyByNodeId.get(node.id);
+  if (groupKey === undefined) {
+    return buildFrame(node, run);
+  }
+
+  let component = run.componentsByGroupKey.get(groupKey);
+  if (component === undefined) {
+    component = { layer: run.api.createComponent(await buildFrame(node, run)), source: node };
+    run.componentsByGroupKey.set(groupKey, component);
+  } else {
+    run.builtNodes += countWithDescendants(node) - 1;
+  }
+
+  const instance = run.api.createInstance(component.layer);
+  for (const override of overridesFor(component.source, node)) {
+    if (override.kind === "text") {
+      run.api.overrideText(instance, override.path, toTextSpec(override.node, run.context));
+    } else {
+      const fills = toFigmaPaints(override.node.fills, override.node.id, run.context);
+      run.api.overrideFills(instance, override.path, fills);
+    }
+  }
+  return instance;
 }
 
 async function buildFrame<Layer>(node: FrameNode, run: BuildRun<Layer>): Promise<Layer> {
@@ -116,6 +184,7 @@ function buildSvg<Layer>(node: SvgNode, run: BuildRun<Layer>): Layer {
       fills: [PLACEHOLDER_GRAY],
       stroke: null,
       corners: null,
+      numberBindings: [],
     });
   }
 }
