@@ -1,0 +1,206 @@
+{
+  "version": "0.3.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: blur",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: blur",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.stage",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "stage"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 320,
+          "height": 200,
+          "fills": [
+            {
+              "type": "GRADIENT_LINEAR",
+              "stops": [
+                {
+                  "pos": 0,
+                  "color": {
+                    "r": 0.1450980392156863,
+                    "g": 0.38823529411764707,
+                    "b": 0.9215686274509803,
+                    "a": 1
+                  }
+                },
+                {
+                  "pos": 1,
+                  "color": {
+                    "r": 0.9764705882352941,
+                    "g": 0.45098039215686275,
+                    "b": 0.08627450980392157,
+                    "a": 1
+                  }
+                }
+              ],
+              "transform": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ]
+              ]
+            }
+          ],
+          "children": [
+            {
+              "id": "n3",
+              "name": "div.glow",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "glow"
+                ]
+              },
+              "type": "FRAME",
+              "x": 20,
+              "y": 20,
+              "width": 80,
+              "height": 80,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9921568627450981,
+                    "g": 0.8784313725490196,
+                    "b": 0.2784313725490196,
+                    "a": 1
+                  }
+                }
+              ],
+              "radius": [
+                40,
+                40,
+                40,
+                40
+              ],
+              "effects": [
+                {
+                  "type": "LAYER_BLUR",
+                  "radius": 12
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "n4",
+              "name": "div.frosted",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "frosted"
+                ]
+              },
+              "type": "FRAME",
+              "x": 140,
+              "y": 100,
+              "width": 160,
+              "height": 80,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1,
+                    "a": 0.4
+                  }
+                }
+              ],
+              "effects": [
+                {
+                  "type": "BACKGROUND_BLUR",
+                  "radius": 20
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "n5",
+          "name": "div.mixed",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "mixed"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 264,
+          "width": 120,
+          "height": 60,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.13333333333333333,
+                "g": 0.7725490196078432,
+                "b": 0.3686274509803922,
+                "a": 1
+              }
+            }
+          ],
+          "effects": [
+            {
+              "type": "LAYER_BLUR",
+              "radius": 4
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [],
+  "warnings": [
+    {
+      "code": "UNSUPPORTED_CSS",
+      "message": "filter: saturate",
+      "nodeId": "n5"
+    }
+  ]
+}

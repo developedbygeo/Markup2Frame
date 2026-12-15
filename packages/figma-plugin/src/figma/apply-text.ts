@@ -14,7 +14,12 @@ export function applyText(node: TextNode, spec: TextSpec): void {
   }
 
   node.textAlignHorizontal = spec.alignHorizontal;
+  node.textAlignVertical = spec.alignVertical;
   applySize(node, spec);
+  if (spec.endsWithEllipsis) {
+    node.textTruncation = "ENDING";
+    node.maxLines = spec.maxLines;
+  }
 }
 
 function applyRange(node: TextNode, range: TextRangeSpec): void {

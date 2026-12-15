@@ -13,6 +13,24 @@ describe("toTextSpec", () => {
     });
   });
 
+  it("starts text at the top and leaves it uncut unless the node says otherwise", () => {
+    expect(toTextSpec(text(), buildContext())).toMatchObject({
+      alignVertical: "TOP",
+      maxLines: null,
+      endsWithEllipsis: false,
+    });
+  });
+
+  it("carries over truncation and vertical alignment", () => {
+    const node = text({ verticalAlign: "CENTER", maxLines: 2, truncation: "ENDING" });
+
+    expect(toTextSpec(node, buildContext())).toMatchObject({
+      alignVertical: "CENTER",
+      maxLines: 2,
+      endsWithEllipsis: true,
+    });
+  });
+
   it("gives every run its range and style", () => {
     const node = text({
       runs: [run({ start: 0, end: 3, font: font({ style: "Bold", weight: 700 }), size: 20 })],

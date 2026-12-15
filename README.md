@@ -54,12 +54,13 @@ The terminal drawer (`` Ctrl+` ``) opens a shell in the workspace folder, with p
 
 | Works                                                   | Not yet                                  |
 | ------------------------------------------------------- | ---------------------------------------- |
-| Text with mixed styles, links, line breaks              | Radial and conic gradients               |
+| Text with mixed styles, links, line breaks, truncation  | Repeating gradients                      |
 | Flexbox → auto layout (checked against the browser)     | Grids with overlapping or absolute items |
 | CSS grid → Figma grid (fixed and `fr` tracks, spans)    | Auto layout for floats and inline blocks |
-| Solid fills, linear gradients, borders, radii, shadows  | Transforms and rotation                  |
+| Fills, linear/radial/conic gradients, borders, shadows  | Scale, skew and 3D transforms            |
 | Images from the workspace and `data:` URLs, inline SVG  | Remote images (never downloaded), AVIF   |
-| `::before` / `::after`, `z-index`, absolute positioning | Text inside form controls                |
+| `::before` / `::after`, `z-index`, absolute positioning | Checkboxes, radios, sliders, date fields |
+| Blur, backdrop blur, rotation, text in form controls    | Filters other than blur                  |
 
 Anything skipped is listed as a warning in the app and in the plugin.
 

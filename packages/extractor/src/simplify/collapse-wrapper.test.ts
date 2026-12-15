@@ -45,6 +45,14 @@ describe("collapseWrapper", () => {
     expect(collapsed).toMatchObject({ id: "inner", x: 40, y: 60, fills: [RED_FILL] });
   });
 
+  it("hands the rotation of the wrapper to the child that replaces it", () => {
+    const inner = frame({ id: "inner", x: 0, y: 0, fills: [RED_FILL], rotation: 10 });
+
+    const collapsed = collapseWrapper(frame({ rotation: 35, children: [inner] }));
+
+    expect(collapsed).toMatchObject({ id: "inner", rotation: 45 });
+  });
+
   it("clears layout settings the child got from the wrapper", () => {
     const inner = text({ sizing: { h: "FILL", v: "HUG" }, layoutGrow: 1 });
 

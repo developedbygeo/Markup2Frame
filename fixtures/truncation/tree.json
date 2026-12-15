@@ -1,0 +1,318 @@
+{
+  "version": "0.3.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: truncation",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: truncation",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div.one-line",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "one-line"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 220,
+          "height": 20,
+          "fills": [],
+          "clipsContent": true,
+          "children": [
+            {
+              "id": "n3",
+              "type": "TEXT",
+              "name": "A title that is much too long to fit on…",
+              "x": 0,
+              "y": 0,
+              "width": 220,
+              "height": 20,
+              "characters": "A title that is much too long to fit on a single line here",
+              "autoResize": "HEIGHT",
+              "align": "LEFT",
+              "maxLines": 1,
+              "truncation": "ENDING",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 58
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n4",
+          "name": "div.clamped",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "clamped"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 84,
+          "width": 220,
+          "height": 40,
+          "fills": [],
+          "clipsContent": true,
+          "children": [
+            {
+              "id": "n5",
+              "type": "TEXT",
+              "name": "A description that runs over several li…",
+              "x": 0,
+              "y": 0,
+              "width": 220,
+              "height": 40,
+              "characters": "A description that runs over several lines and is cut after the second one, so the rest of it is never shown to the reader.",
+              "autoResize": "HEIGHT",
+              "align": "LEFT",
+              "maxLines": 2,
+              "truncation": "ENDING",
+              "lineCount": 2,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "name": "div.roomy",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "roomy"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 148,
+          "width": 220,
+          "height": 20,
+          "fills": [],
+          "clipsContent": true,
+          "children": [
+            {
+              "id": "n7",
+              "type": "TEXT",
+              "name": "Short text with room to spare.",
+              "x": 0,
+              "y": 0,
+              "width": 220,
+              "height": 20,
+              "characters": "Short text with room to spare.",
+              "autoResize": "HEIGHT",
+              "align": "LEFT",
+              "maxLines": 4,
+              "truncation": "ENDING",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n8",
+          "name": "div.clipped",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "clipped"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 192,
+          "width": 220,
+          "height": 20,
+          "fills": [],
+          "clipsContent": true,
+          "children": [
+            {
+              "id": "n9",
+              "type": "TEXT",
+              "name": "A line that is clipped at the edge with…",
+              "x": 0,
+              "y": 0,
+              "width": 351.78,
+              "height": 20,
+              "characters": "A line that is clipped at the edge without any ellipsis at all",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 62
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 4
+    }
+  ],
+  "warnings": []
+}

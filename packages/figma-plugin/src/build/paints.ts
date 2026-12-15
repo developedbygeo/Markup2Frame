@@ -16,7 +16,14 @@ export function toFigmaPaints(
 }
 
 export function toFigmaEffects(effects: readonly TreeEffect[] | undefined): Effect[] {
-  return (effects ?? []).map((effect) => ({
+  return (effects ?? []).map(toFigmaEffect);
+}
+
+function toFigmaEffect(effect: TreeEffect): Effect {
+  if ("radius" in effect) {
+    return { type: effect.type, blurType: "NORMAL", radius: effect.radius, visible: true };
+  }
+  return {
     type: effect.type,
     color: effect.color,
     offset: { x: effect.x, y: effect.y },
@@ -24,7 +31,7 @@ export function toFigmaEffects(effects: readonly TreeEffect[] | undefined): Effe
     spread: effect.spread,
     visible: true,
     blendMode: "NORMAL",
-  }));
+  };
 }
 
 function toFigmaPaint(paint: TreePaint, nodeId: string, context: BuildContext): Paint {
@@ -32,8 +39,10 @@ function toFigmaPaint(paint: TreePaint, nodeId: string, context: BuildContext): 
     case "SOLID":
       return solidPaint(paint.color);
     case "GRADIENT_LINEAR":
+    case "GRADIENT_RADIAL":
+    case "GRADIENT_ANGULAR":
       return {
-        type: "GRADIENT_LINEAR",
+        type: paint.type,
         gradientTransform: paint.transform,
         gradientStops: paint.stops.map((stop) => ({ position: stop.pos, color: stop.color })),
       };

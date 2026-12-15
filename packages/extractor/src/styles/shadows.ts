@@ -1,12 +1,12 @@
-import type { Effect, RGBA } from "@markup2frame/schema/types";
+import type { RGBA, ShadowEffect } from "@markup2frame/schema/types";
 import { parseColor } from "./color.ts";
 import { parsePixels, splitOutsideParentheses } from "./css-values.ts";
 import type { StyleMapping } from "../types/index.ts";
 
 const OPAQUE_BLACK: RGBA = { r: 0, g: 0, b: 0, a: 1 };
 
-export function mapShadows(cssBoxShadow: string): StyleMapping<Effect[]> {
-  const mapping: StyleMapping<Effect[]> = { value: [], unsupported: [] };
+export function mapShadows(cssBoxShadow: string): StyleMapping<ShadowEffect[]> {
+  const mapping: StyleMapping<ShadowEffect[]> = { value: [], unsupported: [] };
   if (cssBoxShadow.trim() === "none" || cssBoxShadow.trim() === "") {
     return mapping;
   }
@@ -22,7 +22,7 @@ export function mapShadows(cssBoxShadow: string): StyleMapping<Effect[]> {
   return mapping;
 }
 
-function parseShadow(cssShadow: string): Effect | null {
+function parseShadow(cssShadow: string): ShadowEffect | null {
   let isInset = false;
   let color = OPAQUE_BLACK;
   const lengths: number[] = [];

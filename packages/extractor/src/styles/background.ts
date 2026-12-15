@@ -1,7 +1,9 @@
 import type { ImagePaint, Paint } from "@markup2frame/schema/types";
 import { isVisibleColor, parseColor } from "./color.ts";
 import { splitOutsideParentheses } from "./css-values.ts";
+import { parseConicGradient } from "./conic-gradient.ts";
 import { parseLinearGradient } from "./gradient.ts";
+import { parseRadialGradient } from "./radial-gradient.ts";
 import type { BackgroundStyle, BoxSize, RegisterImage, StyleMapping } from "../types/index.ts";
 
 interface BackgroundLayer {
@@ -68,7 +70,10 @@ function mapLayer(
     return mapImageLayer(url, layer, registerImage);
   }
 
-  const gradient = parseLinearGradient(layer.image, box);
+  const gradient =
+    parseLinearGradient(layer.image, box) ??
+    parseRadialGradient(layer.image, box) ??
+    parseConicGradient(layer.image, box);
   if (gradient !== null) {
     return { value: gradient, unsupported: [] };
   }

@@ -1,14 +1,22 @@
 import type { Node } from "@markup2frame/schema/types";
 import type { AutoLayoutSpec, ChildPlacement } from "../types/index.ts";
+import { figmaRotationOf, transformAboutCentre } from "./rotation.ts";
 
 export function placeChild(child: Node, parentLayout: AutoLayoutSpec | null): ChildPlacement {
   const isInFlow = parentLayout !== null && child.layoutPositioning !== "ABSOLUTE";
   const isOutsideGridCells = parentLayout?.mode === "GRID" && child.gridCell === undefined;
   if (!isInFlow || isOutsideGridCells) {
-    return { kind: "absolute", x: child.x, y: child.y, isInsideAutoLayout: parentLayout !== null };
+    return {
+      kind: "absolute",
+      x: child.x,
+      y: child.y,
+      isInsideAutoLayout: parentLayout !== null,
+      transform: transformAboutCentre(child),
+    };
   }
 
   const fills = {
+    rotation: figmaRotationOf(child),
     fillsHorizontally: child.sizing?.h === "FILL",
     fillsVertically: child.sizing?.v === "FILL",
   };

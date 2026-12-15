@@ -45,3 +45,23 @@ export interface UsedFamily {
 }
 
 export type FontAvailabilityCheck = (family: string) => boolean;
+
+export interface TruncationStyle {
+  textOverflow: string;
+  whiteSpace: string;
+  overflowX: string;
+  lineClamp: string;
+}
+
+export interface ControlState {
+  tag: string;
+  type: string;
+  value: string;
+  placeholder: string;
+  selectedLabel: string | null;
+}
+
+export type ControlText =
+  | { kind: "TEXT"; characters: string; isPlaceholder: boolean; isMultiLine: boolean }
+  | { kind: "UNSUPPORTED"; feature: string }
+  | { kind: "EMPTY" };

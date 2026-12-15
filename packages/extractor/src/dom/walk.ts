@@ -1,5 +1,5 @@
 import type { FrameNode, Node as TreeNode } from "@markup2frame/schema/types";
-import { hasArea } from "../geometry.ts";
+import { hasArea, rotatedBounds } from "../geometry.ts";
 import { applyAutoLayout } from "../layout/apply-auto-layout.ts";
 import { fillableAxesOf } from "../layout/fillable-axes.ts";
 import { sortByPaintOrder } from "../layout/paint-order.ts";
@@ -13,6 +13,7 @@ import type {
   LayoutItemHint,
   PageBox,
 } from "../types/index.ts";
+import { buildControlText, isFormControl } from "./control-text.ts";
 import { buildFrameNode, buildImageNode, buildSvgNode } from "./element-nodes.ts";
 import { readFlexContainerStyle } from "./flex-styles.ts";
 import { isGridContainer, readGridContainerStyle } from "./grid-styles.ts";
@@ -101,6 +102,11 @@ function buildNode(
   }
 
   const frame = buildFrameNode(element, style, box, parentBox, context);
+  if (isFormControl(element)) {
+    const controlText = buildControlText(element, style, box, frame.id, context);
+    frame.children = controlText === null ? [] : [controlText];
+    return hasArea(box) ? collapseWrapper(frame) : null;
+  }
   frame.children = walkChildrenInPaintOrder(element, box, context);
 
   const isInvisibleLeaf = !hasArea(box) && frame.children.length === 0;
@@ -120,7 +126,7 @@ function layOutChildren(
 ): void {
   const children = frame.children.map((child): LayoutChild => ({
     id: child.id,
-    box: child,
+    box: child.rotation === undefined ? child : rotatedBounds(child, child.rotation),
     hint: context.layoutItemHints.get(child.id) ?? TEXT_ITEM_HINT,
     fillableAxes: fillableAxesOf(child),
   }));

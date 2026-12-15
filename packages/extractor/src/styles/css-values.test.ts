@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { parsePercentage, parsePixels, splitOutsideParentheses } from "./css-values.ts";
+import {
+  parseAngle,
+  parseLengthPercentage,
+  parsePercentage,
+  parsePixels,
+  splitOutsideParentheses,
+} from "./css-values.ts";
 
 describe("parsePixels", () => {
   it.each([
@@ -39,5 +45,35 @@ describe("splitOutsideParentheses", () => {
       "4px",
       "inset",
     ]);
+  });
+});
+
+describe("parseAngle", () => {
+  it.each([
+    ["45deg", 45],
+    ["0.25turn", 90],
+    ["200grad", 180],
+    ["-90deg", -90],
+  ])("reads %s as degrees", (cssAngle, degrees) => {
+    expect(parseAngle(cssAngle)).toBeCloseTo(degrees);
+  });
+
+  it("reads nothing from a value that is not an angle", () => {
+    expect(parseAngle("50%")).toBeNull();
+  });
+});
+
+describe("parseLengthPercentage", () => {
+  it.each([
+    ["30px", 30],
+    ["25%", 50],
+    ["calc(100% - 10px)", 190],
+    ["calc(50% + 4px)", 104],
+  ])("resolves %s against the full length", (cssLength, pixels) => {
+    expect(parseLengthPercentage(cssLength, 200)).toBe(pixels);
+  });
+
+  it("reads nothing from a keyword", () => {
+    expect(parseLengthPercentage("center", 200)).toBeNull();
   });
 });

@@ -64,6 +64,23 @@ describe("toFigmaPaints", () => {
   });
 });
 
+describe("toFigmaPaints with other gradients", () => {
+  it.each(["GRADIENT_RADIAL", "GRADIENT_ANGULAR"] as const)("keeps the type of a %s", (type) => {
+    const transform: [[number, number, number], [number, number, number]] = [
+      [1, 0, 0],
+      [0, 1, 0],
+    ];
+    const stops = [
+      { pos: 0, color: HALF_RED },
+      { pos: 1, color: HALF_RED },
+    ];
+
+    const [paint] = toFigmaPaints([{ type, stops, transform }], "n1", buildContext());
+
+    expect(paint).toMatchObject({ type, gradientTransform: transform });
+  });
+});
+
 describe("toFigmaEffects", () => {
   it("converts a drop shadow", () => {
     const shadow = {
@@ -85,6 +102,18 @@ describe("toFigmaEffects", () => {
         visible: true,
         blendMode: "NORMAL",
       },
+    ]);
+  });
+
+  it("converts layer and background blurs", () => {
+    const blurs = [
+      { type: "LAYER_BLUR" as const, radius: 8 },
+      { type: "BACKGROUND_BLUR" as const, radius: 20 },
+    ];
+
+    expect(toFigmaEffects(blurs)).toEqual([
+      { type: "LAYER_BLUR", blurType: "NORMAL", radius: 8, visible: true },
+      { type: "BACKGROUND_BLUR", blurType: "NORMAL", radius: 20, visible: true },
     ]);
   });
 

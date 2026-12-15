@@ -86,6 +86,7 @@ describe("buildTree", () => {
     const [builtRow] = childrenOf(result.roots[0]);
     expect(childrenOf(builtRow?.layer)[0]?.placement).toEqual({
       kind: "flow",
+      rotation: 0,
       fillsHorizontally: true,
       fillsVertically: false,
       grows: true,

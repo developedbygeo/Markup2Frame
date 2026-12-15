@@ -86,6 +86,9 @@ export interface TextSpec extends LayerSpec {
   characters: string;
   autoResize: "NONE" | "WIDTH_AND_HEIGHT" | "HEIGHT";
   alignHorizontal: "LEFT" | "CENTER" | "RIGHT" | "JUSTIFIED";
+  alignVertical: "TOP" | "CENTER" | "BOTTOM";
+  maxLines: number | null;
+  endsWithEllipsis: boolean;
   ranges: TextRangeSpec[];
 }
 
@@ -94,8 +97,20 @@ export interface SvgSpec extends LayerSpec {
 }
 
 export type ChildPlacement =
-  | { kind: "absolute"; x: number; y: number; isInsideAutoLayout: boolean }
-  | { kind: "flow"; fillsHorizontally: boolean; fillsVertically: boolean; grows: boolean }
+  | {
+      kind: "absolute";
+      x: number;
+      y: number;
+      isInsideAutoLayout: boolean;
+      transform: Transform | null;
+    }
+  | {
+      kind: "flow";
+      fillsHorizontally: boolean;
+      fillsVertically: boolean;
+      grows: boolean;
+      rotation: number;
+    }
   | {
       kind: "grid";
       row: number;
@@ -104,6 +119,7 @@ export type ChildPlacement =
       columnSpan: number;
       horizontalAlign: "MIN" | "CENTER" | "MAX";
       verticalAlign: "MIN" | "CENTER" | "MAX";
+      rotation: number;
       fillsHorizontally: boolean;
       fillsVertically: boolean;
     };

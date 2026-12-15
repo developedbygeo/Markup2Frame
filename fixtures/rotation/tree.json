@@ -1,0 +1,336 @@
+{
+  "version": "0.3.0",
+  "source": {
+    "kind": "html",
+    "name": "Fixture: rotation",
+    "capturedAt": "2026-01-01T00:00:00.000Z"
+  },
+  "roots": [
+    {
+      "id": "n1",
+      "type": "FRAME",
+      "name": "Fixture: rotation",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          }
+        }
+      ],
+      "clipsContent": true,
+      "children": [
+        {
+          "id": "n2",
+          "name": "div",
+          "source": {
+            "tag": "div"
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 40,
+          "width": 1360,
+          "height": 32,
+          "fills": [],
+          "children": [
+            {
+              "id": "n3",
+              "name": "div.badge",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "badge"
+                ]
+              },
+              "type": "FRAME",
+              "x": 0,
+              "y": -0.03,
+              "width": 74.59,
+              "height": 32,
+              "rotation": -8,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.9921568627450981,
+                    "g": 0.8784313725490196,
+                    "b": 0.2784313725490196,
+                    "a": 1
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "id": "n4",
+                  "type": "TEXT",
+                  "name": "On sale",
+                  "x": 12,
+                  "y": 6,
+                  "width": 50.59,
+                  "height": 20,
+                  "characters": "On sale",
+                  "autoResize": "WIDTH_AND_HEIGHT",
+                  "align": "LEFT",
+                  "lineCount": 1,
+                  "runs": [
+                    {
+                      "font": {
+                        "family": "Arial",
+                        "style": "Bold",
+                        "weight": 700,
+                        "fallbacks": [
+                          "sans-serif"
+                        ]
+                      },
+                      "size": 14,
+                      "lineHeight": {
+                        "unit": "PIXELS",
+                        "value": 20
+                      },
+                      "letterSpacing": {
+                        "unit": "PIXELS",
+                        "value": 0
+                      },
+                      "fills": [
+                        {
+                          "type": "SOLID",
+                          "color": {
+                            "r": 0.09411764705882353,
+                            "g": 0.09411764705882353,
+                            "b": 0.10588235294117647,
+                            "a": 1
+                          }
+                        }
+                      ],
+                      "start": 0,
+                      "end": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n5",
+          "name": "div.corner",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "corner"
+            ]
+          },
+          "type": "FRAME",
+          "x": 101.96,
+          "y": 147.32,
+          "width": 120,
+          "height": 40,
+          "rotation": 30,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.8588235294117647,
+                "g": 0.9176470588235294,
+                "b": 0.996078431372549,
+                "a": 1
+              }
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "n6",
+          "name": "div.row",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "row"
+            ]
+          },
+          "type": "FRAME",
+          "x": 40,
+          "y": 208,
+          "width": 240,
+          "height": 48,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.9568627450980393,
+                "g": 0.9568627450980393,
+                "b": 0.9607843137254902,
+                "a": 1
+              }
+            }
+          ],
+          "children": [
+            {
+              "id": "n7",
+              "name": "div.chevron",
+              "source": {
+                "tag": "div",
+                "classes": [
+                  "chevron"
+                ]
+              },
+              "type": "FRAME",
+              "x": 12,
+              "y": 12,
+              "width": 16,
+              "height": 24,
+              "rotation": 90,
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "color": {
+                    "r": 0.1450980392156863,
+                    "g": 0.38823529411764707,
+                    "b": 0.9215686274509803,
+                    "a": 1
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "id": "n9",
+              "type": "TEXT",
+              "name": "Next step",
+              "x": 40,
+              "y": 14,
+              "width": 59.14,
+              "height": 20,
+              "characters": "Next step",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "align": "LEFT",
+              "lineCount": 1,
+              "runs": [
+                {
+                  "font": {
+                    "family": "Arial",
+                    "style": "Regular",
+                    "weight": 400,
+                    "fallbacks": [
+                      "sans-serif"
+                    ]
+                  },
+                  "size": 14,
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": {
+                    "unit": "PIXELS",
+                    "value": 0
+                  },
+                  "fills": [
+                    {
+                      "type": "SOLID",
+                      "color": {
+                        "r": 0.09411764705882353,
+                        "g": 0.09411764705882353,
+                        "b": 0.10588235294117647,
+                        "a": 1
+                      }
+                    }
+                  ],
+                  "start": 0,
+                  "end": 9
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n10",
+          "name": "div.moved",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "moved"
+            ]
+          },
+          "type": "FRAME",
+          "x": 80,
+          "y": 312,
+          "width": 120,
+          "height": 40,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.8627450980392157,
+                "g": 0.9882352941176471,
+                "b": 0.9058823529411765,
+                "a": 1
+              }
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "n11",
+          "name": "div.skewed",
+          "source": {
+            "tag": "div",
+            "classes": [
+              "skewed"
+            ]
+          },
+          "type": "FRAME",
+          "x": 32.72,
+          "y": 392,
+          "width": 134.56,
+          "height": 40,
+          "fills": [
+            {
+              "type": "SOLID",
+              "color": {
+                "r": 0.996078431372549,
+                "g": 0.8862745098039215,
+                "b": 0.8862745098039215,
+                "a": 1
+              }
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "assets": {},
+  "fonts": [
+    {
+      "family": "Arial",
+      "style": "Bold",
+      "weight": 700,
+      "usedBy": 1
+    },
+    {
+      "family": "Arial",
+      "style": "Regular",
+      "weight": 400,
+      "usedBy": 1
+    }
+  ],
+  "warnings": [
+    {
+      "code": "UNSUPPORTED_CSS",
+      "message": "transform",
+      "nodeId": "n11"
+    }
+  ]
+}

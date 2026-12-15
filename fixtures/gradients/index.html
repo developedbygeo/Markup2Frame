@@ -6,7 +6,7 @@
     <title>Fixture: gradients</title>
     <!--
       Tests linear gradients as fills: a keyword direction, an angle with positioned stops,
-      a gradient layered over a solid color, and a radial gradient that Figma layers cannot
+      a gradient layered over a solid color, and a repeating gradient that Figma layers cannot
       take from this mapping yet (expect an UNSUPPORTED_CSS warning).
     -->
     <style>
@@ -37,8 +37,8 @@
         background-color: #2563eb;
         background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
       }
-      .radial {
-        background-image: radial-gradient(#dc2626, #2563eb);
+      .repeating {
+        background-image: repeating-linear-gradient(#dc2626, #2563eb 20px);
       }
     </style>
   </head>
@@ -46,6 +46,6 @@
     <div class="swatch to-right"></div>
     <div class="swatch angled"></div>
     <div class="swatch layered"></div>
-    <div class="swatch radial"></div>
+    <div class="swatch repeating"></div>
   </body>
 </html>

@@ -9,6 +9,7 @@ export function createExtractionContext(options: ExtractionOptions): ExtractionC
     pendingImages: [],
     fonts: [],
     layoutItemHints: new Map(),
+    rotations: new Map(),
     nextNodeId,
     registerImage,
     warnUnsupported,

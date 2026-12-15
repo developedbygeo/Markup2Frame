@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: form controls</title>
+    <!--
+      Tests form controls: a field with a value, an empty field showing its placeholder, a
+      password, a textarea, a select, a submit input, a button element, and a checkbox that is
+      reported because the browser draws it.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      form > * {
+        display: block;
+        margin: 0 0 16px;
+      }
+      input,
+      textarea,
+      select,
+      button {
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+      }
+      .field {
+        width: 240px;
+        height: 40px;
+        padding: 0 12px;
+        border: 1px solid #a1a1aa;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #18181b;
+        appearance: none;
+      }
+      .field::placeholder {
+        color: #a1a1aa;
+      }
+      textarea.field {
+        height: 80px;
+        padding: 8px 12px;
+        line-height: 20px;
+        resize: none;
+      }
+      .send {
+        width: 120px;
+        height: 40px;
+        border: 0;
+        border-radius: 6px;
+        background-color: #2563eb;
+        color: #ffffff;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <input class="field" type="text" value="Ada Lovelace" />
+      <input class="field" type="email" placeholder="you@example.com" />
+      <input class="field" type="password" value="secret" />
+      <textarea class="field">First line
+Second line</textarea>
+      <select class="field">
+        <option>Monthly</option>
+        <option selected>Yearly</option>
+      </select>
+      <input class="send" type="submit" value="Send" />
+      <button class="send" type="button">Cancel</button>
+      <input type="checkbox" checked />
+    </form>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: blur</title>
+    <!--
+      Tests blur: a blurred layer, a frosted panel that blurs what is behind it, and a filter
+      that mixes a blur with functions Figma has no match for.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .stage {
+        position: relative;
+        width: 320px;
+        height: 200px;
+        background-image: linear-gradient(to right, #2563eb, #f97316);
+      }
+      .glow {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 80px;
+        height: 80px;
+        border-radius: 40px;
+        background-color: #fde047;
+        filter: blur(6px);
+      }
+      .frosted {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        width: 160px;
+        height: 80px;
+        background-color: rgba(255, 255, 255, 0.4);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+      .mixed {
+        width: 120px;
+        height: 60px;
+        margin-top: 24px;
+        background-color: #22c55e;
+        filter: blur(2px) saturate(1.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="frosted"></div>
+    </div>
+    <div class="mixed"></div>
+  </body>
+</html>

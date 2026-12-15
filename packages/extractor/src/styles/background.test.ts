@@ -75,8 +75,24 @@ describe("mapBackground", () => {
   });
 
   it("reports an image function it cannot map", () => {
-    const mapping = map({ image: "radial-gradient(rgb(0, 0, 0), rgb(255, 255, 255))" });
+    const mapping = map({ image: "repeating-linear-gradient(rgb(0, 0, 0), rgb(255, 255, 255))" });
 
-    expect(mapping).toEqual({ value: [], unsupported: ["background-image: radial-gradient"] });
+    expect(mapping).toEqual({
+      value: [],
+      unsupported: ["background-image: repeating-linear-gradient"],
+    });
+  });
+
+  it("maps radial and conic gradients", () => {
+    const mapping = map({
+      image:
+        "radial-gradient(rgb(0, 0, 0), rgb(255, 255, 255)), conic-gradient(rgb(0, 0, 0), rgb(255, 255, 255))",
+    });
+
+    expect(mapping.value.map((paint) => paint.type)).toEqual([
+      "GRADIENT_ANGULAR",
+      "GRADIENT_RADIAL",
+    ]);
+    expect(mapping.unsupported).toEqual([]);
   });
 });

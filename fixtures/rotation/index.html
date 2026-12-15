@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: rotation</title>
+    <!--
+      Tests 2D rotation: a tilted badge with text, a box turned about its corner, a quarter-turned
+      icon inside a flex row, a box that is only moved, and a skewed box that is reported
+      instead of converted.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      body > * {
+        margin: 0 0 48px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        background-color: #fde047;
+        font-weight: 700;
+        transform: rotate(-8deg);
+      }
+      .corner {
+        width: 120px;
+        height: 40px;
+        margin-left: 80px;
+        background-color: #dbeafe;
+        transform-origin: top left;
+        transform: rotate(30deg);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 240px;
+        padding: 12px;
+        background-color: #f4f4f5;
+      }
+      .chevron {
+        width: 16px;
+        height: 24px;
+        background-color: #2563eb;
+        transform: rotate(90deg);
+      }
+      .moved {
+        width: 120px;
+        height: 40px;
+        background-color: #dcfce7;
+        transform: translate(40px, 8px);
+      }
+      .skewed {
+        width: 120px;
+        height: 40px;
+        background-color: #fee2e2;
+        transform: skewX(20deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div><div class="badge">On sale</div></div>
+    <div class="corner"></div>
+    <div class="row">
+      <div class="chevron"></div>
+      <span>Next step</span>
+    </div>
+    <div class="moved"></div>
+    <div class="skewed"></div>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: radial and conic gradients</title>
+    <!--
+      Tests radial and conic gradients: the default ellipse, a circle with a pixel radius away
+      from the centre, an ellipse fitted to the closest sides, a conic gradient from the top and
+      one that starts at an angle around an off-centre point.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .swatch {
+        width: 240px;
+        height: 120px;
+        margin: 0 0 24px;
+      }
+      .ellipse {
+        background-image: radial-gradient(#fde68a, #b45309);
+      }
+      .spot {
+        background-color: #1e3a8a;
+        background-image: radial-gradient(circle 80px at 60px 40px, #ffffff, rgba(255, 255, 255, 0));
+      }
+      .closest {
+        background-image: radial-gradient(closest-side at 30% 50%, #a7f3d0, #065f46 80%, #022c22);
+      }
+      .wheel {
+        background-image: conic-gradient(#ef4444, #eab308, #22c55e, #3b82f6, #ef4444);
+      }
+      .pie {
+        background-image: conic-gradient(from 45deg at 25% 50%, #2563eb 0deg, #2563eb 90deg, #dbeafe 90deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="swatch ellipse"></div>
+    <div class="swatch spot"></div>
+    <div class="swatch closest"></div>
+    <div class="swatch wheel"></div>
+    <div class="swatch pie"></div>
+  </body>
+</html>

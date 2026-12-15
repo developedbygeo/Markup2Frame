@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: truncation</title>
+    <!--
+      Tests text that is cut short: one line ending in an ellipsis, a paragraph clamped to two
+      lines, a clamp that the text never reaches, and overflowing text without an ellipsis that
+      stays as it is.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+      }
+      body > * {
+        width: 220px;
+        margin: 0 0 24px;
+      }
+      .one-line {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .clamped {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+      .roomy {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+      }
+      .clipped {
+        overflow: hidden;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="one-line">A title that is much too long to fit on a single line here</div>
+    <div class="clamped">
+      A description that runs over several lines and is cut after the second one, so the rest of
+      it is never shown to the reader.
+    </div>
+    <div class="roomy">Short text with room to spare.</div>
+    <div class="clipped">A line that is clipped at the edge without any ellipsis at all</div>
+  </body>
+</html>

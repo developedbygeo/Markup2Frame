@@ -14,6 +14,13 @@ describe("fillableAxesOf", () => {
     expect(fillableAxesOf(FRAME)).toEqual({ horizontal: true, vertical: true });
   });
 
+  it("keeps a rotated node at its own size", () => {
+    expect(fillableAxesOf({ ...FRAME, rotation: 90 })).toEqual({
+      horizontal: false,
+      vertical: false,
+    });
+  });
+
   it("lets wrapping text fill the width only", () => {
     expect(fillableAxesOf(text("HEIGHT"))).toEqual({ horizontal: true, vertical: false });
   });

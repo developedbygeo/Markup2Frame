@@ -71,11 +71,18 @@ function place(child: SceneNode, placement: ChildPlacement): void {
     if (placement.isInsideAutoLayout) {
       child.layoutPositioning = "ABSOLUTE";
     }
-    child.x = placement.x;
-    child.y = placement.y;
+    if (placement.transform === null) {
+      child.x = placement.x;
+      child.y = placement.y;
+    } else {
+      child.relativeTransform = placement.transform;
+    }
     return;
   }
 
+  if (placement.rotation !== 0) {
+    child.rotation = placement.rotation;
+  }
   if (placement.kind === "grid") {
     child.gridRowSpan = placement.rowSpan;
     child.gridColumnSpan = placement.columnSpan;

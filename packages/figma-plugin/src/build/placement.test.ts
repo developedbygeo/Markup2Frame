@@ -33,12 +33,14 @@ describe("placeChild", () => {
       x: 40,
       y: 60,
       isInsideAutoLayout: false,
+      transform: null,
     });
   });
 
   it("lets auto layout position a child that is in the flow", () => {
     expect(placeChild(frame({ x: 40, y: 60 }), ROW)).toEqual({
       kind: "flow",
+      rotation: 0,
       fillsHorizontally: false,
       fillsVertically: false,
       grows: false,
@@ -50,6 +52,7 @@ describe("placeChild", () => {
 
     expect(placeChild(child, ROW)).toEqual({
       kind: "flow",
+      rotation: 0,
       fillsHorizontally: true,
       fillsVertically: false,
       grows: true,
@@ -64,7 +67,24 @@ describe("placeChild", () => {
       x: 388,
       y: -4,
       isInsideAutoLayout: true,
+      transform: null,
     });
+  });
+
+  it("turns a rotated child about its centre when it is placed by coordinates", () => {
+    const tilted = frame({ x: 10, y: 20, width: 100, height: 40, rotation: 90 });
+
+    expect(placeChild(tilted, null)).toMatchObject({
+      kind: "absolute",
+      transform: [
+        [0, -1, 80],
+        [1, 0, -10],
+      ],
+    });
+  });
+
+  it("passes the rotation on for a child that auto layout positions", () => {
+    expect(placeChild(frame({ rotation: 90 }), ROW)).toMatchObject({ kind: "flow", rotation: -90 });
   });
 
   it("puts a child of a grid in its cell", () => {
@@ -81,6 +101,7 @@ describe("placeChild", () => {
       columnSpan: 2,
       horizontalAlign: "MIN",
       verticalAlign: "MIN",
+      rotation: 0,
       fillsHorizontally: true,
       fillsVertically: false,
     });
@@ -103,6 +124,7 @@ describe("placeChild", () => {
       x: 12,
       y: 8,
       isInsideAutoLayout: true,
+      transform: null,
     });
   });
 });

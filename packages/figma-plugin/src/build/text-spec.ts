@@ -16,6 +16,9 @@ export function toTextSpec(node: TextNode, context: BuildContext): TextSpec {
     characters: node.characters,
     autoResize: node.autoResize,
     alignHorizontal: node.align,
+    alignVertical: node.verticalAlign ?? "TOP",
+    maxLines: node.maxLines ?? null,
+    endsWithEllipsis: node.truncation === "ENDING",
     ranges: node.runs.map((run) => toRangeSpec(run, node.id, context)),
   };
 }

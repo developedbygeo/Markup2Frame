@@ -34,10 +34,21 @@ function takeFramePlace<Child extends Node>(child: Child, frame: FrameNode): Chi
     ...child,
     x: frame.x,
     y: frame.y,
+    rotation: combinedRotation(frame.rotation, child.rotation),
     sizing: undefined,
     layoutGrow: undefined,
     layoutPositioning: undefined,
   };
+}
+
+function combinedRotation(
+  frameRotation: number | undefined,
+  childRotation: number | undefined,
+): number | undefined {
+  if (frameRotation === undefined && childRotation === undefined) {
+    return undefined;
+  }
+  return (frameRotation ?? 0) + (childRotation ?? 0);
 }
 
 function coversFrame(child: Node, frame: FrameNode): boolean {

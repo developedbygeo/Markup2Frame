@@ -45,3 +45,17 @@ export function insetBox(box: PageBox, insets: EdgeInsets): PageBox {
     height: Math.max(0, box.height - insets.top - insets.bottom),
   };
 }
+
+export function rotatedBounds(box: PageBox, degrees: number): PageBox {
+  const angle = (degrees * Math.PI) / 180;
+  const cosine = Math.abs(Math.cos(angle));
+  const sine = Math.abs(Math.sin(angle));
+  const width = box.width * cosine + box.height * sine;
+  const height = box.width * sine + box.height * cosine;
+  return roundBox({
+    x: box.x + (box.width - width) / 2,
+    y: box.y + (box.height - height) / 2,
+    width,
+    height,
+  });
+}

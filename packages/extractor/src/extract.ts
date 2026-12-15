@@ -2,6 +2,7 @@ import type { Paint, RootFrame } from "@markup2frame/schema/types";
 import { SCHEMA_VERSION } from "@markup2frame/schema/version";
 import { materializePseudoElements } from "./dom/pseudo-elements.ts";
 import { readBackgroundStyle } from "./dom/read-styles.ts";
+import { neutralizeRotations } from "./dom/rotations.ts";
 import { walkChildrenInPaintOrder } from "./dom/walk.ts";
 import { createExtractionContext } from "./extraction-context.ts";
 import { settle } from "./settle.ts";
@@ -31,6 +32,7 @@ export async function extract(options: Partial<ExtractionOptions> = {}): Promise
     context.warnings.push({ code: "TIMEOUT_PARTIAL", message: TIMEOUT_MESSAGE });
   }
   materializePseudoElements(context);
+  neutralizeRotations(context);
 
   return {
     tree: {

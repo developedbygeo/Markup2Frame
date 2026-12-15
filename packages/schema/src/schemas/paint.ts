@@ -17,8 +17,8 @@ const gradientStopSchema = z.object({
 
 const affineRowSchema = z.tuple([z.number(), z.number(), z.number()]);
 
-export const linearGradientPaintSchema = z.object({
-  type: z.literal("GRADIENT_LINEAR"),
+export const gradientPaintSchema = z.object({
+  type: z.enum(["GRADIENT_LINEAR", "GRADIENT_RADIAL", "GRADIENT_ANGULAR"]),
   stops: z.array(gradientStopSchema).min(2),
   transform: z.tuple([affineRowSchema, affineRowSchema]),
 });
@@ -32,7 +32,7 @@ export const imagePaintSchema = z.object({
 
 export const paintSchema = z.discriminatedUnion("type", [
   solidPaintSchema,
-  linearGradientPaintSchema,
+  gradientPaintSchema,
   imagePaintSchema,
 ]);
 
@@ -43,7 +43,7 @@ export const strokeSchema = z.object({
   dash: z.array(lengthSchema).optional(),
 });
 
-export const effectSchema = z.object({
+export const shadowEffectSchema = z.object({
   type: z.enum(["DROP_SHADOW", "INNER_SHADOW"]),
   color: rgbaSchema,
   x: z.number(),
@@ -51,6 +51,13 @@ export const effectSchema = z.object({
   blur: lengthSchema,
   spread: z.number(),
 });
+
+export const blurEffectSchema = z.object({
+  type: z.enum(["LAYER_BLUR", "BACKGROUND_BLUR"]),
+  radius: lengthSchema,
+});
+
+export const effectSchema = z.discriminatedUnion("type", [shadowEffectSchema, blurEffectSchema]);
 
 export const blendModeSchema = z.enum([
   "NORMAL",

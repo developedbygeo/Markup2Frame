@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "source": {
     "kind": "html",
     "name": "Fixture: gradients",
@@ -219,7 +219,7 @@
             "tag": "div",
             "classes": [
               "swatch",
-              "radial"
+              "repeating"
             ]
           },
           "type": "FRAME",
@@ -238,7 +238,7 @@
   "warnings": [
     {
       "code": "UNSUPPORTED_CSS",
-      "message": "background-image: radial-gradient",
+      "message": "background-image: repeating-linear-gradient",
       "nodeId": "n5"
     }
   ]

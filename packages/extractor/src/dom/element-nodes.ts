@@ -25,6 +25,7 @@ export function buildFrameNode(
     ...identity,
     type: "FRAME",
     ...relativeTo(box, parentBox),
+    rotation: context.rotations.get(element),
     ...readBoxVisuals(style, box, identity.id, context),
     clipsContent: clipsContent ? true : undefined,
     children: [],
@@ -54,7 +55,13 @@ export function buildImageNode(
     });
   }
 
-  return { ...identity, type: "RECT", ...relativeTo(box, parentBox), ...visuals };
+  return {
+    ...identity,
+    type: "RECT",
+    ...relativeTo(box, parentBox),
+    rotation: context.rotations.get(image),
+    ...visuals,
+  };
 }
 
 export function buildSvgNode(
@@ -68,6 +75,7 @@ export function buildSvgNode(
     ...identifyElement(svg, context),
     type: "SVG",
     ...relativeTo(box, parentBox),
+    rotation: context.rotations.get(svg),
     markup: serializeSvgWithComputedStyles(svg).replace(/currentColor/gi, style.color),
   };
 }

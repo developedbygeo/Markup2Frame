@@ -1,35 +1,23 @@
-import type { LinearGradientPaint, RGBA } from "@markup2frame/schema/types";
-import { parseColor } from "./color.ts";
+import type { GradientPaint } from "@markup2frame/schema/types";
+import { parseAngle, splitOutsideParentheses } from "./css-values.ts";
 import {
-  clampToRatio,
-  parsePercentage,
-  parsePixels,
-  splitOutsideParentheses,
-} from "./css-values.ts";
+  parseGradientStops,
+  roundForTransform,
+  stopPositionAlong,
+  toRadians,
+} from "./gradient-stops.ts";
 import type { BoxSize } from "../types/index.ts";
 
-type GradientTransform = LinearGradientPaint["transform"];
+type GradientTransform = GradientPaint["transform"];
 
 interface GradientLine {
   angleInDegrees: number;
   length: number;
 }
 
-interface SpecifiedStop {
-  color: RGBA;
-  position: number | null;
-}
-
-const DEGREES_PER_ANGLE_UNIT: Partial<Record<string, number>> = {
-  deg: 1,
-  grad: 0.9,
-  rad: 180 / Math.PI,
-  turn: 360,
-};
 const DEFAULT_ANGLE_IN_DEGREES = 180;
-const TRANSFORM_DECIMALS = 6;
 
-export function parseLinearGradient(cssGradient: string, box: BoxSize): LinearGradientPaint | null {
+export function parseLinearGradient(cssGradient: string, box: BoxSize): GradientPaint | null {
   const match = /^linear-gradient\((.*)\)$/s.exec(cssGradient.trim());
   if (match?.[1] === undefined) {
     return null;
@@ -45,7 +33,7 @@ export function parseLinearGradient(cssGradient: string, box: BoxSize): LinearGr
     return null;
   }
 
-  const stops = parseStops(cssStops, line.length);
+  const stops = parseGradientStops(cssStops, stopPositionAlong(line.length));
   if (stops === null) {
     return null;
   }
@@ -53,10 +41,9 @@ export function parseLinearGradient(cssGradient: string, box: BoxSize): LinearGr
 }
 
 function parseDirection(cssDirection: string, box: BoxSize): number | null {
-  const angleMatch = /^(-?\d*\.?\d+)(deg|grad|rad|turn)$/.exec(cssDirection);
-  const degreesPerUnit = DEGREES_PER_ANGLE_UNIT[angleMatch?.[2] ?? ""];
-  if (angleMatch?.[1] !== undefined && degreesPerUnit !== undefined) {
-    return Number(angleMatch[1]) * degreesPerUnit;
+  const angle = parseAngle(cssDirection);
+  if (angle !== null) {
+    return angle;
   }
 
   if (!cssDirection.startsWith("to ")) {
@@ -105,97 +92,6 @@ function gradientTransform(line: GradientLine, box: BoxSize): GradientTransform 
   ];
 }
 
-function parseStops(cssStops: string[], lineLength: number): LinearGradientPaint["stops"] | null {
-  const specifiedStops: SpecifiedStop[] = [];
-  for (const cssStop of cssStops) {
-    const stopsFromArgument = parseStop(cssStop, lineLength);
-    if (stopsFromArgument === null) {
-      return null;
-    }
-    specifiedStops.push(...stopsFromArgument);
-  }
-  if (specifiedStops.length < 2) {
-    return null;
-  }
-
-  const positions = resolveStopPositions(specifiedStops.map((stop) => stop.position));
-  return specifiedStops.map((stop, index) => ({
-    pos: clampToRatio(positions[index] ?? 0),
-    color: stop.color,
-  }));
-}
-
-function parseStop(cssStop: string, lineLength: number): SpecifiedStop[] | null {
-  const [cssColor = "", ...cssPositions] = splitOutsideParentheses(cssStop, " ");
-  const color = parseColor(cssColor);
-  if (color === null) {
-    return null;
-  }
-  if (cssPositions.length === 0) {
-    return [{ color, position: null }];
-  }
-
-  const stops: SpecifiedStop[] = [];
-  for (const cssPosition of cssPositions) {
-    const position = parseStopPosition(cssPosition, lineLength);
-    if (position === null) {
-      return null;
-    }
-    stops.push({ color, position });
-  }
-  return stops;
-}
-
-function parseStopPosition(cssPosition: string, lineLength: number): number | null {
-  const percentage = parsePercentage(cssPosition);
-  if (percentage !== null) {
-    return percentage;
-  }
-  const pixels = parsePixels(cssPosition);
-  return pixels === null ? null : pixels / lineLength;
-}
-
-function resolveStopPositions(specifiedPositions: (number | null)[]): number[] {
-  const lastIndex = specifiedPositions.length - 1;
-  const resolvedPositions: number[] = [];
-  let stopsWaitingForNextPosition = 0;
-
-  specifiedPositions.forEach((specifiedPosition, index) => {
-    const position = specifiedPosition ?? defaultEdgePosition(index, lastIndex);
-    if (position === null) {
-      stopsWaitingForNextPosition += 1;
-      return;
-    }
-
-    const previousPosition = resolvedPositions.at(-1) ?? position;
-    const currentPosition = Math.max(position, previousPosition);
-    const stepCount = stopsWaitingForNextPosition + 1;
-    for (let step = 1; step <= stepCount; step += 1) {
-      const progress = step / stepCount;
-      resolvedPositions.push(previousPosition + (currentPosition - previousPosition) * progress);
-    }
-    stopsWaitingForNextPosition = 0;
-  });
-
-  return resolvedPositions;
-}
-
-function defaultEdgePosition(index: number, lastIndex: number): number | null {
-  if (index === 0) {
-    return 0;
-  }
-  return index === lastIndex ? 1 : null;
-}
-
-function toRadians(degrees: number): number {
-  return (degrees * Math.PI) / 180;
-}
-
 function toDegrees(radians: number): number {
   return (radians * 180) / Math.PI;
-}
-
-function roundForTransform(value: number): number {
-  const rounded = Number(value.toFixed(TRANSFORM_DECIMALS));
-  return rounded === 0 ? 0 : rounded;
 }

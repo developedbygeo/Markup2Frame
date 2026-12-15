@@ -338,7 +338,7 @@ describe.each([
       const { tree } = await extract("gradients");
 
       expect(tree.warnings).toMatchObject([
-        { code: "UNSUPPORTED_CSS", message: "background-image: radial-gradient" },
+        { code: "UNSUPPORTED_CSS", message: "background-image: repeating-linear-gradient" },
       ]);
     },
     EXTRACTION_TIMEOUT,
@@ -565,6 +565,133 @@ describe.each([
         sizing: { h: "FILL", v: "FIXED" },
       });
       expect(findFrame(tree, "div.full").sizing).toEqual({ h: "FILL", v: "FIXED" });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "maps radial and conic gradients",
+    async () => {
+      const { tree } = await extract("radial-gradients");
+
+      const swatches = allNodes(tree).filter((node) => node.type === "FRAME");
+
+      expect(swatches.map((swatch) => swatch.fills.at(-1)?.type)).toEqual([
+        "GRADIENT_RADIAL",
+        "GRADIENT_RADIAL",
+        "GRADIENT_RADIAL",
+        "GRADIENT_ANGULAR",
+        "GRADIENT_ANGULAR",
+      ]);
+      expect(swatches[1]?.fills.at(-1)).toMatchObject({
+        transform: [
+          [1.5, 0, 0.125],
+          [0, 0.75, 0.25],
+        ],
+      });
+      expect(tree.warnings).toEqual([]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "maps blur filters to layer and background blur",
+    async () => {
+      const { tree } = await extract("blur");
+
+      expect(findFrame(tree, "div.glow").effects).toEqual([{ type: "LAYER_BLUR", radius: 12 }]);
+      expect(findFrame(tree, "div.frosted").effects).toEqual([
+        { type: "BACKGROUND_BLUR", radius: 20 },
+      ]);
+      expect(findFrame(tree, "div.mixed").effects).toEqual([{ type: "LAYER_BLUR", radius: 4 }]);
+      expect(tree.warnings).toMatchObject([
+        { code: "UNSUPPORTED_CSS", message: "filter: saturate" },
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "records rotation and measures the box before it is turned",
+    async () => {
+      const { tree } = await extract("rotation");
+
+      const badge = findFrame(tree, "div.badge");
+      const corner = findFrame(tree, "div.corner");
+
+      expect(badge).toMatchObject({ rotation: -8, height: 32 });
+      expect(badge.children[0]).toMatchObject({ type: "TEXT", x: 12, y: 6, height: 20 });
+      expect(corner).toMatchObject({ rotation: 30, width: 120, height: 40 });
+      expect(corner.x).toBeCloseTo(101.96, 1);
+      expect(findFrame(tree, "div.chevron")).toMatchObject({ rotation: 90, width: 16, height: 24 });
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "warns about a transform only when it changes the shape",
+    async () => {
+      const { tree } = await extract("rotation");
+
+      expect(findFrame(tree, "div.moved")).toMatchObject({ x: 80, width: 120 });
+      expect(tree.warnings).toEqual([
+        expect.objectContaining({
+          message: "transform",
+          nodeId: findFrame(tree, "div.skewed").id,
+        }),
+      ]);
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "cuts text short where the page does",
+    async () => {
+      const { tree } = await extract("truncation");
+
+      expect(findText(tree, "A title")).toMatchObject({
+        width: 220,
+        autoResize: "HEIGHT",
+        maxLines: 1,
+        truncation: "ENDING",
+        lineCount: 1,
+      });
+      expect(findText(tree, "A description")).toMatchObject({
+        height: 40,
+        maxLines: 2,
+        truncation: "ENDING",
+        lineCount: 2,
+      });
+      expect(findText(tree, "Short text")).toMatchObject({ maxLines: 4, lineCount: 1 });
+      expect(findText(tree, "A line that is clipped").truncation).toBeUndefined();
+    },
+    EXTRACTION_TIMEOUT,
+  );
+
+  it(
+    "shows the text inside form controls",
+    async () => {
+      const { tree } = await extract("form-controls");
+
+      expect(findText(tree, "Ada Lovelace")).toMatchObject({
+        x: 13,
+        width: 214,
+        autoResize: "NONE",
+        verticalAlign: "CENTER",
+        maxLines: 1,
+      });
+      expect(findText(tree, "you@example.com").runs[0]?.fills).toEqual([
+        { type: "SOLID", color: { r: 161 / 255, g: 161 / 255, b: 170 / 255, a: 1 } },
+      ]);
+      expect(findText(tree, "••••••").characters).toBe("••••••");
+      expect(findText(tree, "First line")).toMatchObject({
+        characters: "First line\nSecond line",
+        verticalAlign: "TOP",
+      });
+      expect(findText(tree, "Yearly").characters).toBe("Yearly");
+      expect(findText(tree, "Send").align).toBe("CENTER");
+      expect(findText(tree, "Cancel").characters).toBe("Cancel");
+      expect(tree.warnings).toMatchObject([{ message: `input type="checkbox"` }]);
     },
     EXTRACTION_TIMEOUT,
   );

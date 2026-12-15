@@ -40,6 +40,7 @@ export const textNodeSchema = z
     align: z.enum(["LEFT", "CENTER", "RIGHT", "JUSTIFIED"]),
     verticalAlign: z.enum(["TOP", "CENTER", "BOTTOM"]).optional(),
     maxLines: z.number().int().min(1).optional(),
+    truncation: z.enum(["ENDING"]).optional(),
     lineCount: z.number().int().min(1).optional(),
     runs: z.array(textRunSchema),
   })

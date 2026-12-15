@@ -29,6 +29,7 @@ export interface ExtractionContext {
   pendingImages: PendingImage[];
   fonts: FontRef[];
   layoutItemHints: Map<string, LayoutItemHint>;
+  rotations: Map<Element, number>;
 }
 
 export interface SettleOutcome {
