@@ -6,14 +6,16 @@ import type { FakeFigma, FakeLayer } from "../testing/fake-figma.ts";
 import { fakeFigma } from "../testing/fake-figma.ts";
 import { font, frame, rect, run, svg, text, treeWith } from "../testing/tree-builders.ts";
 import type { BuildOptions, BuildProgress } from "../types/index.ts";
+import { BuildFailure } from "./build-failure.ts";
 import { buildTree } from "./build-tree.ts";
 import { countNodes, MAX_NODES } from "./count-nodes.ts";
+import { DEFAULT_PREFERENCES } from "./default-preferences.ts";
 
 const ASSET_ID = "sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824";
 
 function options(overrides: Partial<BuildOptions> = {}): BuildOptions {
   return {
-    preferences: { createsComponents: false, createsVariables: false },
+    preferences: DEFAULT_PREFERENCES,
     imageBytesByAssetId: new Map(),
     onProgress: () => undefined,
     ...overrides,
@@ -190,7 +192,7 @@ describe("buildTree", () => {
         { family: "Arial", style: "Bold" },
       ],
     });
-    const preferences = { createsComponents: true, createsVariables: false };
+    const preferences = { ...DEFAULT_PREFERENCES, createsComponents: true };
 
     const result = await buildTree(repeatedCardsTree(), figma, options({ preferences }));
 
@@ -221,7 +223,7 @@ describe("buildTree", () => {
         { family: "Arial", style: "Bold" },
       ],
     });
-    const preferences = { createsComponents: true, createsVariables: false };
+    const preferences = { ...DEFAULT_PREFERENCES, createsComponents: true };
 
     const result = await buildTree(repeatedCardsTree(), figma, options({ preferences }));
 
@@ -239,7 +241,7 @@ describe("buildTree", () => {
   });
 
   it("keeps every instance in the grid cell of the card it stands for", async () => {
-    const preferences = { createsComponents: true, createsVariables: false };
+    const preferences = { ...DEFAULT_PREFERENCES, createsComponents: true };
 
     const result = await buildTree(repeatedCardsTree(), fakeFigma(), options({ preferences }));
 
@@ -261,7 +263,7 @@ describe("buildTree", () => {
 
   it("creates variables and binds fills, padding, gaps and corners to them", async () => {
     const figma = fakeFigma();
-    const preferences = { createsComponents: false, createsVariables: true };
+    const preferences = { ...DEFAULT_PREFERENCES, createsVariables: true };
 
     const result = await buildTree(repeatedCardsTree(), figma, options({ preferences }));
 
@@ -304,5 +306,21 @@ describe("buildTree", () => {
 
     expect(result.variableCount).toBe(0);
     expect(figma.createdVariables).toEqual([]);
+  });
+
+  it("names the layer that could not be built", async () => {
+    const figma = fakeFigma();
+    figma.createRectangle = () => {
+      throw new Error("out of memory");
+    };
+    const tree = [frame({ name: "card", children: [rect({ id: "photo", name: "img.photo" })] })];
+
+    const failure = await build(tree, figma).catch((thrown: unknown) => thrown);
+
+    expect(failure).toBeInstanceOf(BuildFailure);
+    expect(failure).toMatchObject({
+      message: 'The layer "img.photo" could not be built: out of memory',
+      failedLayer: { id: "photo", name: "img.photo" },
+    });
   });
 });

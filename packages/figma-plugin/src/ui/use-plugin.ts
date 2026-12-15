@@ -12,6 +12,7 @@ import { preparePastedDesign, pullDesign } from "./prepare-design.ts";
 import {
   canConnect,
   connectionNoticeFor,
+  failureMessages,
   INITIAL_UI_STATE,
   isBusy,
   reduceUiState,
@@ -56,7 +57,7 @@ export function usePlugin(): Plugin {
           }
           return;
         case "failed":
-          dispatch({ type: "failed", messages: [message.message] });
+          dispatch({ type: "failed", messages: failureMessages(message) });
           if (message.etag !== null) {
             void reportBuild(connection, message.etag, { error: message.message }, http);
           }

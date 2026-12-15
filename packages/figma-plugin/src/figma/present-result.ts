@@ -1,41 +1,45 @@
-const GAP_BETWEEN_ROOTS = 100;
+import { boundsOf, GAP_BETWEEN_ROOTS, planRootPositions } from "../build/root-positions.ts";
+import type { PlacementAnchor, Point, RootPlacement } from "../types/index.ts";
 
 const GAP_BETWEEN_COMPONENTS = 40;
 
-export function presentComponents(components: SceneNode[], roots: SceneNode[]): void {
-  const left = Math.min(...roots.map((root) => root.x));
-  const bottom = Math.max(...roots.map((root) => root.y + root.height));
-
-  let nextLeft = left;
-  for (const component of components) {
-    component.x = nextLeft;
-    component.y = bottom + GAP_BETWEEN_ROOTS;
-    nextLeft += component.width + GAP_BETWEEN_COMPONENTS;
+export function anchorFor(rootPlacement: RootPlacement): PlacementAnchor {
+  const selectionBounds = boundsOf([...figma.currentPage.selection]);
+  if (rootPlacement === "BESIDE_SELECTION" && selectionBounds !== null) {
+    return { kind: "BESIDE", bounds: selectionBounds };
   }
+  return { kind: "CENTER", center: figma.viewport.center };
 }
 
-export function presentRoots(roots: SceneNode[]): void {
-  const totalWidth =
-    roots.reduce((width, root) => width + root.width, 0) + GAP_BETWEEN_ROOTS * (roots.length - 1);
-  const tallestHeight = Math.max(0, ...roots.map((root) => root.height));
-  const { center } = figma.viewport;
-
-  let left = center.x - totalWidth / 2;
-  for (const root of roots) {
-    root.x = Math.round(left);
-    root.y = Math.round(center.y - tallestHeight / 2);
-    left += root.width + GAP_BETWEEN_ROOTS;
-  }
+export function presentRoots(
+  roots: SceneNode[],
+  previousPositions: (Point | null)[],
+  anchor: PlacementAnchor,
+): void {
+  const positions = planRootPositions(roots, previousPositions, anchor);
+  roots.forEach((root, index) => {
+    const position = positions[index];
+    if (position !== undefined) {
+      root.x = position.x;
+      root.y = position.y;
+    }
+  });
 
   figma.currentPage.selection = roots;
   figma.viewport.scrollAndZoomIntoView(roots);
 }
 
-export function removeUnfinishedLayers(createdNodes: SceneNode[]): void {
-  for (const node of createdNodes) {
-    if (!node.removed) {
-      node.remove();
-    }
+export function presentComponents(components: SceneNode[], roots: SceneNode[]): void {
+  const rootBounds = boundsOf(roots);
+  if (rootBounds === null) {
+    return;
+  }
+
+  let nextLeft = rootBounds.x;
+  for (const component of components) {
+    component.x = nextLeft;
+    component.y = rootBounds.y + rootBounds.height + GAP_BETWEEN_ROOTS;
+    nextLeft += component.width + GAP_BETWEEN_COMPONENTS;
   }
 }
 

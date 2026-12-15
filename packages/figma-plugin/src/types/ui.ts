@@ -40,7 +40,7 @@ export interface UiState {
 export type UiEvent =
   | { type: "connectionLoaded"; connection: Connection | null }
   | { type: "connectionEdited"; connection: Connection }
-  | { type: "preferencesLoaded"; preferences: BuildPreferences | null }
+  | { type: "preferencesLoaded"; preferences: Partial<BuildPreferences> }
   | { type: "preferencesEdited"; preferences: BuildPreferences }
   | { type: "preparing" }
   | { type: "buildStarted" }

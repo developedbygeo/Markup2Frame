@@ -1,22 +1,11 @@
-import type {
-  BuildPreferences,
-  BuildReport,
-  Connection,
-  PullOutcome,
-  UiEvent,
-  UiState,
-} from "../types/index.ts";
+import type { BuildReport, Connection, PullOutcome, UiEvent, UiState } from "../types/index.ts";
+import { DEFAULT_PREFERENCES } from "../build/default-preferences.ts";
 import { BRIDGE_PORTS } from "./bridge-client.ts";
 
 const DEFAULT_PORT = BRIDGE_PORTS[0] ?? 48123;
 const TOKEN_LENGTH = 43;
 
 export const DEFAULT_CONNECTION: Connection = { port: DEFAULT_PORT, token: "", autoPull: false };
-
-export const DEFAULT_PREFERENCES: BuildPreferences = {
-  createsComponents: false,
-  createsVariables: false,
-};
 
 export const INITIAL_UI_STATE: UiState = {
   connection: DEFAULT_CONNECTION,
@@ -38,7 +27,7 @@ export function reduceUiState(state: UiState, event: UiEvent): UiState {
     case "connectionEdited":
       return { ...state, connection: event.connection, connectionNotice: null };
     case "preferencesLoaded":
-      return { ...state, preferences: event.preferences ?? state.preferences };
+      return { ...state, preferences: { ...state.preferences, ...event.preferences } };
     case "preferencesEdited":
       return { ...state, preferences: event.preferences };
     case "preparing":
@@ -87,6 +76,15 @@ export function builtSummary(report: BuildReport): string {
 
 function countOf(count: number, singular: string): string {
   return count === 1 ? `1 ${singular}` : `${count} ${singular}s`;
+}
+
+export function failureMessages(failure: {
+  message: string;
+  keptPartialImport: boolean;
+}): string[] {
+  return failure.keptPartialImport
+    ? [failure.message, "What was built so far is in the frame “⚠ partial import”."]
+    : [failure.message];
 }
 
 export function connectionNoticeFor(outcome: PullOutcome): string | null {

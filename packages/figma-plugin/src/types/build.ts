@@ -42,9 +42,32 @@ export interface BuildProgress {
   totalNodes: number;
 }
 
+export type RootPlacement = "VIEWPORT_CENTER" | "BESIDE_SELECTION";
+
 export interface BuildPreferences {
   createsComponents: boolean;
   createsVariables: boolean;
+  replacesPreviousImport: boolean;
+  rootPlacement: RootPlacement;
+}
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface Size {
+  width: number;
+  height: number;
+}
+
+export interface Box extends Point, Size {}
+
+export type PlacementAnchor = { kind: "CENTER"; center: Point } | { kind: "BESIDE"; bounds: Box };
+
+export interface FailedLayer {
+  id: string;
+  name: string;
 }
 
 export interface BuildOptions {

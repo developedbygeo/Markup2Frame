@@ -64,6 +64,8 @@ The terminal drawer (`` Ctrl+` ``) opens a shell in the workspace folder, with p
 
 Anything skipped is listed as a warning in the app and in the plugin.
 
+Sending the same page again replaces its previous import in the same place (switch this off in the plugin to keep both). A new design goes to the middle of the view or to the right of the selection. If a layer cannot be built, the plugin names it and keeps what it built so far in a frame called "⚠ partial import".
+
 Two experimental options in the plugin are off by default:
 
 - **Components:** parts of the page that look the same three times or more (apart from their text and images) become one component with instances.

@@ -30,6 +30,7 @@ const sourceSchema = z.object({
   kind: z.enum(["html", "file", "url"]),
   name: z.string().optional(),
   url: z.string().optional(),
+  workspace: z.string().optional(),
   capturedAt: z.string(),
 });
 

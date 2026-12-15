@@ -5,7 +5,7 @@ use serde_json::Value;
 use tauri::{AppHandle, Manager, State};
 
 use crate::assets::{resolve_assets, AssetCache};
-use crate::combine::{combine_viewport_trees, ViewportTree};
+use crate::combine::{combine_viewport_trees, name_workspace, ViewportTree};
 use crate::error::{AppError, AppResult, AssetCode};
 use crate::render::{extract_page, ExtractionOptions, Viewport};
 use crate::validation::validate_design_tree;
@@ -68,7 +68,8 @@ pub async fn build_design_tree(
                 Ok(ViewportTree { width, tree })
             })
             .collect::<AppResult<Vec<_>>>()?;
-        let tree = combine_viewport_trees(viewport_trees)?;
+        let mut tree = combine_viewport_trees(viewport_trees)?;
+        name_workspace(&mut tree, &workspace_root);
         validate_design_tree(&tree)?;
         Ok(tree)
     });

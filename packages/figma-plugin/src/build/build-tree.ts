@@ -10,6 +10,7 @@ import type {
   VariableLookup,
 } from "../types/index.ts";
 import { findRepeatedFrames, NO_REPEATS } from "./components/find-repeats.ts";
+import { BuildFailure } from "./build-failure.ts";
 import { overridesFor } from "./components/instance-overrides.ts";
 import { countNodes, countWithDescendants, MAX_NODES } from "./count-nodes.ts";
 import { toFrameSpec } from "./frame-spec.ts";
@@ -120,6 +121,14 @@ async function buildNode<Layer>(node: Node, run: BuildRun<Layer>): Promise<Layer
     await run.api.pause();
   }
 
+  try {
+    return await buildLayer(node, run);
+  } catch (thrown) {
+    throw thrown instanceof BuildFailure ? thrown : new BuildFailure(node, thrown);
+  }
+}
+
+function buildLayer<Layer>(node: Node, run: BuildRun<Layer>): Layer | Promise<Layer> {
   switch (node.type) {
     case "FRAME":
       return buildFrameOrInstance(node, run);

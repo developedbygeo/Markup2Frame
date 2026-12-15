@@ -1,16 +1,21 @@
+import { failedLayerOf } from "./build/build-failure.ts";
 import { buildTree } from "./build/build-tree.ts";
+import { sourceKeysOf } from "./build/source-key.ts";
 import { loadConnection, saveConnection } from "./figma/connection-storage.ts";
 import { createFigmaAdapter } from "./figma/figma-adapter.ts";
+import { keepPartialImport } from "./figma/partial-import.ts";
 import { loadPreferences, savePreferences } from "./figma/preferences-storage.ts";
+import { anchorFor, presentComponents, presentRoots, summarise } from "./figma/present-result.ts";
 import {
-  presentComponents,
-  presentRoots,
-  removeUnfinishedLayers,
-  summarise,
-} from "./figma/present-result.ts";
+  findPreviousImports,
+  positionsOf,
+  removePreviousImports,
+  tagComponents,
+  tagImport,
+} from "./figma/previous-imports.ts";
 import type { BuildRequest, MainMessage, UiMessage } from "./types/index.ts";
 
-const UI_SIZE = { width: 360, height: 520 };
+const UI_SIZE = { width: 360, height: 640 };
 
 figma.showUI(__html__, { ...UI_SIZE, themeColors: true });
 
@@ -44,6 +49,11 @@ async function handleMessage(message: UiMessage): Promise<void> {
 async function buildDesign(design: BuildRequest): Promise<void> {
   const adapter = createFigmaAdapter();
   const imageBytesByAssetId = new Map(design.images.map((image) => [image.assetId, image.bytes]));
+  const anchor = anchorFor(design.preferences.rootPlacement);
+  const sourceKeys = sourceKeysOf(design.tree);
+  const previousImports = design.preferences.replacesPreviousImport
+    ? findPreviousImports(sourceKeys)
+    : sourceKeys.map(() => null);
 
   try {
     const result = await buildTree(design.tree, adapter, {
@@ -54,8 +64,14 @@ async function buildDesign(design: BuildRequest): Promise<void> {
       },
     });
 
-    presentRoots(result.roots);
+    result.roots.forEach((root, index) => {
+      tagImport(root, sourceKeys[index] ?? "");
+    });
+    tagComponents(result.components, sourceKeys);
+    presentRoots(result.roots, positionsOf(previousImports), anchor);
     presentComponents(result.components, result.roots);
+    await removePreviousImports(previousImports, sourceKeys, result.components);
+
     figma.notify(summarise(result.nodeCount, result.warnings.length));
     send({
       type: "built",
@@ -66,9 +82,18 @@ async function buildDesign(design: BuildRequest): Promise<void> {
       warnings: result.warnings,
     });
   } catch (thrown) {
-    removeUnfinishedLayers(adapter.createdNodes);
+    const partialImport = keepPartialImport(adapter.createdNodes);
+    if (partialImport !== null) {
+      presentRoots([partialImport], [null], anchor);
+    }
     const message = thrown instanceof Error ? thrown.message : String(thrown);
     figma.notify(`The design could not be built: ${message}`, { error: true });
-    send({ type: "failed", etag: design.etag, message });
+    send({
+      type: "failed",
+      etag: design.etag,
+      message,
+      failedLayer: failedLayerOf(thrown),
+      keptPartialImport: partialImport !== null,
+    });
   }
 }

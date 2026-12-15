@@ -5,6 +5,7 @@ import {
   canConnect,
   connectionNoticeFor,
   DEFAULT_CONNECTION,
+  failureMessages,
   INITIAL_UI_STATE,
   isBusy,
   reduceUiState,
@@ -136,33 +137,53 @@ describe("connectionNoticeFor", () => {
 });
 
 describe("build preferences", () => {
-  it("starts with components and variables switched off", () => {
+  it("starts with the experiments off and replacing switched on", () => {
     expect(INITIAL_UI_STATE.preferences).toEqual({
       createsComponents: false,
       createsVariables: false,
+      replacesPreviousImport: true,
+      rootPlacement: "VIEWPORT_CENTER",
     });
   });
 
   it("uses the stored preferences once they are loaded", () => {
-    const preferences = { createsComponents: true, createsVariables: false };
+    const stored = { createsComponents: true, rootPlacement: "BESIDE_SELECTION" as const };
 
-    const state = reduceUiState(INITIAL_UI_STATE, { type: "preferencesLoaded", preferences });
+    const state = reduceUiState(INITIAL_UI_STATE, {
+      type: "preferencesLoaded",
+      preferences: stored,
+    });
 
-    expect(state.preferences).toEqual(preferences);
+    expect(state.preferences).toEqual({ ...INITIAL_UI_STATE.preferences, ...stored });
   });
 
-  it("keeps the defaults when nothing was stored", () => {
-    const state = reduceUiState(INITIAL_UI_STATE, { type: "preferencesLoaded", preferences: null });
+  it("keeps the defaults for what an older version did not store", () => {
+    const state = reduceUiState(INITIAL_UI_STATE, { type: "preferencesLoaded", preferences: {} });
 
     expect(state.preferences).toEqual(INITIAL_UI_STATE.preferences);
   });
 
   it("takes an edit at once", () => {
-    const preferences = { createsComponents: false, createsVariables: true };
+    const preferences = { ...INITIAL_UI_STATE.preferences, replacesPreviousImport: false };
 
     const state = reduceUiState(INITIAL_UI_STATE, { type: "preferencesEdited", preferences });
 
     expect(state.preferences).toEqual(preferences);
+  });
+});
+
+describe("failureMessages", () => {
+  it("shows the reason", () => {
+    expect(failureMessages({ message: "Too many layers.", keptPartialImport: false })).toEqual([
+      "Too many layers.",
+    ]);
+  });
+
+  it("says where the layers built so far were kept", () => {
+    const messages = failureMessages({ message: "A layer failed.", keptPartialImport: true });
+
+    expect(messages).toHaveLength(2);
+    expect(messages[1]).toContain("partial import");
   });
 });
 

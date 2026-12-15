@@ -1,23 +1,36 @@
-import type { BuildPreferences } from "../types/index.ts";
+import type { BuildPreferences, RootPlacement } from "../types/index.ts";
 
 const STORAGE_KEY = "buildPreferences";
+const ROOT_PLACEMENTS: readonly string[] = ["VIEWPORT_CENTER", "BESIDE_SELECTION"];
 
-export async function loadPreferences(): Promise<BuildPreferences | null> {
+export async function loadPreferences(): Promise<Partial<BuildPreferences>> {
   const stored: unknown = await figma.clientStorage.getAsync(STORAGE_KEY);
-  return isBuildPreferences(stored) ? stored : null;
+  if (typeof stored !== "object" || stored === null) {
+    return {};
+  }
+  const candidate = stored as Record<string, unknown>;
+  return {
+    ...storedSwitch(candidate, "createsComponents"),
+    ...storedSwitch(candidate, "createsVariables"),
+    ...storedSwitch(candidate, "replacesPreviousImport"),
+    ...(isRootPlacement(candidate.rootPlacement) ? { rootPlacement: candidate.rootPlacement } : {}),
+  };
 }
 
 export function savePreferences(preferences: BuildPreferences): Promise<void> {
   return figma.clientStorage.setAsync(STORAGE_KEY, preferences);
 }
 
-function isBuildPreferences(value: unknown): value is BuildPreferences {
-  if (typeof value !== "object" || value === null) {
-    return false;
-  }
-  const candidate = value as Record<string, unknown>;
-  return (
-    typeof candidate.createsComponents === "boolean" &&
-    typeof candidate.createsVariables === "boolean"
-  );
+type SwitchName = "createsComponents" | "createsVariables" | "replacesPreviousImport";
+
+function storedSwitch(
+  candidate: Record<string, unknown>,
+  name: SwitchName,
+): Partial<BuildPreferences> {
+  const value = candidate[name];
+  return typeof value === "boolean" ? { [name]: value } : {};
+}
+
+function isRootPlacement(value: unknown): value is RootPlacement {
+  return typeof value === "string" && ROOT_PLACEMENTS.includes(value);
 }

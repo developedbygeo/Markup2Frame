@@ -1,5 +1,5 @@
 import type { DesignTree } from "@markup2frame/schema/types";
-import type { BuildPreferences, BuildProgress, BuildWarning } from "./build.ts";
+import type { BuildPreferences, BuildProgress, BuildWarning, FailedLayer } from "./build.ts";
 
 export interface Connection {
   port: number;
@@ -31,7 +31,7 @@ export type UiMessage =
 
 export type MainMessage =
   | { type: "connection"; connection: Connection | null }
-  | { type: "preferences"; preferences: BuildPreferences | null }
+  | { type: "preferences"; preferences: Partial<BuildPreferences> }
   | ({ type: "progress" } & BuildProgress)
   | {
       type: "built";
@@ -41,4 +41,10 @@ export type MainMessage =
       variableCount: number;
       warnings: BuildWarning[];
     }
-  | { type: "failed"; etag: string | null; message: string };
+  | {
+      type: "failed";
+      etag: string | null;
+      message: string;
+      failedLayer: FailedLayer | null;
+      keptPartialImport: boolean;
+    };
