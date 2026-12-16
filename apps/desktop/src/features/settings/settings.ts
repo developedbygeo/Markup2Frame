@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS: Settings = {
   workspacesFolder: "",
   localEndpoint: "http://localhost:1234",
   localModelId: "",
+  layerNaming: false,
 };
 
 export const settingsSchema = z.object({
@@ -25,6 +26,7 @@ export const settingsSchema = z.object({
     error: "Use an address on this computer, such as http://localhost:1234.",
   }),
   localModelId: z.string(),
+  layerNaming: z.boolean(),
 });
 
 const savedByOlderVersionSchema = z.object({ viewportWidth: viewportWidthSchema });

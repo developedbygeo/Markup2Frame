@@ -4,6 +4,7 @@ export interface Settings {
   workspacesFolder: string;
   localEndpoint: string;
   localModelId: string;
+  layerNaming: boolean;
 }
 
 export type WidthAddition = { ok: true; widths: number[] } | { ok: false; message: string };

@@ -45,6 +45,7 @@ export interface DesignContextValue {
   isSending: boolean;
   errorMessage: string | null;
   sendToFigma: () => Promise<void>;
+  applyLayerNames: (names: Record<string, string>) => Promise<void>;
   dismissError: () => void;
 }
 

@@ -52,6 +52,12 @@ The terminal drawer (`` Ctrl+` ``) opens a shell in the workspace folder, with p
 
 Each **Send to Figma** first saves a copy of the workspace files in `.m2f/snapshots/` (the last 20 are kept; nothing is saved when no file changed). **Snapshots** in the toolbar lists them, and **Restore** puts the files back as they were, removing files added since. The current files are saved before a restore, so it can be undone. `.m2f`, `.git` and `node_modules` are neither saved nor touched. If the workspace is a git repository, add `.m2f/` to its `.gitignore`.
 
+### Naming layers with a local model
+
+Off by default. Turn on **Name layers with the local model** in the settings and choose a default local model; LM Studio's server has to be running (`lms server start`). After a send, **Name layers** asks the model for a readable name for each frame (`div.css-1x2y` becomes `Pricing card`), 20 frames per request, from the frame's current name and a few words of its text. You review the list and untick what you do not want; the accepted names are sent to Figma again. The address must be on this computer, so nothing leaves it. A new Send starts from the page and brings back the original names.
+
+This is slow on small machines: a reasoning model can need minutes per request. Names appear as they arrive and **Stop and review** keeps the ones you have. If the model can run without reasoning, turn reasoning off for it in LM Studio.
+
 ## What converts today
 
 | Works                                                   | Not yet                                  |

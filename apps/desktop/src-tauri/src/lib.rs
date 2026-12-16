@@ -2,6 +2,8 @@ mod assets;
 mod bridge;
 mod combine;
 mod error;
+mod layer_naming;
+mod llm;
 mod local_models;
 mod pipeline;
 mod preview;
@@ -16,6 +18,7 @@ mod workspace;
 
 use tauri::{Manager, WindowEvent};
 
+use layer_naming::commands::LayerNamingCancellation;
 use pipeline::LastExtraction;
 use pty::Terminals;
 use render::RenderQueue;
@@ -33,6 +36,7 @@ pub fn run() {
         .manage(RenderQueue::default())
         .manage(LastExtraction::default())
         .manage(Terminals::default())
+        .manage(LayerNamingCancellation::default())
         .register_uri_scheme_protocol(preview::SCHEME, preview::handle)
         .invoke_handler(tauri::generate_handler![
             workspace::commands::workspace_create,
@@ -53,6 +57,9 @@ pub fn run() {
             pty::commands::pty_kill,
             pty::commands::pty_program_installed,
             local_models::local_models_list,
+            layer_naming::commands::layer_names_suggest,
+            layer_naming::commands::layer_names_cancel,
+            layer_naming::commands::layer_names_apply,
         ])
         .on_window_event(|window, event| {
             let main_window_closed =

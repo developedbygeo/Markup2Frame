@@ -1,6 +1,7 @@
 import { PanelLeftCloseIcon, PanelLeftOpenIcon, SquareTerminalIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SendToFigmaButton } from "@/features/design/SendToFigmaButton";
+import { NameLayersDialog } from "@/features/layer-naming/NameLayersDialog";
 import { InspectToggle } from "@/features/inspect/InspectToggle";
 import { SnapshotsSheet } from "@/features/snapshots/SnapshotsSheet";
 import { SettingsDialog } from "@/features/settings/SettingsDialog";
@@ -50,6 +51,7 @@ export function Toolbar({
         </Button>
         <SnapshotsSheet />
         <InspectToggle />
+        <NameLayersDialog />
         <SendToFigmaButton />
         <SettingsDialog />
       </div>

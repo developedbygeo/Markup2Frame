@@ -26,7 +26,7 @@ impl LastExtraction {
             .clone()
     }
 
-    fn remember(&self, tree: Value) {
+    pub fn remember(&self, tree: Value) {
         *self.tree.lock().unwrap_or_else(PoisonError::into_inner) = Some(tree);
     }
 }

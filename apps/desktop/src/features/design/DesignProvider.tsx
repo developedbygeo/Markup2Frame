@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import { errorMessageOf } from "@/api/backend-error";
 import type { DesignTree } from "@markup2frame/schema/types";
 import { extractDesign, publishDesign } from "@/api/design";
+import { applyLayerNames as applyLayerNamesInBackend } from "@/api/layer-naming";
 import { createSnapshot } from "@/api/snapshots";
 import { useWorkspaceRevision } from "@/features/workspace/use-workspace-revision";
 import type { DesignContextValue, DesignSummary, Published } from "@/types";
@@ -43,6 +44,14 @@ export function DesignProvider({ viewportWidths, smartLayout, children }: Design
     }
   }, [viewportWidths, smartLayout, revision]);
 
+  const applyLayerNames = useCallback(async (names: Record<string, string>) => {
+    const tree = await applyLayerNamesInBackend(names);
+    setExtraction((current) =>
+      current === null ? null : { ...current, tree, summary: summariseDesign(tree) },
+    );
+    setPublished(await publishDesign());
+  }, []);
+
   const value = useMemo<DesignContextValue>(
     () => ({
       tree: extraction?.tree ?? null,
@@ -52,11 +61,12 @@ export function DesignProvider({ viewportWidths, smartLayout, children }: Design
       isSending,
       errorMessage,
       sendToFigma,
+      applyLayerNames,
       dismissError: () => {
         setErrorMessage(null);
       },
     }),
-    [extraction, revision, published, isSending, errorMessage, sendToFigma],
+    [extraction, revision, published, isSending, errorMessage, sendToFigma, applyLayerNames],
   );
 
   return <DesignContext value={value}>{children}</DesignContext>;

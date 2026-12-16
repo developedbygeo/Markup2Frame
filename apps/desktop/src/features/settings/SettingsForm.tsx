@@ -77,7 +77,7 @@ export function SettingsForm({ onSaved }: SettingsFormProps) {
         hint={
           localModels.state.status === "failed"
             ? "LM Studio is not answering at the saved address, so its models cannot be listed now."
-            : "Preselected for a workspace that has not used a local model yet."
+            : "Preselected for a workspace that has not used a local model yet, and used to name layers."
         }
         error={errors.localModelId?.message}
       >
@@ -112,6 +112,22 @@ export function SettingsForm({ onSaved }: SettingsFormProps) {
         <p className="text-xs text-muted-foreground">
           Turns evenly spaced stacks of blocks into vertical auto layout. Without it, only flex and
           grid containers get auto layout.
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center gap-2">
+          <input
+            id="layer-naming"
+            type="checkbox"
+            className="size-4 accent-primary"
+            {...form.register("layerNaming")}
+          />
+          <Label htmlFor="layer-naming">Name layers with the local model</Label>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Adds a Name layers button that asks the default local model for readable frame names. You
+          review the names before they are used.
         </p>
       </div>
 

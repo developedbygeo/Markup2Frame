@@ -19,6 +19,9 @@ const APP_COMMANDS: &[&str] = &[
     "pty_kill",
     "pty_program_installed",
     "local_models_list",
+    "layer_names_suggest",
+    "layer_names_cancel",
+    "layer_names_apply",
 ];
 
 const EMBEDDED_FILES: &[&str] = &[

@@ -24,6 +24,9 @@
     "allow-pty-resize",
     "allow-pty-kill",
     "allow-pty-program-installed",
-    "allow-local-models-list"
+    "allow-local-models-list",
+    "allow-layer-names-suggest",
+    "allow-layer-names-cancel",
+    "allow-layer-names-apply"
   ]
 }
