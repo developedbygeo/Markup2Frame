@@ -26,6 +26,12 @@ use workspace::{ActiveWorkspace, WatchedWorkspace};
 
 const MAIN_WINDOW: &str = "main";
 
+pub const PRINT_BRIDGE_TOKEN_FLAG: &str = "--print-bridge-token";
+
+pub fn print_bridge_token() {
+    println!("{}", bridge::saved_token());
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()

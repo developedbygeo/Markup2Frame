@@ -1,4 +1,5 @@
 use std::future::Future;
+use std::path::PathBuf;
 use std::pin::Pin;
 
 use serde::{Deserialize, Serialize};
@@ -26,6 +27,8 @@ pub struct ExtractRequest {
 
 pub trait Automation: Send + Sync {
     fn workspaces(&self) -> Vec<WorkspaceSummary>;
+
+    fn workspace_root(&self, workspace_id: &str) -> Option<PathBuf>;
 
     fn extract(&self, request: ExtractRequest) -> Pending<Value>;
 }

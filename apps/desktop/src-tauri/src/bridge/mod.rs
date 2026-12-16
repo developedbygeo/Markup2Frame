@@ -28,6 +28,10 @@ pub use state::BridgeState;
 const MAIN_WINDOW: &str = "main";
 const ACK_EVENT: &str = "bridge://ack";
 
+pub fn saved_token() -> String {
+    load_or_create_bridge_token(&Keychain).value
+}
+
 pub fn start(app: &AppHandle, asset_folder: PathBuf) -> Arc<BridgeState> {
     let bound = bind_first_free_port(PORTS);
     let port = bound.as_ref().map(|bound| bound.port);

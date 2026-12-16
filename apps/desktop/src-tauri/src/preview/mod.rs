@@ -9,6 +9,7 @@ use tauri::{Manager, Runtime, UriSchemeContext};
 use crate::workspace::ActiveWorkspace;
 
 pub use address::{is_workspace_url, PAGE_URL, SCHEME};
+pub use serve::respond as serve_workspace_file;
 
 pub fn handle<R: Runtime>(
     context: UriSchemeContext<'_, R>,

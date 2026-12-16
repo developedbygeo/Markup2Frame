@@ -103,6 +103,29 @@ The Rust core embeds files built from the TypeScript packages. `pnpm dev` builds
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
 
+## MCP server
+
+`packages/mcp-server` lets an agent convert, inspect, screenshot and send the workspace that is open in the app. It talks to the running app over the local bridge, on stdio only.
+
+| Tool                  | What it does                                                                       |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| `list_workspaces`     | The open workspace and its id.                                                     |
+| `html_to_design_tree` | Converts the page at the given widths; returns a tree id, counts and warnings.     |
+| `inspect_design_tree` | A compact outline of the layers and the warnings, for the whole tree or one layer. |
+| `preview_screenshot`  | A PNG of the page at one width, rendered by Chromium (up to 6000 px tall).         |
+| `send_to_figma`       | Publishes a tree and waits up to 30 s for the plugin to report what it built.      |
+
+To try it with Claude Code from the repository root:
+
+```sh
+claude mcp add markup2frame --env MARKUP2FRAME_APP=/path/to/markup2frame -- node packages/mcp-server/src/index.ts
+```
+
+- The bridge token is never written to a file. The server asks the app for it (`markup2frame --print-bridge-token` reads it from the OS keychain), or takes it from `M2F_BRIDGE_TOKEN` when the environment already has it.
+- The app must be running with a workspace open; otherwise the tools answer "Start Markup2Frame first".
+- Screenshots need `pnpm exec playwright install chromium` once.
+- Pages that link their files with a leading slash (`/styles.css`) do not load those files in the screenshot; relative links do.
+
 ## Measuring fidelity
 
 `pnpm fidelity` screenshots a page in Chromium, compares it with the Figma frame built from it, and prints the share of pixels that differ.

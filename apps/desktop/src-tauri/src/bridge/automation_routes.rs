@@ -1,8 +1,9 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use axum::extract::State;
-use axum::http::StatusCode;
+use axum::body::Body;
+use axum::extract::{Path, State};
+use axum::http::{Method, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
@@ -14,6 +15,7 @@ use super::state::BridgeState;
 use super::tree_store::TreeStore;
 use super::tree_summary::summarise_tree;
 use crate::error::{AppError, BridgeCode, WorkspaceCode};
+use crate::preview::serve_workspace_file;
 
 pub const ACK_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -34,13 +36,52 @@ struct PublishRequest {
 pub fn automation_router(routes: AutomationRoutes) -> Router {
     Router::new()
         .route("/workspaces", get(list_workspaces))
+        .route("/workspaces/{workspace_id}/files/", get(workspace_page))
+        .route(
+            "/workspaces/{workspace_id}/files/{*path}",
+            get(workspace_file),
+        )
         .route("/extract", post(extract))
+        .route("/trees/{tree_id}", get(stored_tree))
         .route("/publish", post(publish))
         .with_state(routes)
 }
 
 async fn list_workspaces(State(routes): State<AutomationRoutes>) -> Json<Vec<WorkspaceSummary>> {
     Json(routes.automation.workspaces())
+}
+
+async fn workspace_page(
+    State(routes): State<AutomationRoutes>,
+    Path(workspace_id): Path<String>,
+) -> Response {
+    file_of(&routes, &workspace_id, "")
+}
+
+async fn workspace_file(
+    State(routes): State<AutomationRoutes>,
+    Path((workspace_id, path)): Path<(String, String)>,
+) -> Response {
+    file_of(&routes, &workspace_id, &path)
+}
+
+fn file_of(routes: &AutomationRoutes, workspace_id: &str, path: &str) -> Response {
+    let Some(root) = routes.automation.workspace_root(workspace_id) else {
+        let unknown_workspace = AppError::workspace(WorkspaceCode::UnknownId, workspace_id);
+        return (StatusCode::NOT_FOUND, Json(unknown_workspace)).into_response();
+    };
+    let is_preview = false;
+    serve_workspace_file(Some(&root), &Method::GET, path, is_preview).map(Body::from)
+}
+
+async fn stored_tree(
+    State(routes): State<AutomationRoutes>,
+    Path(tree_id): Path<String>,
+) -> Response {
+    match routes.trees.get(&tree_id) {
+        Some(tree) => Json(tree).into_response(),
+        None => unknown_tree(&tree_id),
+    }
 }
 
 async fn extract(
@@ -61,13 +102,7 @@ async fn publish(
     Json(request): Json<PublishRequest>,
 ) -> Response {
     let Some(tree) = routes.trees.get(&request.tree_id) else {
-        return failure(
-            StatusCode::NOT_FOUND,
-            &format!(
-                "There is no design tree with the id \"{}\". Extract the page again.",
-                request.tree_id
-            ),
-        );
+        return unknown_tree(&request.tree_id);
     };
     let Some(port) = routes.bridge.port else {
         let ports_in_use = AppError::bridge(BridgeCode::PortsInUse);
@@ -103,6 +138,13 @@ fn status_of(error: &AppError) -> StatusCode {
     }
 }
 
+fn unknown_tree(tree_id: &str) -> Response {
+    failure(
+        StatusCode::NOT_FOUND,
+        &format!("There is no design tree with the id \"{tree_id}\". Extract the page again."),
+    )
+}
+
 fn failure(status: StatusCode, message: &str) -> Response {
     (status, Json(json!({ "message": message }))).into_response()
 }
@@ -115,11 +157,15 @@ mod tests {
     use crate::bridge::state::Ack;
     use crate::error::RenderCode;
     use crate::secrets::BridgeToken;
+    use crate::workspace::paths::canonical_folder;
     use axum::body::Body;
     use axum::http::Request;
     use http_body_util::BodyExt;
     use serde_json::Value;
+    use std::fs;
+    use std::path::PathBuf;
     use std::sync::Mutex;
+    use tempfile::TempDir;
     use tower::ServiceExt;
 
     const PORT: u16 = 48123;
@@ -127,9 +173,23 @@ mod tests {
     const WORKSPACE_ID: &str = "ws-0123456789abcdef";
     const SHORT_WAIT: Duration = Duration::from_millis(50);
 
-    #[derive(Default)]
     struct FakeApp {
+        workspace: TempDir,
         extract_requests: Mutex<Vec<ExtractRequest>>,
+    }
+
+    impl FakeApp {
+        fn with_a_page() -> Self {
+            let workspace = tempfile::tempdir().expect("temp dir");
+            fs::create_dir_all(workspace.path().join("styles")).expect("folder");
+            fs::write(workspace.path().join("index.html"), "<h1>Page</h1>").expect("page");
+            fs::write(workspace.path().join("styles/site.css"), "h1 {}").expect("styles");
+
+            Self {
+                workspace,
+                extract_requests: Mutex::default(),
+            }
+        }
     }
 
     impl Automation for FakeApp {
@@ -138,6 +198,11 @@ mod tests {
                 id: WORKSPACE_ID.to_string(),
                 name: "Landing".to_string(),
             }]
+        }
+
+        fn workspace_root(&self, workspace_id: &str) -> Option<PathBuf> {
+            let root = canonical_folder(self.workspace.path()).ok()?;
+            (workspace_id == WORKSPACE_ID).then_some(root)
         }
 
         fn extract(&self, request: ExtractRequest) -> Pending<Value> {
@@ -179,7 +244,7 @@ mod tests {
             is_saved: true,
         };
         let state = BridgeState::new(token, port, std::env::temp_dir(), Box::new(|_| {}));
-        let app = Arc::new(FakeApp::default());
+        let app = Arc::new(FakeApp::with_a_page());
 
         TestBridge {
             routes: AutomationRoutes {
@@ -230,6 +295,23 @@ mod tests {
             .expect("readable body")
             .to_bytes();
         serde_json::from_slice(&bytes).expect("json body")
+    }
+
+    async fn get(bridge: &TestBridge, path: &str) -> Response {
+        let request = authorized("GET", path)
+            .body(Body::empty())
+            .expect("request");
+        send(bridge, request).await
+    }
+
+    async fn text_of(response: Response) -> String {
+        let bytes = response
+            .into_body()
+            .collect()
+            .await
+            .expect("readable body")
+            .to_bytes();
+        String::from_utf8_lossy(&bytes).into_owned()
     }
 
     async fn extract_tree_id(bridge: &TestBridge) -> String {
@@ -387,10 +469,64 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn returns_a_stored_tree_by_its_id() {
+        let bridge = bridge();
+        let tree_id = extract_tree_id(&bridge).await;
+
+        let response = get(&bridge, &format!("/trees/{tree_id}")).await;
+
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(json_of(response).await, extracted_tree());
+    }
+
+    #[tokio::test]
+    async fn has_no_tree_for_an_unknown_id() {
+        let bridge = bridge();
+
+        let response = get(&bridge, "/trees/tree-missing").await;
+
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+    }
+
+    #[tokio::test]
+    async fn serves_the_page_and_files_of_a_workspace() {
+        let bridge = bridge();
+        let files = format!("/workspaces/{WORKSPACE_ID}/files");
+
+        let page = get(&bridge, &format!("{files}/")).await;
+        let styles = get(&bridge, &format!("{files}/styles/site.css")).await;
+
+        assert_eq!(page.status(), StatusCode::OK);
+        assert_eq!(
+            page.headers()
+                .get("content-type")
+                .map(|value| value.as_bytes()),
+            Some("text/html; charset=utf-8".as_bytes())
+        );
+        assert_eq!(text_of(page).await, "<h1>Page</h1>");
+        assert_eq!(text_of(styles).await, "h1 {}");
+    }
+
+    #[tokio::test]
+    async fn serves_no_file_from_outside_the_workspace_or_from_an_unknown_one() {
+        let bridge = bridge();
+        let outside = format!("/workspaces/{WORKSPACE_ID}/files/%2E%2E/secret.txt");
+        let unknown_workspace = "/workspaces/ws-ffffffffffffffff/files/index.html";
+
+        assert_eq!(get(&bridge, &outside).await.status(), StatusCode::FORBIDDEN);
+        assert_eq!(
+            get(&bridge, unknown_workspace).await.status(),
+            StatusCode::NOT_FOUND
+        );
+    }
+
+    #[tokio::test]
     async fn rejects_every_new_endpoint_without_the_token() {
         let bridge = bridge();
         let attempts = [
             ("GET", "/workspaces"),
+            ("GET", "/workspaces/ws-0123456789abcdef/files/index.html"),
+            ("GET", "/trees/tree-0000000000000000"),
             ("POST", "/extract"),
             ("POST", "/publish"),
         ];

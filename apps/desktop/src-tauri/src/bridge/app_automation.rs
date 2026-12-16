@@ -1,3 +1,5 @@
+use std::path::PathBuf;
+
 use serde_json::Value;
 use tauri::{AppHandle, Manager};
 
@@ -31,6 +33,11 @@ impl Automation for AppAutomation {
             id: workspace_id(&root),
             name,
         }]
+    }
+
+    fn workspace_root(&self, requested_id: &str) -> Option<PathBuf> {
+        let root = self.app.state::<ActiveWorkspace>().root().ok()?;
+        (workspace_id(&root) == requested_id).then_some(root)
     }
 
     fn extract(&self, request: ExtractRequest) -> Pending<Value> {
