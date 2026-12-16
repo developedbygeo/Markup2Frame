@@ -115,11 +115,12 @@ Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
 | `preview_screenshot`  | A PNG of the page at one width, rendered by Chromium (up to 6000 px tall).         |
 | `send_to_figma`       | Publishes a tree and waits up to 30 s for the plugin to report what it built.      |
 
-To try it with Claude Code from the repository root:
+To set it up, open the app's settings and look under **MCP server for agents**:
 
-```sh
-claude mcp add markup2frame --env MARKUP2FRAME_APP=/path/to/markup2frame -- node packages/mcp-server/src/index.ts
-```
+- **Add to this workspace** writes `.mcp.json` into the workspace folder (keeping any servers already listed there), so Claude Code started in the terminal drawer finds the tools and asks to use them.
+- The same panel shows ready-to-copy configuration for Claude Code, Claude Desktop and Codex, with the right paths for this computer.
+
+A build run from this repository starts the server with `node packages/mcp-server/src/index.ts`. The `markup2frame-mcp` npm package those snippets would otherwise use is not published yet.
 
 - The bridge token is never written to a file. The server asks the app for it (`markup2frame --print-bridge-token` reads it from the OS keychain), or takes it from `M2F_BRIDGE_TOKEN` when the environment already has it.
 - The app must be running with a workspace open; otherwise the tools answer "Start Markup2Frame first".

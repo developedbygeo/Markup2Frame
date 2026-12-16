@@ -3,6 +3,7 @@ export type * from "./design";
 export type * from "./editor";
 export type * from "./layer-naming";
 export type * from "./local-models";
+export type * from "./mcp";
 export type * from "./preview";
 export type * from "./settings";
 export type * from "./snapshots";

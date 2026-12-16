@@ -9,6 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { McpPanel } from "@/features/mcp/McpPanel";
 import { PluginConnectionPanel } from "./PluginConnectionPanel";
 import { SettingsForm } from "./SettingsForm";
 
@@ -37,6 +38,8 @@ export function SettingsDialog() {
           />
           <hr />
           <PluginConnectionPanel />
+          <hr />
+          <McpPanel />
         </div>
       </DialogContent>
     </Dialog>

@@ -27,6 +27,8 @@
     "allow-local-models-list",
     "allow-layer-names-suggest",
     "allow-layer-names-cancel",
-    "allow-layer-names-apply"
+    "allow-layer-names-apply",
+    "allow-mcp-launch-info",
+    "allow-mcp-add-to-workspace"
   ]
 }

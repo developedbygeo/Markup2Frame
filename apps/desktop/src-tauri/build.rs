@@ -22,6 +22,8 @@ const APP_COMMANDS: &[&str] = &[
     "layer_names_suggest",
     "layer_names_cancel",
     "layer_names_apply",
+    "mcp_launch_info",
+    "mcp_add_to_workspace",
 ];
 
 const EMBEDDED_FILES: &[&str] = &[

@@ -15,6 +15,7 @@ pub enum WorkspaceCode {
     WatchFailed,
     SnapshotNotFound,
     UnknownId,
+    McpConfigUnreadable,
 }
 
 pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
@@ -54,6 +55,9 @@ pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
         ),
         WorkspaceCode::UnknownId => format!(
             "No open workspace has the id \"{path}\". Open the workspace in the app, then list the workspaces again."
+        ),
+        WorkspaceCode::McpConfigUnreadable => format!(
+            "\"{path}\" in this workspace is not a readable MCP configuration, so it was left as it is. Fix or remove the file and try again."
         ),
     }
 }
