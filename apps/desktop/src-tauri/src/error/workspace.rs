@@ -14,6 +14,7 @@ pub enum WorkspaceCode {
     ReadWriteFailed,
     WatchFailed,
     SnapshotNotFound,
+    UnknownId,
 }
 
 pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
@@ -50,6 +51,9 @@ pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
         ),
         WorkspaceCode::SnapshotNotFound => format!(
             "The snapshot \"{path}\" no longer exists. Choose another one from the list."
+        ),
+        WorkspaceCode::UnknownId => format!(
+            "No open workspace has the id \"{path}\". Open the workspace in the app, then list the workspaces again."
         ),
     }
 }

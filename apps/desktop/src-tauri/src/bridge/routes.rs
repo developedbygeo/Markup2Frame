@@ -11,27 +11,42 @@ use axum::{Json, Router};
 use serde_json::{json, Value};
 
 use super::asset_files::find_asset_file;
+use super::automation_routes::{automation_router, AutomationRoutes};
 use super::cors::with_cors;
 use super::guard::{check_host_and_origin, check_token};
 use super::state::{Ack, BridgeState};
 
-const MAX_ACK_BYTES: usize = 64 * 1024;
+const MAX_REQUEST_BYTES: usize = 64 * 1024;
 const JSON: &str = "application/json";
 const NEVER_CHANGES: &str = "private, max-age=31536000, immutable";
 
 type Bridge = Arc<BridgeState>;
 
+#[cfg(test)]
 pub fn router(state: Bridge, port: u16) -> Router {
-    let guard_state = (Arc::clone(&state), port);
+    guarded(plugin_router(Arc::clone(&state)), state, port)
+}
 
+pub fn automated_router(automation: AutomationRoutes, port: u16) -> Router {
+    let state = Arc::clone(&automation.bridge);
+    let routes = plugin_router(Arc::clone(&state)).merge(automation_router(automation));
+
+    guarded(routes, state, port)
+}
+
+fn plugin_router(state: Bridge) -> Router {
     Router::new()
         .route("/health", get(health))
         .route("/trees/latest", get(latest_tree))
         .route("/assets/{digest}", get(asset))
         .route("/ack", post(acknowledge))
-        .layer(DefaultBodyLimit::max(MAX_ACK_BYTES))
-        .layer(from_fn_with_state(guard_state, guard))
         .with_state(state)
+}
+
+fn guarded(routes: Router, state: Bridge, port: u16) -> Router {
+    routes
+        .layer(DefaultBodyLimit::max(MAX_REQUEST_BYTES))
+        .layer(from_fn_with_state((state, port), guard))
 }
 
 async fn guard(
@@ -370,7 +385,7 @@ mod tests {
         let bridge = bridge();
         let oversized = authorized("POST", "/ack")
             .header("content-type", JSON)
-            .body(Body::from(vec![b' '; MAX_ACK_BYTES + 1]))
+            .body(Body::from(vec![b' '; MAX_REQUEST_BYTES + 1]))
             .expect("request");
 
         let response = send(&bridge, oversized).await;

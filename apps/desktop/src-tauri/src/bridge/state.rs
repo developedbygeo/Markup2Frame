@@ -1,9 +1,11 @@
 use std::path::PathBuf;
 use std::sync::{Arc, PoisonError, RwLock};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use tokio::sync::Notify;
+use tokio::time::{timeout_at, Instant};
 
 use super::published::PublishedTree;
 use crate::secrets::BridgeToken;
@@ -35,6 +37,7 @@ pub struct BridgeState {
     latest_tree: RwLock<Option<Arc<PublishedTree>>>,
     last_seen_at: RwLock<Option<u64>>,
     last_ack: RwLock<Option<Ack>>,
+    ack_arrived: Notify,
     on_ack: AckListener,
 }
 
@@ -52,6 +55,7 @@ impl BridgeState {
             latest_tree: RwLock::default(),
             last_seen_at: RwLock::default(),
             last_ack: RwLock::default(),
+            ack_arrived: Notify::new(),
             on_ack,
         }
     }
@@ -84,6 +88,24 @@ impl BridgeState {
     pub fn record_ack(&self, ack: Ack) {
         (self.on_ack)(&ack);
         write(&self.last_ack, Some(ack));
+        self.ack_arrived.notify_waiters();
+    }
+
+    pub async fn wait_for_ack(&self, etag: &str, limit: Duration) -> Option<Ack> {
+        let deadline = Instant::now() + limit;
+        loop {
+            let next_ack = self.ack_arrived.notified();
+            tokio::pin!(next_ack);
+            next_ack.as_mut().enable();
+
+            let reported = read(&self.last_ack)
+                .clone()
+                .filter(|ack| ack.tree_etag.as_deref() == Some(etag));
+            if reported.is_some() {
+                return reported;
+            }
+            timeout_at(deadline, next_ack).await.ok()?;
+        }
     }
 
     pub fn status(&self) -> BridgeStatus {
@@ -101,4 +123,69 @@ fn read<T>(lock: &RwLock<T>) -> std::sync::RwLockReadGuard<'_, T> {
 
 fn write<T>(lock: &RwLock<T>, value: T) {
     *lock.write().unwrap_or_else(PoisonError::into_inner) = value;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SHORT_WAIT: Duration = Duration::from_millis(50);
+    const LONG_WAIT: Duration = Duration::from_secs(5);
+
+    fn state() -> Arc<BridgeState> {
+        let token = BridgeToken {
+            value: "token".to_string(),
+            is_saved: true,
+        };
+        Arc::new(BridgeState::new(
+            token,
+            Some(48123),
+            std::env::temp_dir(),
+            Box::new(|_| {}),
+        ))
+    }
+
+    fn ack_for(etag: &str) -> Ack {
+        Ack {
+            tree_etag: Some(etag.to_string()),
+            node_count: 1,
+            warnings: Vec::new(),
+            error: None,
+        }
+    }
+
+    #[tokio::test]
+    async fn returns_the_report_that_arrives_while_waiting() {
+        let state = state();
+        let waiting = Arc::clone(&state);
+        let waiter = tokio::spawn(async move { waiting.wait_for_ack("\"sent\"", LONG_WAIT).await });
+
+        tokio::task::yield_now().await;
+        state.record_ack(ack_for("\"other\""));
+        state.record_ack(ack_for("\"sent\""));
+
+        assert_eq!(
+            waiter.await.expect("waiter finished"),
+            Some(ack_for("\"sent\""))
+        );
+    }
+
+    #[tokio::test]
+    async fn returns_a_report_that_arrived_before_waiting() {
+        let state = state();
+        state.record_ack(ack_for("\"sent\""));
+
+        assert_eq!(
+            state.wait_for_ack("\"sent\"", SHORT_WAIT).await,
+            Some(ack_for("\"sent\""))
+        );
+    }
+
+    #[tokio::test]
+    async fn gives_up_when_no_report_for_the_tree_arrives() {
+        let state = state();
+        state.record_ack(ack_for("\"other\""));
+
+        assert_eq!(state.wait_for_ack("\"sent\"", SHORT_WAIT).await, None);
+    }
 }
