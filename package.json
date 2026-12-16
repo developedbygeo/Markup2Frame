@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "description": "Turn HTML into editable Figma layers, locally.",
+  "license": "MIT OR Apache-2.0",
   "packageManager": "pnpm@10.0.0",
   "engines": {
     "node": ">=22"
@@ -19,7 +20,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "dev:frontend": "pnpm --filter @markup2frame/desktop tauri dev"
+    "dev:frontend": "pnpm --filter @markup2frame/desktop tauri dev",
+    "fidelity": "node packages/fidelity/src/cli.ts",
+    "check:licenses": "node scripts/check-licenses.mjs && cargo deny --manifest-path apps/desktop/src-tauri/Cargo.toml check licenses"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

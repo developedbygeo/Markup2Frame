@@ -102,3 +102,24 @@ cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
 The Rust core embeds files built from the TypeScript packages. `pnpm dev` builds them for you; before running `cargo` on its own, run `pnpm build` once.
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
+
+## Measuring fidelity
+
+`pnpm fidelity` screenshots a page in Chromium, compares it with the Figma frame built from it, and prints the share of pixels that differ.
+
+```sh
+pnpm fidelity card --figma-png exported-frame.png
+FIGMA_TOKEN=... pnpm fidelity path/to/workspace --width 390 --figma "https://www.figma.com/design/<key>/<name>?node-id=1-2"
+```
+
+- The page is a folder name in `fixtures/`, an HTML file, or a folder with an `index.html`.
+- `--figma-png` takes the frame exported from Figma as PNG at 1x and makes no network call.
+- `--figma` takes "Copy link to selection" of the frame and asks the Figma REST API to render it. It needs a personal access token with file read access in `FIGMA_TOKEN`; the token is sent only to `api.figma.com`.
+- `page.png`, `figma.png` and `difference.png` are written to `.m2f/fidelity/<name>-<width>/`, or to `--out`.
+- When the two images have different sizes, the area only one of them has counts as different.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT), at your option.
+
+`pnpm check:licenses` checks that every JavaScript and Rust dependency has a license that is compatible with that. It needs [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) (`cargo install cargo-deny`). The allowed licenses are listed in `scripts/check-licenses.mjs` and `apps/desktop/src-tauri/deny.toml`.

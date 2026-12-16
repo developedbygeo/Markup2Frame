@@ -1,0 +1,19 @@
+{
+  "name": "@markup2frame/fidelity",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Compares a screenshot of a page with the Figma frame built from it.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/pngjs": "^6.0.5",
+    "playwright": "^1.65.2"
+  },
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0"
+  }
+}
