@@ -4,9 +4,17 @@ import { describe, expect, it } from "vitest";
 import { APP_NOT_RUNNING, BridgeError } from "./bridge/bridge-error.ts";
 import { createServer } from "./server.ts";
 import { toolbarTree } from "./testing/trees.ts";
-import type { Bridge, ExtractionRequest, PluginAck, WorkspacePage } from "./types/index.ts";
+import { NEEDS_A_NAME, NEEDS_ONE_SOURCE } from "./tools/workspace-to-convert.ts";
+import type {
+  Bridge,
+  ExtractionRequest,
+  NewWorkspace,
+  PluginAck,
+  WorkspacePage,
+} from "./types/index.ts";
 
 const WORKSPACE = { id: "ws-0123456789abcdef", name: "Landing" };
+const CREATED_WORKSPACE_ID = "ws-fedcba9876543210";
 const PNG_BYTES = new Uint8Array([137, 80, 78, 71]);
 
 interface ContentPart {
@@ -22,6 +30,7 @@ interface ToolReply {
 }
 
 interface FakeApp {
+  createdWorkspaces: NewWorkspace[];
   extractions: ExtractionRequest[];
   published: string[];
   screenshots: { page: WorkspacePage; width: number }[];
@@ -31,6 +40,7 @@ interface FakeApp {
 
 function fakeApp(): FakeApp {
   return {
+    createdWorkspaces: [],
     extractions: [],
     published: [],
     screenshots: [],
@@ -47,6 +57,10 @@ function fakeApp(): FakeApp {
 function bridgeTo(app: FakeApp): Bridge {
   return {
     listWorkspaces: () => Promise.resolve([WORKSPACE]),
+    createWorkspace: (workspace) => {
+      app.createdWorkspaces.push(workspace);
+      return Promise.resolve({ id: CREATED_WORKSPACE_ID, name: workspace.name });
+    },
     extract: (request) => {
       app.extractions.push(request);
       return Promise.resolve({
@@ -151,6 +165,50 @@ describe("the MCP server", () => {
       widths: [1440, 390],
       smartLayout: true,
     });
+  });
+
+  it("creates a workspace from raw HTML and converts it", async () => {
+    const app = fakeApp();
+    const client = await clientFor(app);
+
+    const reply = await callTool(client, "html_to_design_tree", {
+      html: "<h1>Pricing</h1>",
+      name: "Pricing page",
+    });
+
+    expect(app.createdWorkspaces).toEqual([{ name: "Pricing page", html: "<h1>Pricing</h1>" }]);
+    expect(app.extractions).toEqual([
+      { workspaceId: CREATED_WORKSPACE_ID, widths: [1440], smartLayout: false },
+    ]);
+    expect(textOf(reply)).toContain(
+      `Created the workspace "Pricing page" and opened it in the app. workspaceId: ${CREATED_WORKSPACE_ID}`,
+    );
+    expect(textOf(reply)).toContain("treeId: tree-1");
+  });
+
+  it("asks for a name before creating a workspace from HTML", async () => {
+    const app = fakeApp();
+    const client = await clientFor(app);
+
+    const reply = await callTool(client, "html_to_design_tree", { html: "<h1>Pricing</h1>" });
+
+    expect(reply.isError).toBe(true);
+    expect(textOf(reply)).toBe(NEEDS_A_NAME);
+    expect(app.createdWorkspaces).toEqual([]);
+  });
+
+  it("takes a workspace or HTML, not both and not neither", async () => {
+    const app = fakeApp();
+    const client = await clientFor(app);
+
+    for (const input of [{}, { workspaceId: WORKSPACE.id, html: "<p>Page</p>", name: "Page" }]) {
+      const reply = await callTool(client, "html_to_design_tree", input);
+
+      expect(reply.isError).toBe(true);
+      expect(textOf(reply)).toBe(NEEDS_ONE_SOURCE);
+    }
+    expect(app.createdWorkspaces).toEqual([]);
+    expect(app.extractions).toEqual([]);
   });
 
   it("refuses a width outside the supported range before calling the app", async () => {

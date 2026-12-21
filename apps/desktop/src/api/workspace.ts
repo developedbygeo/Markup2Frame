@@ -5,6 +5,7 @@ import type { WorkspaceChanged, WorkspaceInfo } from "@/types";
 import { callBackend } from "./call-backend";
 
 const CHANGED_EVENT = "workspace://changed";
+const OPENED_EVENT = "workspace://opened";
 
 export function createWorkspace(
   name: string,
@@ -31,6 +32,14 @@ export function onWorkspaceChanged(
 ): Promise<UnlistenFn> {
   return listen<WorkspaceChanged>(CHANGED_EVENT, (event) => {
     handleChange(event.payload);
+  });
+}
+
+export function onWorkspaceOpened(
+  handleOpened: (workspace: WorkspaceInfo) => void,
+): Promise<UnlistenFn> {
+  return listen<WorkspaceInfo>(OPENED_EVENT, (event) => {
+    handleOpened(event.payload);
   });
 }
 

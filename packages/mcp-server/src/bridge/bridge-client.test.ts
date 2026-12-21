@@ -42,6 +42,19 @@ describe("createBridgeClient", () => {
     ]);
   });
 
+  it("asks the app to create a workspace from HTML", async () => {
+    const created = { id: "ws-2", name: "Pricing page" };
+    const bridge = bridgeAnswering(() => Response.json(created, { status: 201 }));
+    const workspace = { name: "Pricing page", html: "<h1>Pricing</h1>" };
+
+    await expect(bridge.client.createWorkspace(workspace)).resolves.toEqual(created);
+    expect(bridge.requests[0]).toMatchObject({
+      method: "POST",
+      url: "http://localhost:48123/workspaces",
+      body: workspace,
+    });
+  });
+
   it("asks the app to extract a workspace", async () => {
     const bridge = bridgeAnswering(() => Response.json({ treeId: "tree-1" }));
     const request = { workspaceId: "ws-1", widths: [1440, 390], smartLayout: true };

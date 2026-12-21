@@ -18,6 +18,13 @@ pub struct WorkspaceSummary {
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct NewWorkspace {
+    pub name: String,
+    pub html: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ExtractRequest {
     pub workspace_id: String,
     pub widths: Vec<u32>,
@@ -29,6 +36,8 @@ pub trait Automation: Send + Sync {
     fn workspaces(&self) -> Vec<WorkspaceSummary>;
 
     fn workspace_root(&self, workspace_id: &str) -> Option<PathBuf>;
+
+    fn create_workspace(&self, workspace: NewWorkspace) -> AppResult<WorkspaceSummary>;
 
     fn extract(&self, request: ExtractRequest) -> Pending<Value>;
 }

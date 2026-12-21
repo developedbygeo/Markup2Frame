@@ -11,9 +11,11 @@ import {
   workspacesReply,
 } from "./tool-replies.ts";
 import { inspectTree } from "./tree-inspection.ts";
+import { workspaceToConvert } from "./workspace-to-convert.ts";
 
 const DEFAULT_VIEWPORT_WIDTH = 1440;
 const DEFAULT_INSPECTION_DEPTH = 3;
+const LONGEST_HTML = 1_500_000;
 
 const workspaceId = z.string().describe("A workspace id from list_workspaces.");
 const treeId = z.string().describe("A treeId returned by html_to_design_tree.");
@@ -50,11 +52,23 @@ export function registerTools(
   server.registerTool(
     "html_to_design_tree",
     {
-      title: "Convert the page to a Design Tree",
+      title: "Convert a page to a Design Tree",
       description:
-        "Renders the workspace's index.html in the app at each viewport width and converts it to a Design Tree of Figma layers. Returns a treeId, counts and the conversion warnings. Run it again after editing the page.",
+        "Renders a page in the app at each viewport width and converts it to a Design Tree of Figma layers. Give either workspaceId, to convert that workspace's index.html, or html with a name, to create a new workspace from that HTML, open it in the app and convert it. Returns a treeId, counts and the conversion warnings. Run it again with the workspaceId after editing the page.",
       inputSchema: {
-        workspaceId,
+        workspaceId: workspaceId.optional(),
+        html: z
+          .string()
+          .min(1)
+          .max(LONGEST_HTML)
+          .optional()
+          .describe(
+            "A complete HTML page, with its CSS inline or in a style element. Creates a new workspace instead of using workspaceId.",
+          ),
+        name: z
+          .string()
+          .optional()
+          .describe('Name of the workspace created from html, such as "Pricing page".'),
         widths: z
           .array(viewportWidth)
           .min(1)
@@ -70,7 +84,13 @@ export function registerTools(
     (input) =>
       answer(async () => {
         const bridge = await connect();
-        return extractionReply(await bridge.extract(input));
+        const { workspaceId: convertedId, created } = await workspaceToConvert(bridge, input);
+        const extracted = await bridge.extract({
+          workspaceId: convertedId,
+          widths: input.widths,
+          smartLayout: input.smartLayout,
+        });
+        return extractionReply(extracted, created);
       }),
   );
 

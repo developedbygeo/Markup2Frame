@@ -105,14 +105,14 @@ Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
 
 ## MCP server
 
-`packages/mcp-server` lets an agent convert, inspect, screenshot and send the workspace that is open in the app. It talks to the running app over the local bridge, on stdio only.
+`packages/mcp-server` lets an agent convert, inspect, screenshot and send the workspace that is open in the app, or a page of its own. It talks to the running app over the local bridge, on stdio only. It ships inside the app and is run by Node.js 20 or newer; it is not published to npm.
 
 | Tool                  | What it does                                                                       |
 | --------------------- | ---------------------------------------------------------------------------------- |
 | `list_workspaces`     | The open workspace and its id.                                                     |
-| `html_to_design_tree` | Converts the page at the given widths; returns a tree id, counts and warnings.     |
+| `html_to_design_tree` | Converts a workspace's page, or creates a workspace from raw HTML and converts it. |
 | `inspect_design_tree` | A compact outline of the layers and the warnings, for the whole tree or one layer. |
-| `preview_screenshot`  | A PNG of the page at one width, rendered by Chromium (up to 6000 px tall).         |
+| `preview_screenshot`  | A PNG of the page at one width, rendered by Chrome or Edge (up to 6000 px tall).   |
 | `send_to_figma`       | Publishes a tree and waits up to 30 s for the plugin to report what it built.      |
 
 To set it up, open the app's settings and look under **MCP server for agents**:
@@ -120,11 +120,12 @@ To set it up, open the app's settings and look under **MCP server for agents**:
 - **Add to this workspace** writes `.mcp.json` into the workspace folder (keeping any servers already listed there), so Claude Code started in the terminal drawer finds the tools and asks to use them.
 - The same panel shows ready-to-copy configuration for Claude Code, Claude Desktop and Codex, with the right paths for this computer.
 
-A build run from this repository starts the server with `node packages/mcp-server/src/index.ts`. The `markup2frame-mcp` npm package those snippets would otherwise use is not published yet.
+An installed app starts the server with `node <app resources>/mcp/markup2frame-mcp.mjs`, a single file built by `pnpm --filter @markup2frame/mcp-server build`. A build run from this repository starts `node packages/mcp-server/src/index.ts` instead, which needs Node.js 22.18 or newer.
 
 - The bridge token is never written to a file. The server asks the app for it (`markup2frame --print-bridge-token` reads it from the OS keychain), or takes it from `M2F_BRIDGE_TOKEN` when the environment already has it.
-- The app must be running with a workspace open; otherwise the tools answer "Start Markup2Frame first".
-- Screenshots need `pnpm exec playwright install chromium` once.
+- The app must be running; otherwise the tools answer "Start Markup2Frame first".
+- A workspace created from raw HTML goes into the `Markup2Frame` folder in your home folder and becomes the open workspace in the app.
+- Screenshots use the Chromium that Playwright downloaded when there is one, otherwise the installed Google Chrome or Microsoft Edge.
 - Pages that link their files with a leading slash (`/styles.css`) do not load those files in the screenshot; relative links do.
 
 ## Measuring fidelity

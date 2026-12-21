@@ -49,6 +49,13 @@ export function createBridgeClient(address: BridgeAddress, fetchFrom: Fetch = fe
   return {
     listWorkspaces: () =>
       call<WorkspaceSummary[]>({ method: "GET", path: "/workspaces", timeout: READ_TIMEOUT }),
+    createWorkspace: (workspace) =>
+      call<WorkspaceSummary>({
+        method: "POST",
+        path: "/workspaces",
+        body: workspace,
+        timeout: READ_TIMEOUT,
+      }),
     extract: (request) =>
       call<ExtractedTree>({
         method: "POST",

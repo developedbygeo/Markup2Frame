@@ -2,15 +2,19 @@ import { useEffect, useState } from "react";
 import { errorMessageOf } from "@/api/backend-error";
 import { copyText } from "@/api/clipboard";
 import { addMcpToWorkspace, getMcpLaunch } from "@/api/mcp";
+import { isProgramInstalled } from "@/api/terminal";
 import { Button } from "@/components/ui/button";
 import { useWorkspace } from "@/features/workspace/use-workspace";
 import type { McpLaunch, McpSnippet } from "@/types";
 import { mcpSnippets } from "./mcp-snippets";
 
+const SERVER_RUNTIME = "node";
+
 export function McpPanel() {
   const { workspace } = useWorkspace();
   const [launch, setLaunch] = useState<McpLaunch | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [isRuntimeMissing, setIsRuntimeMissing] = useState(false);
 
   useEffect(() => {
     let isShown = true;
@@ -25,6 +29,14 @@ export function McpPanel() {
           setNotice(errorMessageOf(thrown));
         }
       },
+    );
+    isProgramInstalled(SERVER_RUNTIME).then(
+      (isInstalled) => {
+        if (isShown) {
+          setIsRuntimeMissing(!isInstalled);
+        }
+      },
+      () => undefined,
     );
     return () => {
       isShown = false;
@@ -57,14 +69,15 @@ export function McpPanel() {
         MCP server for agents
       </h3>
       <p className="text-sm text-muted-foreground">
-        Lets an agent convert the open workspace, inspect the result, take a screenshot and send it
-        to Figma. It only works while this app is running, and it reads the bridge token from the
-        keychain; no token is written to these files.
+        Lets an agent convert the open workspace or a page of its own, inspect the result, take a
+        screenshot and send it to Figma. The server comes with this app and is run by Node.js. It
+        only works while this app is running, and it reads the bridge token from the keychain; no
+        token is written to these files.
       </p>
-      {launch?.runsFromSource === false && (
+      {isRuntimeMissing && (
         <p className="text-sm text-amber-700">
-          The markup2frame-mcp package is not published yet, so these commands will not work from
-          this build.
+          Node.js was not found on this computer. Install Node.js 20 or newer, then restart the app;
+          the agent cannot start the server without it.
         </p>
       )}
 

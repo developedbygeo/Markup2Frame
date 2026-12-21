@@ -18,4 +18,4 @@ If the `markup2frame` MCP tools are available, use them to check your work inste
 4. `inspect_design_tree` shows the layers. Fix the HTML that caused a warning and convert again.
 5. `send_to_figma` builds the layers in Figma. Only send when asked to, or when the conversion is clean.
 
-The tools need the Markup2Frame app to be running with this workspace open.
+The tools need the Markup2Frame app to be running with this workspace open. To try a separate page without touching this one, give `html` and a `name` to `html_to_design_tree`; it creates a new workspace and opens it in the app.

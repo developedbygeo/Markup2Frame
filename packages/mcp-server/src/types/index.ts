@@ -23,6 +23,22 @@ export interface ExtractionRequest {
   smartLayout: boolean;
 }
 
+export interface NewWorkspace {
+  name: string;
+  html: string;
+}
+
+export interface ConversionInput {
+  workspaceId?: string | undefined;
+  html?: string | undefined;
+  name?: string | undefined;
+}
+
+export interface WorkspaceToConvert {
+  workspaceId: string;
+  created: WorkspaceSummary | null;
+}
+
 export interface PluginAck {
   treeEtag: string | null;
   nodeCount: number;
@@ -44,6 +60,7 @@ export interface WorkspacePage {
 
 export interface Bridge {
   listWorkspaces: () => Promise<WorkspaceSummary[]>;
+  createWorkspace: (workspace: NewWorkspace) => Promise<WorkspaceSummary>;
   extract: (request: ExtractionRequest) => Promise<ExtractedTree>;
   readTree: (treeId: string) => Promise<DesignTree>;
   publish: (treeId: string) => Promise<PublishedTree>;

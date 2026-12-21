@@ -1,5 +1,6 @@
 import { BridgeError } from "../bridge/bridge-error.ts";
 import type { Screenshot, WorkspacePage } from "../types/index.ts";
+import { launchFirstAvailableBrowser } from "./launch-browser.ts";
 
 const VIEWPORT_HEIGHT = 900;
 const TALLEST_SCREENSHOT = 6000;
@@ -9,12 +10,8 @@ export async function screenshotWorkspacePage(
   workspacePage: WorkspacePage,
   viewportWidth: number,
 ): Promise<Screenshot> {
-  const { chromium } = await import("playwright");
-  const browser = await chromium.launch().catch(() => {
-    throw new BridgeError(
-      "Chromium for screenshots is not installed. Run `pnpm exec playwright install chromium` once.",
-    );
-  });
+  const { chromium } = await import("playwright-core");
+  const browser = await launchFirstAvailableBrowser((options) => chromium.launch(options));
 
   try {
     const page = await browser.newPage({

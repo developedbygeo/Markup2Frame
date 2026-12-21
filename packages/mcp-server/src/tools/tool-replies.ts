@@ -20,9 +20,17 @@ export function workspacesReply(workspaces: WorkspaceSummary[]): CallToolResult 
   return textReply(["Open workspaces (id, name):", ...lines].join("\n"));
 }
 
-export function extractionReply(extracted: ExtractedTree): CallToolResult {
+export function extractionReply(
+  extracted: ExtractedTree,
+  created: WorkspaceSummary | null,
+): CallToolResult {
   const { stats, warnings } = extracted;
   const lines = [
+    ...(created === null
+      ? []
+      : [
+          `Created the workspace "${created.name}" and opened it in the app. workspaceId: ${created.id}`,
+        ]),
     `treeId: ${extracted.treeId}`,
     `${stats.nodeCount} layers in ${stats.rootCount} viewport frame(s), ${stats.warningCount} warning(s).`,
   ];

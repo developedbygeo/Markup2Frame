@@ -6,14 +6,12 @@ const FROM_SOURCE: McpLaunch = {
   command: "node",
   args: ["C:\\dev\\Markup2Frame\\packages\\mcp-server\\src\\index.ts"],
   appPath: "C:\\Program Files\\Markup2Frame\\markup2frame.exe",
-  runsFromSource: true,
 };
 
 const PUBLISHED: McpLaunch = {
   command: "npx",
   args: ["markup2frame-mcp"],
   appPath: "/Applications/Markup2Frame.app/Contents/MacOS/markup2frame",
-  runsFromSource: false,
 };
 
 describe("claudeCodeCommand", () => {

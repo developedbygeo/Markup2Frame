@@ -2,7 +2,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use axum::body::Body;
-use axum::extract::{Path, State};
+use axum::extract::{DefaultBodyLimit, Path, State};
 use axum::http::{Method, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
@@ -10,7 +10,7 @@ use axum::{Json, Router};
 use serde::Deserialize;
 use serde_json::json;
 
-use super::automation::{Automation, ExtractRequest, WorkspaceSummary};
+use super::automation::{Automation, ExtractRequest, NewWorkspace, WorkspaceSummary};
 use super::state::BridgeState;
 use super::tree_store::TreeStore;
 use super::tree_summary::summarise_tree;
@@ -18,6 +18,7 @@ use crate::error::{AppError, BridgeCode, WorkspaceCode};
 use crate::preview::serve_workspace_file;
 
 pub const ACK_TIMEOUT: Duration = Duration::from_secs(30);
+const MAX_NEW_WORKSPACE_BYTES: usize = 2 * 1024 * 1024;
 
 #[derive(Clone)]
 pub struct AutomationRoutes {
@@ -35,7 +36,12 @@ struct PublishRequest {
 
 pub fn automation_router(routes: AutomationRoutes) -> Router {
     Router::new()
-        .route("/workspaces", get(list_workspaces))
+        .route(
+            "/workspaces",
+            get(list_workspaces)
+                .post(create_workspace)
+                .layer(DefaultBodyLimit::max(MAX_NEW_WORKSPACE_BYTES)),
+        )
         .route("/workspaces/{workspace_id}/files/", get(workspace_page))
         .route(
             "/workspaces/{workspace_id}/files/{*path}",
@@ -49,6 +55,16 @@ pub fn automation_router(routes: AutomationRoutes) -> Router {
 
 async fn list_workspaces(State(routes): State<AutomationRoutes>) -> Json<Vec<WorkspaceSummary>> {
     Json(routes.automation.workspaces())
+}
+
+async fn create_workspace(
+    State(routes): State<AutomationRoutes>,
+    Json(workspace): Json<NewWorkspace>,
+) -> Response {
+    match routes.automation.create_workspace(workspace) {
+        Ok(created) => (StatusCode::CREATED, Json(created)).into_response(),
+        Err(error) => (status_of(&error), Json(error)).into_response(),
+    }
 }
 
 async fn workspace_page(
@@ -155,7 +171,7 @@ mod tests {
     use crate::bridge::automation::Pending;
     use crate::bridge::routes::automated_router;
     use crate::bridge::state::Ack;
-    use crate::error::RenderCode;
+    use crate::error::{AppResult, RenderCode};
     use crate::secrets::BridgeToken;
     use crate::workspace::paths::canonical_folder;
     use axum::body::Body;
@@ -171,11 +187,14 @@ mod tests {
     const PORT: u16 = 48123;
     const TOKEN: &str = "test-token";
     const WORKSPACE_ID: &str = "ws-0123456789abcdef";
+    const CREATED_WORKSPACE_ID: &str = "ws-fedcba9876543210";
+    const TAKEN_NAME: &str = "Landing";
     const SHORT_WAIT: Duration = Duration::from_millis(50);
 
     struct FakeApp {
         workspace: TempDir,
         extract_requests: Mutex<Vec<ExtractRequest>>,
+        created_workspaces: Mutex<Vec<NewWorkspace>>,
     }
 
     impl FakeApp {
@@ -188,6 +207,7 @@ mod tests {
             Self {
                 workspace,
                 extract_requests: Mutex::default(),
+                created_workspaces: Mutex::default(),
             }
         }
     }
@@ -203,6 +223,25 @@ mod tests {
         fn workspace_root(&self, workspace_id: &str) -> Option<PathBuf> {
             let root = canonical_folder(self.workspace.path()).ok()?;
             (workspace_id == WORKSPACE_ID).then_some(root)
+        }
+
+        fn create_workspace(&self, workspace: NewWorkspace) -> AppResult<WorkspaceSummary> {
+            if workspace.name == TAKEN_NAME {
+                return Err(AppError::workspace(
+                    WorkspaceCode::AlreadyExists,
+                    workspace.name,
+                ));
+            }
+            let name = workspace.name.clone();
+            self.created_workspaces
+                .lock()
+                .expect("lock")
+                .push(workspace);
+
+            Ok(WorkspaceSummary {
+                id: CREATED_WORKSPACE_ID.to_string(),
+                name,
+            })
         }
 
         fn extract(&self, request: ExtractRequest) -> Pending<Value> {
@@ -343,6 +382,75 @@ mod tests {
             json_of(response).await,
             json!([{ "id": WORKSPACE_ID, "name": "Landing" }])
         );
+    }
+
+    #[tokio::test]
+    async fn creates_a_workspace_from_html_and_answers_with_its_id() {
+        let bridge = bridge();
+        let workspace = json!({ "name": "Pricing page", "html": "<h1>Pricing</h1>" });
+
+        let response = post_json(&bridge, "/workspaces", workspace).await;
+
+        assert_eq!(response.status(), StatusCode::CREATED);
+        assert_eq!(
+            json_of(response).await,
+            json!({ "id": CREATED_WORKSPACE_ID, "name": "Pricing page" })
+        );
+        assert_eq!(
+            bridge
+                .app
+                .created_workspaces
+                .lock()
+                .expect("lock")
+                .as_slice(),
+            [NewWorkspace {
+                name: "Pricing page".to_string(),
+                html: "<h1>Pricing</h1>".to_string(),
+            }]
+        );
+    }
+
+    #[tokio::test]
+    async fn accepts_a_page_larger_than_the_usual_request_limit() {
+        let bridge = bridge();
+        let large_page = "<p>paragraph</p>".repeat(20_000);
+        let workspace = json!({ "name": "Long page", "html": large_page });
+
+        let response = post_json(&bridge, "/workspaces", workspace).await;
+
+        assert_eq!(response.status(), StatusCode::CREATED);
+    }
+
+    #[tokio::test]
+    async fn refuses_a_page_larger_than_the_new_workspace_limit() {
+        let bridge = bridge();
+        let too_large = "x".repeat(MAX_NEW_WORKSPACE_BYTES);
+        let workspace = json!({ "name": "Huge page", "html": too_large });
+
+        let response = post_json(&bridge, "/workspaces", workspace).await;
+
+        assert_eq!(response.status(), StatusCode::PAYLOAD_TOO_LARGE);
+        assert!(bridge
+            .app
+            .created_workspaces
+            .lock()
+            .expect("lock")
+            .is_empty());
+    }
+
+    #[tokio::test]
+    async fn reports_why_a_workspace_could_not_be_created() {
+        let bridge = bridge();
+        let workspace = json!({ "name": TAKEN_NAME, "html": "<h1>Page</h1>" });
+
+        let response = post_json(&bridge, "/workspaces", workspace).await;
+
+        assert_eq!(response.status(), StatusCode::UNPROCESSABLE_ENTITY);
+        let reply = json_of(response).await;
+        assert_eq!(reply["code"], "alreadyExists");
+        assert!(reply["message"]
+            .as_str()
+            .is_some_and(|message| message.contains("Choose another name")));
     }
 
     #[tokio::test]
@@ -525,6 +633,7 @@ mod tests {
         let bridge = bridge();
         let attempts = [
             ("GET", "/workspaces"),
+            ("POST", "/workspaces"),
             ("GET", "/workspaces/ws-0123456789abcdef/files/index.html"),
             ("GET", "/trees/tree-0000000000000000"),
             ("POST", "/extract"),
@@ -541,6 +650,12 @@ mod tests {
             assert_eq!(response.status(), StatusCode::UNAUTHORIZED, "{path}");
         }
         assert!(bridge.app.extract_requests.lock().expect("lock").is_empty());
+        assert!(bridge
+            .app
+            .created_workspaces
+            .lock()
+            .expect("lock")
+            .is_empty());
     }
 
     #[tokio::test]

@@ -14,6 +14,7 @@ use crate::error::{AppError, AppResult, WorkspaceCode};
 const WORKSPACES_FOLDER_NAME: &str = "Markup2Frame";
 const MAIN_WINDOW: &str = "main";
 const CHANGED_EVENT: &str = "workspace://changed";
+const OPENED_EVENT: &str = "workspace://opened";
 
 #[derive(Clone, Serialize)]
 struct WorkspaceChanged {
@@ -33,6 +34,17 @@ pub fn workspace_create(
     };
     let workspace = create_workspace(&workspaces_folder, &name, html.as_deref())?;
     activate(&app, workspace)
+}
+
+pub fn create_workspace_for_automation(
+    app: &AppHandle,
+    name: &str,
+    html: &str,
+) -> AppResult<WorkspaceInfo> {
+    let created = create_workspace(&default_workspaces_folder(app)?, name, Some(html))?;
+    let workspace = activate(app, created)?;
+    let _ = app.emit_to(MAIN_WINDOW, OPENED_EVENT, workspace.clone());
+    Ok(workspace)
 }
 
 #[tauri::command]

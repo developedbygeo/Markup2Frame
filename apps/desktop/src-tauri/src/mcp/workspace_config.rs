@@ -67,7 +67,6 @@ mod tests {
             command: "node".to_string(),
             args: vec!["server/index.ts".to_string()],
             app_path: "apps/markup2frame".to_string(),
-            runs_from_source: true,
         }
     }
 
