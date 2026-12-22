@@ -24,6 +24,7 @@ const APP_COMMANDS: &[&str] = &[
     "layer_names_apply",
     "mcp_launch_info",
     "mcp_add_to_workspace",
+    "figma_plugin_install",
 ];
 
 const EMBEDDED_FILES: &[&str] = &[
@@ -31,6 +32,8 @@ const EMBEDDED_FILES: &[&str] = &[
     "../../../packages/inspect-overlay/dist/overlay.iife.js",
     "../../../packages/schema/dist/design-tree.schema.json",
     "../../../packages/mcp-server/dist/markup2frame-mcp.mjs",
+    "../../../packages/figma-plugin/dist/code.js",
+    "../../../packages/figma-plugin/dist/ui.html",
 ];
 
 fn main() {

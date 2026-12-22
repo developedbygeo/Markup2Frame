@@ -28,7 +28,9 @@
     "active": true,
     "targets": "all",
     "resources": {
-      "../../../packages/mcp-server/dist/": "mcp/"
+      "../../../packages/mcp-server/dist/": "mcp/",
+      "../../../packages/figma-plugin/manifest.json": "figma-plugin/manifest.json",
+      "../../../packages/figma-plugin/dist/": "figma-plugin/dist/"
     },
     "icon": [
       "icons/32x32.png",

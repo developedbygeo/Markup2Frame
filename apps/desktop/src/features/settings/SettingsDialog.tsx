@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { McpPanel } from "@/features/mcp/McpPanel";
 import { PluginConnectionPanel } from "./PluginConnectionPanel";
+import { PluginFolderPanel } from "./PluginFolderPanel";
 import { SettingsForm } from "./SettingsForm";
 
 export function SettingsDialog() {
@@ -36,6 +37,8 @@ export function SettingsDialog() {
               setIsOpen(false);
             }}
           />
+          <hr />
+          <PluginFolderPanel />
           <hr />
           <PluginConnectionPanel />
           <hr />

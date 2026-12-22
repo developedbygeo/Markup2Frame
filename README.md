@@ -31,6 +31,8 @@ pnpm --filter @markup2frame/figma-plugin build
 
 In Figma: **Plugins → Development → Import plugin from manifest…** and choose `packages/figma-plugin/manifest.json`.
 
+An installed app carries the plugin with it, so there is nothing to build: open **Settings**, press **Open plugin folder** under **Figma plugin files**, and import `manifest.json` from the folder that opens (`Markup2Frame/Figma plugin` in your home folder). Press the button again after updating the app.
+
 ### 3. Connect the plugin to the app
 
 1. In the app, open **Settings** and copy the plugin token.

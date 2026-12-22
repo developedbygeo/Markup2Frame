@@ -29,6 +29,7 @@
     "allow-layer-names-cancel",
     "allow-layer-names-apply",
     "allow-mcp-launch-info",
-    "allow-mcp-add-to-workspace"
+    "allow-mcp-add-to-workspace",
+    "allow-figma-plugin-install"
   ]
 }

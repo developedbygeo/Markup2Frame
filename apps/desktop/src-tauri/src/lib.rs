@@ -2,6 +2,7 @@ mod assets;
 mod bridge;
 mod combine;
 mod error;
+mod figma_plugin;
 mod layer_naming;
 mod llm;
 mod local_models;
@@ -69,6 +70,7 @@ pub fn run() {
             layer_naming::commands::layer_names_apply,
             mcp::commands::mcp_launch_info,
             mcp::commands::mcp_add_to_workspace,
+            figma_plugin::commands::figma_plugin_install,
         ])
         .on_window_event(|window, event| {
             let main_window_closed =
