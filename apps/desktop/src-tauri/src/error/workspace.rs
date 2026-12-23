@@ -16,6 +16,8 @@ pub enum WorkspaceCode {
     SnapshotNotFound,
     UnknownId,
     McpConfigUnreadable,
+    NotAWorkspaceArchive,
+    ArchiveTooLarge,
 }
 
 pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
@@ -55,6 +57,12 @@ pub fn workspace_message(code: WorkspaceCode, path: &str) -> String {
         ),
         WorkspaceCode::UnknownId => format!(
             "No open workspace has the id \"{path}\". Open the workspace in the app, then list the workspaces again."
+        ),
+        WorkspaceCode::NotAWorkspaceArchive => format!(
+            "\"{path}\" is not a workspace exported from Markup2Frame. Choose a .zip file made with Export workspace."
+        ),
+        WorkspaceCode::ArchiveTooLarge => format!(
+            "\"{path}\" is too large to import. A workspace can hold up to 20,000 files and 2 GB."
         ),
         WorkspaceCode::McpConfigUnreadable => format!(
             "\"{path}\" in this workspace is not a readable MCP configuration, so it was left as it is. Fix or remove the file and try again."

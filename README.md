@@ -105,6 +105,15 @@ The Rust core embeds files built from the TypeScript packages. `pnpm dev` builds
 
 Conventions for contributors and coding agents are in [AGENTS.md](AGENTS.md).
 
+## Moving a workspace to another computer
+
+Click the workspace name in the toolbar to open the workspace picker.
+
+- **Export this workspace…** saves the open workspace as one `.zip` file: the page, its files and its snapshots. `.git`, `node_modules` and `.mcp.json` are left out.
+- **Import workspace…** unpacks such a file into your workspaces folder and opens it. The workspace is named after the file; if that name is taken it gets a number ("Landing 2") and nothing is overwritten.
+
+Settings, the plugin token and installed fonts belong to each computer and do not travel. On the new computer, press **Add to this workspace** in settings again if you use the MCP server.
+
 ## MCP server
 
 `packages/mcp-server` lets an agent convert, inspect, screenshot and send the workspace that is open in the app, or a page of its own. It talks to the running app over the local bridge, on stdio only. It ships inside the app and is run by Node.js 20 or newer; it is not published to npm.

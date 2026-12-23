@@ -1,6 +1,7 @@
 pub mod commands;
 pub mod paths;
 
+mod archive;
 mod changes;
 mod files;
 mod id;

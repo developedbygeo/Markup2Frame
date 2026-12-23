@@ -49,6 +49,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             workspace::commands::workspace_create,
             workspace::commands::workspace_open,
+            workspace::commands::workspace_export,
+            workspace::commands::workspace_import,
             workspace::commands::file_read,
             workspace::commands::file_write,
             snapshots::commands::snapshot_create,

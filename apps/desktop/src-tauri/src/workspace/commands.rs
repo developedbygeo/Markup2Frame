@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, State};
 
+use super::archive::{export_workspace, import_workspace};
 use super::files::{
     create_workspace, open_workspace, read_workspace_file, write_workspace_file, WorkspaceInfo,
 };
@@ -50,6 +51,25 @@ pub fn create_workspace_for_automation(
 #[tauri::command]
 pub fn workspace_open(app: AppHandle, path: String) -> AppResult<WorkspaceInfo> {
     let workspace = open_workspace(Path::new(&path))?;
+    activate(&app, workspace)
+}
+
+#[tauri::command]
+pub fn workspace_export(active: State<'_, ActiveWorkspace>, archive: String) -> AppResult<()> {
+    export_workspace(&active.root()?, &absolute_folder(&archive)?)
+}
+
+#[tauri::command]
+pub fn workspace_import(
+    app: AppHandle,
+    archive: String,
+    folder: Option<String>,
+) -> AppResult<WorkspaceInfo> {
+    let workspaces_folder = match folder {
+        Some(chosen) => absolute_folder(&chosen)?,
+        None => default_workspaces_folder(&app)?,
+    };
+    let workspace = import_workspace(&absolute_folder(&archive)?, &workspaces_folder)?;
     activate(&app, workspace)
 }
 

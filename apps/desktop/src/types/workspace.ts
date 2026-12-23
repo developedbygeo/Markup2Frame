@@ -14,6 +14,7 @@ export interface WorkspaceContextValue {
   isBusy: boolean;
   createWorkspace: (name: string, html?: string) => Promise<void>;
   openWorkspace: (path: string) => Promise<void>;
+  importWorkspace: (archive: string) => Promise<void>;
   dismissError: () => void;
 }
 

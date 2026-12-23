@@ -1,11 +1,12 @@
 import type { UnlistenFn } from "@tauri-apps/api/event";
 import { listen } from "@tauri-apps/api/event";
-import { open } from "@tauri-apps/plugin-dialog";
+import { open, save } from "@tauri-apps/plugin-dialog";
 import type { WorkspaceChanged, WorkspaceInfo } from "@/types";
 import { callBackend } from "./call-backend";
 
 const CHANGED_EVENT = "workspace://changed";
 const OPENED_EVENT = "workspace://opened";
+const WORKSPACE_ARCHIVES = [{ name: "Markup2Frame workspace", extensions: ["zip"] }];
 
 export function createWorkspace(
   name: string,
@@ -17,6 +18,14 @@ export function createWorkspace(
 
 export function openWorkspace(path: string): Promise<WorkspaceInfo> {
   return callBackend<WorkspaceInfo>("workspace_open", { path });
+}
+
+export function exportWorkspace(archive: string): Promise<void> {
+  return callBackend("workspace_export", { archive });
+}
+
+export function importWorkspace(archive: string, folder?: string): Promise<WorkspaceInfo> {
+  return callBackend<WorkspaceInfo>("workspace_import", { archive, folder });
 }
 
 export function readWorkspaceFile(path: string): Promise<string> {
@@ -40,6 +49,18 @@ export function onWorkspaceOpened(
 ): Promise<UnlistenFn> {
   return listen<WorkspaceInfo>(OPENED_EVENT, (event) => {
     handleOpened(event.payload);
+  });
+}
+
+export async function chooseArchiveToImport(): Promise<string | null> {
+  return open({ multiple: false, title: "Import a workspace", filters: WORKSPACE_ARCHIVES });
+}
+
+export async function chooseWhereToExport(workspaceName: string): Promise<string | null> {
+  return save({
+    title: "Export this workspace",
+    defaultPath: `${workspaceName}.zip`,
+    filters: WORKSPACE_ARCHIVES,
   });
 }
 

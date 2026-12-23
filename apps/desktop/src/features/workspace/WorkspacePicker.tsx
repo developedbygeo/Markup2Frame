@@ -3,6 +3,7 @@ import { chooseFolder } from "@/api/workspace";
 import { ErrorBanner } from "@/components/ErrorBanner";
 import { Button } from "@/components/ui/button";
 import { NewWorkspaceForm } from "./NewWorkspaceForm";
+import { WorkspaceTransfer } from "./WorkspaceTransfer";
 import { useWorkspace } from "./use-workspace";
 
 export function WorkspacePicker() {
@@ -37,6 +38,8 @@ export function WorkspacePicker() {
           Open folder…
         </Button>
       </section>
+
+      <WorkspaceTransfer />
 
       {recentWorkspaces.length > 0 && (
         <section className="flex flex-col gap-2">

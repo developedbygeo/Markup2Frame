@@ -3,6 +3,8 @@ use std::path::Path;
 const APP_COMMANDS: &[&str] = &[
     "workspace_create",
     "workspace_open",
+    "workspace_export",
+    "workspace_import",
     "file_read",
     "file_write",
     "snapshot_create",

@@ -63,6 +63,8 @@ export function WorkspaceProvider({ children }: WorkspaceProviderProps) {
       createWorkspace: (name, html) =>
         activate(workspaceApi.createWorkspace(name, html, workspacesFolder)),
       openWorkspace: (path) => activate(workspaceApi.openWorkspace(path)),
+      importWorkspace: (archive) =>
+        activate(workspaceApi.importWorkspace(archive, workspacesFolder)),
       dismissError: () => {
         setErrorMessage(null);
       },
